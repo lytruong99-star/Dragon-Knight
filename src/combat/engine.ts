@@ -154,6 +154,16 @@ export class Battle {
     return ev;
   }
 
+  /** Bắt đầu hiệp mới nếu hàng đợi đã hết (để giao diện biết trước ai hành động kế tiếp ở chế độ thủ công). */
+  prepareNext(): BattleEvent[] {
+    const ev: BattleEvent[] = [];
+    if (this.over) return ev;
+    this.queue = this.queue.filter((uid) => this.get(uid).alive);
+    if (!this.queue.length) this.startRound(ev);
+    this.log.push(...ev);
+    return ev;
+  }
+
   runToEnd(maxSteps = 2000): BattleEvent[] {
     const all: BattleEvent[] = [];
     let n = 0;

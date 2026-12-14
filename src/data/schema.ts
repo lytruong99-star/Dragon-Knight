@@ -121,6 +121,8 @@ export const speciesSchema = z.object({
   /** Thời gian chiến đấu: tên các clip animation trong model. */
   anims: z.object({ idle: z.string(), walk: z.string().optional(), attack: z.string().optional(), cast: z.string().optional(), hit: z.string().optional(), death: z.string().optional(), victory: z.string().optional() }),
   scale: z.number().default(1),
+  /** Chiều cao hiển thị (mét) — renderer chuẩn hoá model theo giá trị này. */
+  height: z.number().default(1.4),
   bossAi: z.string().optional(),
   drops: z.array(z.object({ itemId: z.string(), chance: z.number(), qty: z.number().default(1) })).default([]),
   expBase: z.number().default(20),
@@ -227,8 +229,10 @@ export const mountSchema = z.object({
   unlockLevel: z.number(),
   price: z.number(),
   desc: z.string(),
-  scale: z.number().default(1),
-  seatHeight: z.number().default(1),
+  /** Chiều cao hiển thị (m). */
+  scale: z.number().default(2),
+  /** Độ cao yên = tỉ lệ so với chiều cao thú cưỡi. */
+  seatHeight: z.number().default(0.6),
   anims: z.object({ idle: z.string(), move: z.string() }),
   available: z.boolean().default(true),
 });

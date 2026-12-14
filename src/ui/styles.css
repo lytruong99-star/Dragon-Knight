@@ -1,0 +1,74 @@
+:root {
+  --font-ui: 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-title: 'Cormorant Garamond', 'Be Vietnam Pro', serif;
+  --gold: #e8c170;
+  --gold-hi: #ffe7a8;
+  --gold-dk: #8a6526;
+  --ink: #f3ead6;
+  --ink-dim: #c9b994;
+  --panel: rgba(28, 20, 30, 0.92);
+  --panel-2: rgba(44, 30, 42, 0.95);
+  --hp: #e0463c;
+  --mp: #3d8de0;
+  --rage: #ff9a3c;
+  --ok: #7ad36a;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body, #root { margin: 0; height: 100%; width: 100%; overflow: hidden; background: #120d14; color: var(--ink); font-family: var(--font-ui); -webkit-user-select: none; user-select: none; touch-action: none; overscroll-behavior: none; }
+.stage { position: fixed; inset: 0; }
+.stage canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+.overlay3d { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+
+/* -------- Bảng tên 3D */
+.nameplate { text-align: center; white-space: nowrap; text-shadow: 0 1px 2px #000, 0 0 6px rgba(0,0,0,.8); line-height: 1.1; }
+.nameplate b { display: block; font-size: 13px; font-weight: 800; color: #fff3c8; }
+.nameplate small { display: block; font-size: 11px; color: #d8e8ff; font-weight: 600; }
+.nameplate.citizen b { color: #e6e6e6; font-weight: 600; font-size: 12px; }
+.nameplate.citizen small { display: none; }
+.nameplate.monster b { color: #ffd0c0; }
+.nameplate.monster small { color: #ffb08a; }
+.nameplate.boss b { color: #ff6a50; font-size: 16px; letter-spacing: .5px; }
+.nameplate.boss small { color: #ffcf8a; }
+.nameplate.boss.locked { opacity: .6; }
+.nameplate.gate b { color: #aee8ff; }
+.qmark { display: block; font-family: var(--font-title); font-size: 34px; font-weight: 700; height: 0; transform: translateY(-36px); }
+.qmark.avail { color: #ffd84a; text-shadow: 0 0 8px #ff9a00, 0 2px 2px #000; animation: bob 1.2s ease-in-out infinite; }
+.qmark.ready { color: #9df07a; text-shadow: 0 0 8px #2fa000, 0 2px 2px #000; animation: bob 1.2s ease-in-out infinite; }
+.qmark.active { color: #cfcfcf; font-size: 26px; }
+@keyframes bob { 50% { transform: translateY(-42px); } }
+
+.float-text { font-weight: 800; font-size: 22px; white-space: nowrap; text-shadow: 0 2px 0 #000, 0 0 6px rgba(0,0,0,.9); pointer-events: none; }
+.float-text.dmg { color: #fff; }
+.float-text.dmg.magic { color: #c9a8ff; }
+.float-text.crit { color: #ffcf3a; font-size: 32px; }
+.float-text.heal { color: #7dff8a; }
+.float-text.shield { color: #8fd3ff; font-size: 18px; }
+.float-text.miss { color: #c0c0c0; font-size: 18px; font-style: italic; }
+.float-text.status { font-size: 15px; color: #ffe2a0; }
+.float-text.block { color: #b8d0ff; font-size: 18px; }
+.float-text.phase { color: #ff6a4a; font-size: 26px; font-family: var(--font-title); }
+
+/* -------- Thanh máu trong trận */
+.bplate { width: 92px; text-align: center; pointer-events: none; }
+.bplate .bname { display: flex; gap: 4px; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; white-space: nowrap; text-shadow: 0 1px 2px #000; }
+.bplate .bname .lv { background: linear-gradient(#6b4a1e, #3a2610); border: 1px solid var(--gold); color: var(--gold-hi); border-radius: 8px; padding: 0 4px; font-size: 10px; }
+.bplate.side-B .bname .nm { color: #ffc9b8; }
+.bplate.kind-boss { width: 140px; }
+.bplate.kind-boss .bname { font-size: 14px; color: #ff7a5a; }
+.bplate .bbar { position: relative; height: 7px; margin-top: 2px; background: rgba(0,0,0,.7); border: 1px solid rgba(255,230,170,.55); border-radius: 4px; overflow: hidden; }
+.bplate .bbar i { position: absolute; left: 0; top: 0; bottom: 0; transition: width .25s ease-out; }
+.bplate .bbar.hp .fill { background: linear-gradient(#ff7a6a, #c8231a); }
+.bplate.side-A .bbar.hp .fill { background: linear-gradient(#8ff07a, #2e9a2a); }
+.bplate .bbar.hp .ghost { background: #ffe9a0; transition: width .6s ease-in .2s; }
+.bplate .bbar.hp .shield { background: rgba(143, 211, 255, .75); height: 3px; top: 0; }
+.bplate .bbar.rage { height: 4px; border-color: rgba(255,170,80,.5); }
+.bplate .bbar.rage .fill { background: linear-gradient(90deg, #ff7a1a, #ffd24a); }
+.bplate.rage-full .bbar.rage { box-shadow: 0 0 6px #ffb02a; animation: ragepulse .6s infinite alternate; }
+@keyframes ragepulse { to { box-shadow: 0 0 12px #ffd24a; } }
+.bplate.dead { opacity: .35; }
+.bplate .bstatus { height: 14px; font-size: 11px; letter-spacing: 1px; text-shadow: 0 1px 2px #000; }
+.bplate .bstatus sub { font-size: 8px; }

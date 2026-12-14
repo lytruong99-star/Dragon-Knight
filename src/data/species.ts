@@ -2,7 +2,7 @@ import type { SpeciesDef } from './schema';
 
 type Sp = Partial<SpeciesDef> & Pick<SpeciesDef, 'id' | 'name' | 'race' | 'quality' | 'modelId' | 'role' | 'baseStats' | 'growth' | 'basicSkill' | 'zone' | 'desc' | 'anims' | 'summonCost'>;
 const sp = (s: Sp): SpeciesDef =>
-  ({ isBoss: false, skills: [], rageThreshold: 100, passives: [], capturable: true, summonTimeSec: 60, challengeLevel: 5, lore: '', scale: 1, drops: [], expBase: 20, goldBase: 8, placeholderModel: false, ...s }) as SpeciesDef;
+  ({ isBoss: false, skills: [], rageThreshold: 100, passives: [], capturable: true, summonTimeSec: 60, challengeLevel: 5, lore: '', scale: 1, height: HEIGHT[s.id] ?? 1.4, drops: [], expBase: 20, goldBase: 8, placeholderModel: false, ...s }) as SpeciesDef;
 
 const HUMANOID = { idle: 'Idle', walk: 'Walk', attack: 'Punch', cast: 'Weapon', hit: 'HitReact', death: 'Death', victory: 'Yes' };
 const BLOB = { idle: 'Idle', walk: 'Walk', attack: 'Bite_Front', cast: 'Dance', hit: 'HitRecieve', death: 'Death', victory: 'Yes' };
@@ -14,6 +14,13 @@ const KAYKIT = { idle: 'Idle', walk: 'Walking_A', attack: '1H_Melee_Attack_Chop'
  * Chủng loài quái vật / pet. Album dùng danh sách này.
  * Phân loại theo game gốc: Humanoid, Beast, Sprite, Demon, Dragonkin (+ danh mục Boss riêng).
  */
+/** Chiều cao hiển thị (m). Anh hùng cao ~1.9 m (tỉ lệ chibi). */
+const HEIGHT: Record<string, number> = {
+  slime_moss: 1.0, wolf_wild: 1.15, goblin_tribal: 1.35, orc_warrior: 1.95, orc_warlord: 3.0, fire_fox: 1.05, snow_yeti: 2.0, robo_cat: 1.05,
+  shroom_sprite: 1.2, arcane_bee: 1.3, man_eater: 1.8, flower_fairy: 3.0, light_sprite: 1.4, crystal_golem: 2.2, tomb_guard: 2.1, desert_spider: 1.3,
+  mummy_king: 3.2, venom_snake: 1.4, medusa: 3.2, fire_imp: 1.9, dragon_whelp: 1.6, ice_dragon: 1.8, fire_dragon: 1.8, bahamut: 5.5,
+};
+
 export const SPECIES: SpeciesDef[] = [
   // ======================= Bình Nguyên Orc (Map 1) =======================
   sp({

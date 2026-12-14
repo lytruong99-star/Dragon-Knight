@@ -1,0 +1,236 @@
+import type { Paint, TerrainSpec } from '../rendering/ground';
+
+/** Đặt một model tĩnh. collide: bán kính (số) hoặc [rộng, sâu] hình chữ nhật xoay theo rot. */
+export interface Placement {
+  asset: string;
+  pos: [number, number];
+  rot?: number;
+  scale: number;
+  collide?: number | [number, number];
+  y?: number;
+  label?: string;
+}
+
+/** Rải ngẫu nhiên (tất định) nhiều bản sao trong vùng, tránh đường và công trình. */
+export interface Scatter {
+  assets: string[];
+  count: number;
+  region: { circle?: [number, number, number]; ring?: [number, number, number, number]; rect?: [number, number, number, number] };
+  scale: [number, number];
+  collide?: number;
+  minSpacing?: number;
+}
+
+export interface Special {
+  kind: 'fountain' | 'portal' | 'lamp' | 'arena' | 'pond' | 'campfire';
+  pos: [number, number];
+  rot?: number;
+  size?: number;
+  id?: string;
+  color?: string;
+  collide?: number;
+}
+
+export interface Decor {
+  /** Model động trang trí (ngựa ở chuồng, pet ở trại nuôi, chim bay). */
+  asset: string;
+  kind: 'species' | 'mount' | 'bird';
+  id: string;
+  pos: [number, number];
+  wander?: number;
+}
+
+export interface ZoneLayout {
+  terrain: Omit<TerrainSpec, 'paint'> & { paint: Paint[] };
+  placements: Placement[];
+  scatter: Scatter[];
+  specials: Special[];
+  decor: Decor[];
+  /** Vùng không rải cây (đường, quảng trường) — bổ sung cho paint. */
+  keepClear: [number, number, number][];
+  walkRadius: number;
+}
+
+const ring = (n: number, r: number, cx = 0, cz = 0, phase = 0) => Array.from({ length: n }, (_, i) => [cx + Math.cos(phase + (i / n) * Math.PI * 2) * r, cz + Math.sin(phase + (i / n) * Math.PI * 2) * r] as [number, number]);
+
+// ============================================================ Thành Gió Bắc (SAFE)
+const W = 52; // nửa cạnh tường thành
+const wallSegs: Placement[] = [];
+for (let i = -W + 6; i <= W - 6; i += 10) {
+  wallSegs.push({ asset: 'wall_straight', pos: [i, -W], rot: 0, scale: 5, collide: [10.2, 4] });
+  if (Math.abs(i) > 8) wallSegs.push({ asset: 'wall_straight', pos: [i, W], rot: Math.PI, scale: 5, collide: [10.2, 4] });
+  wallSegs.push({ asset: 'wall_straight', pos: [-W, i], rot: Math.PI / 2, scale: 5, collide: [10.2, 4] });
+  wallSegs.push({ asset: 'wall_straight', pos: [W, i], rot: -Math.PI / 2, scale: 5, collide: [10.2, 4] });
+}
+for (const [x, z] of [[-W, -W], [W, -W], [-W, W], [W, W]] as [number, number][]) wallSegs.push({ asset: 'bld_tower_a', pos: [x, z], scale: 6, collide: 4 });
+wallSegs.push({ asset: 'wall_gate', pos: [0, W], rot: Math.PI, scale: 5.2, collide: undefined });
+
+export const CITY_LAYOUT: ZoneLayout = {
+  walkRadius: W - 3,
+  terrain: {
+    size: 260, base: 'grass', playRadius: 60, hillHeight: 26, seed: 7,
+    paint: [
+      { kind: 'cobble', circle: [0, 0, 15] },
+      { kind: 'cobble', path: [[0, 0], [0, -36]], width: 7 },
+      { kind: 'cobble', circle: [0, -30, 9] },
+      { kind: 'cobble', path: [[0, 0], [0, W + 4]], width: 6 },
+      { kind: 'cobble', path: [[-44, 0], [44, 0]], width: 5 },
+      { kind: 'cobble', path: [[0, 0], [-22, -10], [-25, -13]], width: 4 },
+      { kind: 'cobble', path: [[0, 0], [23, -10], [27, -13]], width: 4 },
+      { kind: 'cobble', path: [[0, 8], [20, 14], [24, 16]], width: 4 },
+      { kind: 'cobble', path: [[0, 10], [-12, 22]], width: 4 },
+      { kind: 'cobble', rect: [-13, 25, 18, 8] },
+      { kind: 'dirt', path: [[20, 14], [36, 28]], width: 4 },
+      { kind: 'dirt', path: [[-12, 22], [-30, 20], [-36, 34]], width: 4 },
+      { kind: 'dirt', circle: [36, 32, 7] },
+      { kind: 'dirt', circle: [-36, 37, 8] },
+      { kind: 'cobble', path: [[-44, 0], [-40, -28]], width: 4 },
+      { kind: 'cobble', path: [[44, 0], [38, -30]], width: 4 },
+      { kind: 'cobble', path: [[0, 5], [12, 26]], width: 3 },
+      { kind: 'cobble', circle: [0, 44, 6] },
+    ],
+  },
+  placements: [
+    { asset: 'bld_castle', pos: [0, -43], scale: 8.5, collide: [17, 17] },
+    { asset: 'prop_banner_blue', pos: [-8, -32], scale: 1.4, collide: 0.6 },
+    { asset: 'prop_banner_blue', pos: [8, -32], scale: 1.4, collide: 0.6 },
+    { asset: 'bld_church', pos: [-27, -15], rot: 0.9, scale: 6.5, collide: [8, 8], label: 'Nhà Triệu Hồi' },
+    { asset: 'bld_tower_b', pos: [29, -15], rot: -0.6, scale: 6, collide: [7, 7], label: 'Học Viện Kỹ Năng' },
+    { asset: 'bld_blacksmith', pos: [26, 18], rot: -2.3, scale: 6.5, collide: [8, 8], label: 'Lò Rèn' },
+    { asset: 'prop_weaponrack', pos: [20, 18], rot: -2.3, scale: 6, collide: 0.8 },
+    { asset: 'prop_barrel', pos: [22, 22], scale: 5, collide: 0.6 },
+    { asset: 'prop_barrel', pos: [23, 23.2], scale: 5, collide: 0.6 },
+    { asset: 'bld_market', pos: [-14, 29], rot: Math.PI, scale: 6, collide: [11, 7], label: 'Chợ Trung Tâm' },
+    { asset: 'prop_tent', pos: [-22, 23], rot: 0.3, scale: 5.5, collide: 1.6 },
+    { asset: 'prop_tent', pos: [-5, 23], rot: -0.4, scale: 5.5, collide: 1.6 },
+    { asset: 'prop_crate', pos: [-18, 21], scale: 5, collide: 0.6 },
+    { asset: 'prop_sack', pos: [-9, 21], scale: 6 },
+    { asset: 'prop_crate_open', pos: [-16, 20.5], scale: 5, collide: 0.6 },
+    { asset: 'bld_home_b', pos: [-33, 21], rot: 1.6, scale: 6, collide: [6, 7], label: 'Kho Đồ' },
+    { asset: 'prop_crate', pos: [-29, 16], scale: 5, collide: 0.6 },
+    { asset: 'prop_crate', pos: [-29.2, 15], scale: 5, collide: 0.6 },
+    { asset: 'prop_barrel', pos: [-30.5, 15.5], scale: 5, collide: 0.6 },
+    { asset: 'bld_barracks', pos: [40, 32], rot: -2.4, scale: 5.5, collide: [8, 8], label: 'Chuồng Thú Cưỡi' },
+    { asset: 'bld_windmill', pos: [-41, 41], rot: 0.8, scale: 6, collide: [6, 6], label: 'Trại Nuôi Pet' },
+    { asset: 'bld_grain', pos: [-28, 43], scale: 5, collide: [9, 9] },
+    { asset: 'bld_tavern', pos: [-40, -31], rot: 0.8, scale: 6, collide: [7, 7], label: 'Hội Quán' },
+    { asset: 'bld_home_a', pos: [14, 31], rot: Math.PI, scale: 6, collide: [5, 5], label: 'Tiệm Thời Trang' },
+    { asset: 'bld_home_a', pos: [-20, 40], rot: 0.4, scale: 5.5, collide: [5, 5] },
+    { asset: 'bld_home_b', pos: [24, 40], rot: -0.6, scale: 5.5, collide: [6, 6] },
+    { asset: 'bld_home_a', pos: [36, 10], rot: -1.6, scale: 5.5, collide: [5, 5] },
+    { asset: 'bld_home_b', pos: [-38, 8], rot: 1.4, scale: 5.5, collide: [6, 6] },
+    { asset: 'bld_well', pos: [-9, -8], scale: 4, collide: 1.6 },
+    { asset: 'bld_tower_a', pos: [-16, -40], scale: 5, collide: 3.5 },
+    { asset: 'bld_tower_a', pos: [16, -40], scale: 5, collide: 3.5 },
+    { asset: 'prop_flag_blue', pos: [-11, 12], scale: 8 },
+    { asset: 'prop_flag_blue', pos: [11, 12], scale: 8 },
+    { asset: 'prop_flag_blue', pos: [-11, -12], scale: 8 },
+    { asset: 'prop_flag_blue', pos: [11, -12], scale: 8 },
+    { asset: 'prop_target', pos: [31, -6], rot: -1.2, scale: 5, collide: 0.6 },
+    { asset: 'prop_target', pos: [33, -9], rot: -1.2, scale: 5, collide: 0.6 },
+    { asset: 'prop_chest', pos: [-27, 18], rot: 1.6, scale: 0.6, collide: 0.6 },
+    { asset: 'prop_wheelbarrow', pos: [-24, 36], rot: 0.6, scale: 5, collide: 0.7 },
+    { asset: 'prop_lumber', pos: [30, 24], rot: 0.4, scale: 5 },
+    ...wallSegs,
+  ],
+  scatter: [
+    { assets: ['tree_a', 'tree_b'], count: 46, region: { rect: [0, 0, 98, 98] }, scale: [4, 5.5], collide: 0.9, minSpacing: 4 },
+    { assets: ['hills_b_trees', 'hill_a'], count: 18, region: { ring: [0, 0, 70, 95] }, scale: [10, 16], minSpacing: 14 },
+    { assets: ['mountain_a', 'mountain_c'], count: 16, region: { ring: [0, 0, 105, 128] }, scale: [16, 26], minSpacing: 20 },
+    { assets: ['trees_a_large', 'trees_b_large', 'trees_a_medium'], count: 40, region: { ring: [0, 0, 58, 80] }, scale: [5, 7], minSpacing: 7 },
+  ],
+  specials: [
+    { kind: 'fountain', pos: [0, 0], collide: 5.2 },
+    ...ring(8, 12, 0, 0, Math.PI / 8).map((p) => ({ kind: 'lamp' as const, pos: p, collide: 0.3 })),
+    ...[[-4, -20], [4, -20], [-4, 22], [4, 22], [-4, 36], [4, 36], [-30, 0], [30, 0]].map((p) => ({ kind: 'lamp' as const, pos: p as [number, number], collide: 0.3 })),
+    { kind: 'portal', pos: [0, 45], id: 'gate_world', color: '#6fd3ff', collide: 0 },
+    { kind: 'arena', pos: [41, -36], id: 'arena', collide: 7 },
+  ],
+  decor: [
+    { asset: 'mount_horse', kind: 'mount', id: 'deco_horse1', pos: [34, 37] },
+    { asset: 'mount_horse', kind: 'mount', id: 'deco_horse2', pos: [44, 25] },
+    { asset: 'fire_fox', kind: 'species', id: 'deco_fox', pos: [-34, 33], wander: 4 },
+    { asset: 'robo_cat', kind: 'species', id: 'deco_cat', pos: [-31, 36], wander: 4 },
+    { asset: 'slime_moss', kind: 'species', id: 'deco_slime', pos: [-37, 31], wander: 3 },
+    { asset: 'amb_eagle', kind: 'bird', id: 'bird1', pos: [0, 0] },
+    { asset: 'amb_eagle', kind: 'bird', id: 'bird2', pos: [20, -20] },
+    { asset: 'amb_eagle', kind: 'bird', id: 'bird3', pos: [-25, 15] },
+  ],
+  keepClear: [[0, 0, 17], [0, -36, 12], [0, 44, 8], [41, -36, 9]],
+};
+
+// ============================================================ Bình Nguyên Orc (COMBAT)
+const palisade: Placement[] = [];
+for (const [x, z] of ring(18, 22, 44, -52, 0.2)) {
+  if (z > -40 && x < 44) continue; // lối vào phía tây nam
+  palisade.push({ asset: 'fence_wood', pos: [x, z], rot: Math.atan2(x - 44, z + 52) + Math.PI / 2, scale: 6.5, collide: 1.2 });
+}
+
+export const PLAINS_LAYOUT: ZoneLayout = {
+  walkRadius: 86,
+  terrain: {
+    size: 260, base: 'grass', playRadius: 88, hillHeight: 30, seed: 21,
+    paint: [
+      { kind: 'dirt', path: [[0, 86], [0, 60], [-4, 40], [6, 18], [12, 0], [24, -20], [38, -36], [46, -56]], width: 5 },
+      { kind: 'dirt', path: [[6, 18], [-20, 12], [-44, 8]], width: 4 },
+      { kind: 'dirt', path: [[12, 0], [14, -16]], width: 3 },
+      { kind: 'dirt', circle: [0, 74, 7] },
+      { kind: 'dirt', circle: [12, -2, 9] },
+      { kind: 'dirt', circle: [44, -52, 20] },
+      { kind: 'stone', circle: [46, -60, 8] },
+      { kind: 'stone', circle: [-60, -40, 10] },
+      { kind: 'dirt', circle: [5, 64, 5] },
+    ],
+  },
+  placements: [
+    { asset: 'bld_orc_barracks', pos: [54, -46], rot: -1.9, scale: 6, collide: [8, 8] },
+    { asset: 'bld_orc_tower', pos: [30, -50], scale: 6, collide: 3.5 },
+    { asset: 'bld_orc_tower', pos: [58, -66], scale: 6, collide: 3.5 },
+    { asset: 'bld_orc_catapult', pos: [36, -66], rot: 0.6, scale: 5, collide: 3 },
+    { asset: 'bld_orc_mine', pos: [58, -30], rot: -2.4, scale: 6, collide: [8, 8] },
+    { asset: 'prop_banner_red', pos: [40, -60], scale: 1.4, collide: 0.6 },
+    { asset: 'prop_banner_red', pos: [52, -60], scale: 1.4, collide: 0.6 },
+    { asset: 'prop_flag_red', pos: [26, -34], scale: 9 },
+    { asset: 'prop_flag_red', pos: [34, -40], scale: 9 },
+    { asset: 'prop_tent', pos: [14, 4], rot: 0.4, scale: 6, collide: 1.8 },
+    { asset: 'prop_tent', pos: [6, -6], rot: -0.8, scale: 6, collide: 1.8 },
+    { asset: 'prop_target', pos: [18, -6], scale: 6, collide: 0.6 },
+    { asset: 'prop_barrel_large', pos: [50, -38], scale: 0.9, collide: 1.2 },
+    { asset: 'prop_crate', pos: [38, -46], scale: 6, collide: 0.7 },
+    { asset: 'prop_crate', pos: [39, -45], scale: 6, collide: 0.7 },
+    { asset: 'prop_weaponrack', pos: [48, -44], rot: 1, scale: 7, collide: 0.8 },
+    { asset: 'bld_tower_a', pos: [19, -18], scale: 5.5, collide: 3.5, label: 'Tiền Đồn' },
+    { asset: 'prop_tent', pos: [9, 60], rot: 0.3, scale: 6, collide: 1.8 },
+    { asset: 'prop_flag_blue', pos: [3, 58], scale: 9 },
+    { asset: 'bld_ruin', pos: [-60, -40], rot: 0.5, scale: 6, collide: [8, 7] },
+    { asset: 'bld_scaffold', pos: [-50, -52], rot: -0.4, scale: 5, collide: [8, 8] },
+    { asset: 'bld_windmill', pos: [-58, 60], rot: 0.8, scale: 6, collide: [6, 6] },
+    { asset: 'bld_bridge', pos: [-30, 60], rot: Math.PI / 2, scale: 4 },
+    { asset: 'prop_chest_gold', pos: [48, -66], scale: 0.7, collide: 0.8 },
+    { asset: 'prop_coins', pos: [44, -67], scale: 0.6 },
+    ...palisade,
+  ],
+  scatter: [
+    { assets: ['tree_a', 'tree_b'], count: 70, region: { circle: [-48, 6, 26] }, scale: [4.5, 6.5], collide: 1, minSpacing: 4.2 },
+    { assets: ['trees_a_medium', 'trees_b_small'], count: 18, region: { circle: [-48, 6, 30] }, scale: [5, 6.5], collide: 2.2, minSpacing: 7 },
+    { assets: ['tree_a', 'tree_b'], count: 60, region: { rect: [0, 0, 170, 170] }, scale: [4, 6], collide: 0.9, minSpacing: 5 },
+    { assets: ['rock_a', 'rock_c', 'rock_e'], count: 45, region: { rect: [0, 0, 170, 170] }, scale: [5, 9], collide: 1.1, minSpacing: 4 },
+    { assets: ['hill_a', 'hills_b_trees'], count: 14, region: { ring: [0, 0, 70, 92] }, scale: [9, 14], minSpacing: 14 },
+    { assets: ['mountain_a', 'mountain_c'], count: 22, region: { ring: [0, 0, 104, 128] }, scale: [16, 26], minSpacing: 20 },
+    { assets: ['trees_a_large', 'trees_b_large'], count: 34, region: { ring: [0, 0, 84, 100] }, scale: [6, 8], minSpacing: 8 },
+  ],
+  specials: [
+    { kind: 'portal', pos: [0, 80], id: 'gate_city', color: '#ffd36f' },
+    { kind: 'pond', pos: [-30, 48], size: 11, collide: 10 },
+    { kind: 'campfire', pos: [4, 66], collide: 0.8 },
+    { kind: 'campfire', pos: [10, -1], collide: 0.8 },
+    { kind: 'campfire', pos: [42, -48], collide: 0.8 },
+  ],
+  decor: [
+    { asset: 'amb_eagle', kind: 'bird', id: 'bird1', pos: [0, 20] },
+    { asset: 'amb_eagle', kind: 'bird', id: 'bird2', pos: [-40, -20] },
+  ],
+  keepClear: [[0, 74, 10], [-6, 42, 12], [12, -2, 11], [44, -54, 24], [5, 62, 6], [14, -16, 6], [-30, 48, 13], [0, 0, 6], [-44, 8, 9]],
+};
+
+export const LAYOUTS: Record<string, ZoneLayout> = { thanh_gio_bac: CITY_LAYOUT, binh_nguyen_orc: PLAINS_LAYOUT };
