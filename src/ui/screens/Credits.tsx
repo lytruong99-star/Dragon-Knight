@@ -9,7 +9,7 @@ export function Credits({ onClose }: { onClose: () => void }) {
         <ul>
           <li><b>KayKit</b> — Kay Lousberg: Adventurers Character Pack 1.0, Skeletons Character Pack 1.0, Medieval Hexagon Pack 1.0, Dungeon Remastered 1.0 — <i>CC0 1.0</i>.</li>
           <li><b>Quaternius</b>: Ultimate Monsters, Animal Pack, Monster Pack — <i>CC0 1.0</i>.</li>
-          <li><b>Free Animated Dragons</b> — vinish.dev, <i>CC BY 4.0</i> (bắt buộc ghi công; chi tiết trong CREDITS.md).</li>
+          <li><b>Free Animated Dragons</b> — vinish.dev, <i>CC BY 4.0</i>. Ghi công: “Dragon models by vinish.dev (https://vinish.dev/free-3d-models/dragons), licensed under CC BY 4.0.”</li>
         </ul>
         <h4>Phông chữ</h4>
         <ul>

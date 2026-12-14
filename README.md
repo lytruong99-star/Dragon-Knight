@@ -1,0 +1,77 @@
+# Tàn Lửa Long Vực
+
+RPG chiến thuật **theo lượt** 3D, chơi trên trình duyệt và hoàn toàn offline. Đây là dự án fan-made, kế nhiệm tinh thần *Tamer Saga* (PopPace, đóng cửa năm 2017): chiêu mộ quái vật làm pet, xếp đội hình trên lưới 3×3, tự động đánh theo lượt và dùng tuyệt kỹ khi đầy nộ. Dự án **không liên kết** với PopPace. Mã nguồn, cốt truyện, tên gọi, số liệu, nhạc và hiệu ứng đều là sáng tác mới; mô hình 3D lấy từ các gói có giấy phép CC0 hoặc CC-BY-4.0 (xem [CREDITS.md](CREDITS.md)).
+
+- Công nghệ: TypeScript, React 18, Three.js (WebGL2), mô hình GLB nén meshopt, IndexedDB, Web Audio, Vite, Vitest, Playwright, PWA.
+- Thiết bị mục tiêu: iPad Air (M3) chạy Safari, màn hình ngang. **Chưa kiểm chứng trên Safari hay iPad thật** — mục [Kiểm thử](#kiểm-thử) giải thích lý do.
+
+## Trạng thái hiện tại: v0.1.0, Vertical Slice (Phase 1)
+
+| Phần | Trạng thái |
+|---|---|
+| Thành Gió Bắc (khu SAFE) | Chơi được: lâu đài, quảng trường có đài phun nước, Nhà Triệu Hồi, Học Viện, Lò Rèn, chợ, kho, chuồng ngựa, nông trại pet, hội, tiệm thời trang, đấu trường, cổng dịch chuyển, 19 NPC, chu kỳ ngày–đêm |
+| Bình Nguyên Orc (Lv 1–15, COMBAT) | Chơi được: 4 loại nhóm quái, boss Orc Đại Tướng (đổi pha, có thời gian hồi sinh) |
+| 5 khu còn lại (Rừng Hoa Linh → Long Vực Hắc Ám) | **Chưa chơi được.** Mới có dữ liệu khu và boss trên Bản đồ Thế giới, hiện ở trạng thái khóa. Đây là Phase 2–3 trong [ROADMAP.md](ROADMAP.md) |
+| Chiến đấu | Lưới 3×3, nhân vật + tối đa 4 pet, 5 đội hình, nộ và tuyệt kỹ, 15+ hiệu ứng trạng thái, AI boss. Tốc độ ×1/×2/×4, tự động hoặc thủ công, bỏ qua hoạt cảnh, nhật ký trận, số sát thương nổi |
+| Pet | Album (gặp → đánh bại → khiêu chiến → triệu hồi có đếm giờ → nhận pet), tư chất, kỹ năng, Ấn Thú, phong ấn pet dư thành Ấn Thú, huấn luyện ở nông trại |
+| Trang bị | 10 ô + thời trang; 6 phẩm chất; cường hóa +15 (thất bại không mất cấp); khảm ngọc; phù phép; set đồ. Thời trang thần thoại đổi ngoại hình model |
+| Khác | 4 nghề × 2 giới tính, 5 Long Ấn, thú cưỡi, 14 nhiệm vụ (chính, phụ, hằng ngày), thành tựu, danh hiệu, cửa hàng, kho |
+| Online | **Không có.** Không có máy chủ và không có người chơi khác. Hội và PvP được ghi rõ là "cần máy chủ". Đấu Trường chỉ đấu với đội quái do AI điều khiển |
+
+## Chạy dự án
+
+```bash
+npm install
+npm run dev          # http://localhost:5173  (mở trên iPad bằng IP máy tính, cùng mạng LAN)
+npm run build        # tsc + vite build → dist/
+npm run preview      # chạy bản build (service worker / PWA chỉ hoạt động ở đây)
+```
+
+Công cụ cho nhà phát triển:
+- Asset Manager và Data Editor: vào Cài đặt → "Asset Manager & Data Editor".
+- Cảnh thử riêng: `/?harness=battle` (trận đấu) và `/?harness=world&zone=binh_nguyen_orc` (thế giới).
+
+## Điều khiển
+
+| | Cảm ứng (iPad) | Bàn phím / chuột |
+|---|---|---|
+| Di chuyển | Joystick góc trái, hoặc chạm mặt đất (tự tìm đường) | WASD / phím mũi tên, nhấp mặt đất |
+| Camera | Kéo 1 ngón để xoay 360°, chụm 2 ngón để zoom, nút Camera để đặt lại | Kéo chuột, con lăn, Q xoay, Home đặt lại |
+| Tương tác | Chạm NPC / quái / cổng, hoặc nút Tương tác | E |
+| Bảng | Thanh menu dưới cùng | C nhân vật · B túi · P pet · U album · F đội hình · K kỹ năng · L Long Ấn · H thú cưỡi · M bản đồ · J nhiệm vụ · R cưỡi · Esc đóng |
+| Trận đấu | Nút tốc độ, Tự động, Bỏ qua, Nhật ký | 1 / 2 / 4 đổi tốc độ, A bật/tắt tự động |
+
+## Lưu dữ liệu
+
+- Có 3 slot lưu trong IndexedDB. Game tự lưu sau mỗi thay đổi quan trọng, định kỳ 30 giây, khi ẩn tab và khi đóng trang.
+- Mỗi lần ghi đều giữ một bản sao lưu; màn hình tiêu đề có nút "Khôi phục bản sao lưu".
+- Có thể xuất/nhập file JSON (Cài đặt, hoặc màn hình tiêu đề).
+- Save có `schemaVersion` và bộ chuyển đổi tự động khi nạp bản lưu cũ (`src/persistence/save.ts`).
+- Nếu trình duyệt chặn IndexedDB, game chuyển sang lưu trong bộ nhớ và hiện cảnh báo rõ ràng.
+
+## Kiểm thử
+
+```bash
+npm test                 # Vitest: 36 test — chiến đấu, save/migration, dữ liệu, điều hướng, hành động, Vertical Slice 4 nghề
+npm run assets:validate  # kiểm tra assets/manifest.json: file, sha256, header GLB, giấy phép, ghi công
+npm run e2e              # Playwright (Chromium + SwiftShader): vòng chơi qua UI thật + trận boss
+npx vite-node scripts/make-e2e-fixture.ts   # tạo lại bản lưu mẫu cho E2E trận boss
+```
+
+Kết quả đã chạy thật ở phiên bản này nằm trong [CHANGELOG.md](CHANGELOG.md).
+
+**Giới hạn của kiểm thử:**
+- E2E chạy trên Chromium headless với WebGL giả lập bằng phần mềm (SwiftShader), không phải Safari và không phải iPad.
+- Số FPS hiển thị trong Cài đặt là số đo thực trên thiết bị đang chạy. Trong môi trường SwiftShader đo được khoảng 20 FPS, nhưng con số này **không đại diện** cho iPad.
+- Chưa có số đo nào trên iPad Air M3.
+
+Ảnh chụp màn hình của lần chạy E2E nằm trong [`screenshots/`](screenshots).
+
+## Tài liệu
+
+- [ARCHITECTURE.md](ARCHITECTURE.md): kiến trúc, các lớp, luồng dữ liệu.
+- [GAME_DESIGN.md](GAME_DESIGN.md): thiết kế gameplay và số liệu.
+- [HANDOVER.md](HANDOVER.md): bàn giao cho người hoặc agent tiếp theo (Antigravity, Codex…).
+- [AGENTS.md](AGENTS.md) và [CLAUDE.md](CLAUDE.md): quy tắc cho AI agent.
+- [ROADMAP.md](ROADMAP.md), [CHANGELOG.md](CHANGELOG.md), [CREDITS.md](CREDITS.md).
+- [docs/REFERENCE_RESEARCH.md](docs/REFERENCE_RESEARCH.md): thông tin đã kiểm chứng về Tamer Saga, tách bạch với phần tự thiết kế.
