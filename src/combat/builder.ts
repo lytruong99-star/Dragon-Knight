@@ -19,6 +19,8 @@ export interface BattleContext {
   /** Loài chính (album challenge / boss). */
   speciesId?: string;
   enemies: { speciesId: string; level: number }[];
+  /** Hạng Đấu Trường luyện tập (kind = 'arena'). */
+  arenaTier?: number;
 }
 
 export function heroCombatant(save: SaveData, slot: number): CombatantInput {

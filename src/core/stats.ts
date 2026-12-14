@@ -40,6 +40,13 @@ export function baseCombatStats(): StatBlock {
   return { hp: 0, patk: 0, matk: 0, pdef: 0, mdef: 0, spd: 0, crit: 5, acc: 95, dodge: 5, block: 0, critDmg: 150 };
 }
 
+/** Khối chỉ số đầy đủ: giá trị mặc định (crit/acc/dodge/critDmg…) bị GHI ĐÈ — không cộng — bởi khối từ dữ liệu. */
+export function withDefaults(b: Partial<StatBlock>): StatBlock {
+  const r = baseCombatStats();
+  for (const k of STAT_KEYS) if (b[k] != null) r[k] = b[k] as number;
+  return r;
+}
+
 export function addStats(a: StatBlock, b: Partial<StatBlock>, mul = 1): StatBlock {
   const r = { ...a };
   for (const k of STAT_KEYS) if (b[k] != null) r[k] += (b[k] as number) * mul;

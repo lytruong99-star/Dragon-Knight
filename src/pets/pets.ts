@@ -1,5 +1,5 @@
 import { Rng, makeUid } from '../core/rng';
-import { addStats, baseCombatStats, roundStats, type StatBlock } from '../core/stats';
+import { addStats, roundStats, withDefaults, type StatBlock } from '../core/stats';
 import { DB } from '../data';
 import { PROGRESSION, QUALITY_INFO } from '../data/config';
 import type { SpeciesDef } from '../data/schema';
@@ -21,7 +21,7 @@ export function createPet(speciesId: string, rng: Rng, level = 1): PetInstance {
 
 /** Chỉ số quái/pet theo cấp (không tư chất) — dùng cho quái hoang dã. */
 export function speciesStats(sp: SpeciesDef, level: number, mult = 1): StatBlock {
-  const s = addStats(addStats(baseCombatStats(), sp.baseStats), sp.growth, level - 1);
+  const s = addStats(withDefaults(sp.baseStats), sp.growth, level - 1);
   for (const k of APT_KEYS) s[k] *= mult;
   return roundStats(s);
 }
@@ -30,7 +30,7 @@ export function petStats(p: PetInstance, inventory: ItemInstance[] = []): StatBl
   const sp = DB.species.get(p.speciesId);
   const q = QUALITY_INFO[sp.quality].mult;
   const pm = PROGRESSION.petPowerMult;
-  let s = addStats(baseCombatStats(), sp.baseStats);
+  let s = withDefaults(sp.baseStats);
   for (const k of APT_KEYS) {
     const g = (sp.growth[k] ?? 0) * (p.level - 1) * p.growth;
     s[k] = (s[k] + g) * p.aptitude[k] * q * (k === 'spd' ? 1 : pm);

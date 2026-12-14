@@ -561,6 +561,83 @@ export class WorldView implements View {
     return !!this.mount;
   }
 
+  /** Bật/tắt view khi chuyển sang cảnh chiến đấu (giữ nguyên trạng thái thế giới). */
+  setActive(active: boolean) {
+    this.paused = !active;
+    this.cam.enabled = active;
+    this.overlay.root.style.display = active ? '' : 'none';
+    this.keys.clear();
+    this.joy.set(0, 0);
+    if (!active) this.stopPath();
+  }
+
+  /** Vị trí một đối tượng tương tác (cổng, NPC, boss…) để tự tìm đường. */
+  interactPos(kind: 'npc' | 'gate' | 'boss' | 'arena', id?: string): [number, number] | null {
+    const it = this.interact.find((i) => i.kind === kind && (!id || i.id === id));
+    if (!it) return null;
+    const p = it.obj.getWorldPosition(tmpV);
+    return [p.x, p.z];
+  }
+
+  /** Đi tới đối tượng tương tác rồi kích hoạt nó. */
+  goToInteract(kind: 'npc' | 'gate' | 'boss' | 'arena', id?: string) {
+    const it = this.interact.find((i) => i.kind === kind && (!id || i.id === id));
+    if (!it) return false;
+    const p = it.obj.getWorldPosition(new THREE.Vector3());
+    return this.goTo(p.x, p.z, () => this.trigger(it), Math.min(2.2, it.radius * 0.7));
+  }
+
+  get heroPos(): [number, number] {
+    return [this.player.position.x, this.player.position.z];
+  }
+
+  get heroYaw() {
+    return this.player.rotation.y;
+  }
+
+  get cameraYaw() {
+    return this.cam.yaw;
+  }
+
+  /** Ảnh nền minimap (vẽ một lần): chất liệu mặt đất + công trình chắn đường. Trả về [canvas, nửa cạnh (m)]. */
+  minimapBase(): { canvas: HTMLCanvasElement; half: number } {
+    if (this.mmCache) return this.mmCache;
+    const R = 256, half = Math.min(this.terrain.spec.size / 2, this.layout.walkRadius + 12);
+    const c = document.createElement('canvas');
+    c.width = c.height = R;
+    const g = c.getContext('2d')!;
+    const img = g.createImageData(R, R);
+    const S = this.terrain.spec.size, mr = this.terrain.maskRes, md = this.terrain.maskData;
+    const cols = [[150, 112, 70], [170, 166, 150], [222, 196, 130], [120, 120, 118]];
+    for (let y = 0; y < R; y++) for (let x = 0; x < R; x++) {
+      const wx = (x / R) * 2 * half - half, wz = (y / R) * 2 * half - half;
+      const mx = Math.min(mr - 1, Math.max(0, Math.floor(((wx + S / 2) / S) * mr))), my = Math.min(mr - 1, Math.max(0, Math.floor(((wz + S / 2) / S) * mr)));
+      let r = 92, gg = 138, b = 70;
+      for (let k = 0; k < 4; k++) {
+        const a = md[(my * mr + mx) * 4 + k] / 255;
+        if (a > 0) { r = r * (1 - a) + cols[k][0] * a; gg = gg * (1 - a) + cols[k][1] * a; b = b * (1 - a) + cols[k][2] * a; }
+      }
+      if (this.nav.blocked(wx, wz)) { r *= 0.45; gg *= 0.42; b *= 0.4; }
+      if (Math.hypot(wx, wz) > this.layout.walkRadius) { r *= 0.7; gg *= 0.7; b *= 0.7; }
+      const i = (y * R + x) * 4;
+      img.data[i] = r; img.data[i + 1] = gg; img.data[i + 2] = b; img.data[i + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+    this.mmCache = { canvas: c, half };
+    return this.mmCache;
+  }
+  private mmCache: { canvas: HTMLCanvasElement; half: number } | null = null;
+
+  /** Danh sách điểm cho minimap. */
+  minimapPoints() {
+    const out: { kind: string; x: number; z: number; label?: string }[] = [];
+    for (const [id, n] of this.npcs) out.push({ kind: n.mark.textContent ? 'quest' : 'npc', x: n.actor.root.position.x, z: n.actor.root.position.z, label: id });
+    for (const g of this.groups.values()) if (g.actor) out.push({ kind: 'monster', x: g.actor.root.position.x, z: g.actor.root.position.z });
+    if (this.boss?.actor.root.visible) out.push({ kind: 'boss', x: this.boss.actor.root.position.x, z: this.boss.actor.root.position.z });
+    for (const i of this.interact) if (i.kind === 'gate' || i.kind === 'arena') { const p = i.obj.getWorldPosition(tmpV); out.push({ kind: i.kind, x: p.x, z: p.z }); }
+    return out;
+  }
+
   // ------------------------------------------------------------------ Vòng lặp
   update(dt: number, t: number) {
     if (!this.loaded) return;

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="70%">
+      <stop offset="0" stop-color="#4a2238"/>
+      <stop offset=".65" stop-color="#1e1020"/>
+      <stop offset="1" stop-color="#0c070e"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe7a8"/>
+      <stop offset=".55" stop-color="#e8c170"/>
+      <stop offset="1" stop-color="#8a6526"/>
+    </linearGradient>
+    <linearGradient id="fire" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#b8240e"/>
+      <stop offset=".45" stop-color="#ff7a1a"/>
+      <stop offset=".8" stop-color="#ffd24a"/>
+      <stop offset="1" stop-color="#fff2c0"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="url(#gold)" stroke-width="14"/>
+  <circle cx="256" cy="256" r="172" fill="none" stroke="#8a6526" stroke-width="4" stroke-dasharray="6 10"/>
+  <!-- cánh rồng -->
+  <path d="M256 300 C200 250 130 250 92 190 C150 205 175 190 200 165 C205 205 230 230 256 238Z" fill="url(#gold)" opacity=".92"/>
+  <path d="M256 300 C312 250 382 250 420 190 C362 205 337 190 312 165 C307 205 282 230 256 238Z" fill="url(#gold)" opacity=".92"/>
+  <!-- ngọn lửa tàn -->
+  <path d="M256 412 C188 400 168 340 196 292 C206 318 222 326 232 322 C214 280 232 222 276 190 C268 232 292 258 312 276 C336 300 342 330 330 356 C320 388 292 408 256 412Z" fill="url(#fire)"/>
+  <path d="M256 392 C226 386 216 358 230 336 C238 350 248 352 252 348 C246 326 256 300 274 288 C272 310 290 326 298 342 C306 362 290 390 256 392Z" fill="#fff2c0" opacity=".85"/>
+</svg>

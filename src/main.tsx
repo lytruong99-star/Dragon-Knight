@@ -7,6 +7,9 @@ import '@fontsource/be-vietnam-pro/latin-800.css';
 import '@fontsource/cormorant-garamond/vietnamese-700.css';
 import '@fontsource/cormorant-garamond/latin-700.css';
 import './ui/styles.css';
+import { registerServiceWorker } from './platform/pwa';
+
+registerServiceWorker();
 
 const params = new URLSearchParams(location.search);
 const root = document.getElementById('root')!;
@@ -16,5 +19,8 @@ if (params.get('harness') === 'battle') {
 } else if (params.get('harness') === 'world') {
   import('./dev/harness').then((m) => m.runWorldHarness(root, params.get('zone') ?? 'thanh_gio_bac'));
 } else {
-  import('./ui/boot').then((m) => m.boot(root));
+  Promise.all([import('./data/overrides-store'), import('./ui/boot')]).then(([o, m]) => {
+    o.applyStoredDataOverrides();
+    m.boot(root);
+  });
 }

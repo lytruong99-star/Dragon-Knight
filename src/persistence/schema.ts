@@ -95,6 +95,10 @@ export interface SaveData {
   flags: Record<string, boolean>;
   settings: Settings;
   rngSeed: number;
+  /** Đấu Trường luyện tập (tùy chọn — không cần migration). */
+  arena?: { date: string; wins: number; rating: number };
+  /** Nhiệm vụ đang theo dõi trên HUD. */
+  trackedQuest?: string;
 }
 
 export const DEFAULT_SETTINGS: Settings = {

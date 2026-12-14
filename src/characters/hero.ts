@@ -1,5 +1,5 @@
 import { applyPctBonus } from '../core/bonus';
-import { addStats, baseCombatStats, roundStats, type StatBlock } from '../core/stats';
+import { addStats, baseCombatStats, roundStats, withDefaults, type StatBlock } from '../core/stats';
 import { DB } from '../data';
 import { PROGRESSION } from '../data/config';
 import type { ClassDef, EquipSlot, SkillDef } from '../data/schema';
@@ -14,7 +14,7 @@ export function heroClass(save: SaveData): ClassDef {
 }
 
 export function classBaseStats(cls: ClassDef, level: number): StatBlock {
-  return addStats(addStats(baseCombatStats(), cls.baseStats), cls.growth, level - 1);
+  return addStats(withDefaults(cls.baseStats), cls.growth, level - 1);
 }
 
 export function equippedInstances(save: SaveData): ItemInstance[] {

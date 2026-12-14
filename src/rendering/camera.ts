@@ -22,6 +22,8 @@ export class FollowCamera {
   private dist0 = 0;
   private moved = false;
   private disposers: (() => void)[] = [];
+  /** Tắt khi view không hoạt động (ví dụ thế giới đang ẩn sau màn chiến đấu). */
+  enabled = true;
 
   constructor(readonly camera: THREE.PerspectiveCamera, el: HTMLElement) {
     this.defaults = { yaw: this.yaw, pitch: this.pitch, distance: this.distance };
@@ -30,6 +32,7 @@ export class FollowCamera {
       this.disposers.push(() => el.removeEventListener(n, f as EventListener));
     };
     on('pointerdown', (e) => {
+      if (!this.enabled) return;
       el.setPointerCapture?.(e.pointerId);
       this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now() });
       this.moved = false;
@@ -68,6 +71,7 @@ export class FollowCamera {
     on('pointerup', up);
     on('pointercancel', up);
     on('wheel', (e) => {
+      if (!this.enabled) return;
       e.preventDefault();
       this.distance = THREE.MathUtils.clamp(this.distance * (1 + Math.sign(e.deltaY) * 0.08), this.minDist, this.maxDist);
     }, { passive: false });

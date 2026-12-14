@@ -25,6 +25,9 @@ const CH: Record<Exclude<GroundKind, 'grass'>, number> = { dirt: 0, cobble: 1, s
 
 export class Terrain {
   readonly mesh: THREE.Mesh;
+  /** Mặt nạ chất liệu 512×512 RGBA (dirt/cobble/sand/stone) — dùng cho minimap. */
+  maskData!: Uint8Array;
+  readonly maskRes = 512;
   constructor(readonly spec: TerrainSpec) {
     const res = 512;
     const S = spec.size;
@@ -59,6 +62,7 @@ export class Terrain {
     }
     if (spec.base !== 'grass') for (let i = 0; i < res * res; i++) out.data[i * 4 + CH[spec.base]] = Math.max(out.data[i * 4 + CH[spec.base]], 255);
     // DataTexture (không premultiply alpha như canvas) — kênh A chứa lớp đá.
+    this.maskData = out.data;
     const maskTex = new THREE.DataTexture(out.data, res, res, THREE.RGBAFormat);
     maskTex.magFilter = THREE.LinearFilter;
     maskTex.minFilter = THREE.LinearMipmapLinearFilter;

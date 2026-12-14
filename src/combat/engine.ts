@@ -32,7 +32,7 @@ export class Battle {
   winner: Side | 'draw' | null = null;
   private queue: string[] = [];
   private teams: Record<Side, TeamEffects>;
-  private maxRounds: number;
+  readonly maxRounds: number;
   private firedPhases = new Set<string>();
 
   constructor(private setup: BattleSetup) {

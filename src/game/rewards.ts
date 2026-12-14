@@ -10,6 +10,7 @@ import { onQuestEvent, questState } from '../quests/quests';
 import { addHeroExp } from '../progression/hero-progress';
 import { ACHIEVEMENTS } from '../progression/leveling';
 import type { SaveData } from '../persistence/schema';
+import { arenaReward } from './arena';
 
 export interface BattleRewards {
   win: boolean;
@@ -24,6 +25,7 @@ export interface BattleRewards {
   questsReady: string[];
   achievements: string[];
   stats: ReturnType<Battle['summary']>;
+  arena?: ReturnType<typeof arenaReward>;
 }
 
 /** Áp kết quả trận vào save. Thua: không mất gì ngoài thời gian (đúng tinh thần thân thiện, không pay-to-win). */
@@ -35,6 +37,14 @@ export function applyBattleResult(save: SaveData, battle: Battle, ctx: BattleCon
   for (const s of summary) if (s.side === 'A') save.stats.dmgDealt += s.dmgDealt;
   const enemies = battle.units.filter((u) => u.side === 'B' && u.speciesId);
   for (const e of enemies) markSeen(save, e.speciesId!);
+  // Đấu Trường luyện tập: không tính hạ quái/rơi đồ/EXP (tránh cày trong khu an toàn), chỉ vàng + danh vọng có giới hạn ngày.
+  if (ctx.kind === 'arena') {
+    if (win) save.stats.wins++; else save.stats.losses++;
+    res.arena = arenaReward(save, ctx.arenaTier ?? 0, win);
+    res.gold = res.arena.gold;
+    res.achievements = checkAchievements(save);
+    return res;
+  }
   if (!win) {
     save.stats.losses++;
     return res;
