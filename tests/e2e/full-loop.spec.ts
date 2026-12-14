@@ -93,7 +93,7 @@ test('vòng chơi mới: thành phố → nhiệm vụ → Bình Nguyên Orc →
   if (!(await vis(page, '.dialog'))) { await followTracker(page); await page.waitForSelector('.dialog'); }
   expect(await talk(page)).toBe('accept');
   if (await vis(page, '.dialog')) await page.locator('.dlg-opt.bye').click();
-  await followTracker(page, 120_000); // đi tới cổng → chuyển khu
+  await followTracker(page); // đi tới cổng → chuyển khu
   await waitWorld(page, 180_000, 'binh_nguyen_orc');
   expect(await S(page, (s) => [s.world.zone.id, s.world.zone.type])).toEqual(['binh_nguyen_orc', 'COMBAT']);
   await page.waitForTimeout(1500);
@@ -127,7 +127,7 @@ test('vòng chơi mới: thành phố → nhiệm vụ → Bình Nguyên Orc →
     await closeResult(page);
   }
   // Gặp Wren để trả Q3, nhận Q4
-  await followTracker(page, 120_000);
+  await followTracker(page);
   await page.waitForSelector('.dialog');
   expect(await talk(page)).toBe('turnin');
   if (!(await vis(page, '.dialog'))) { await followTracker(page); await page.waitForSelector('.dialog'); }

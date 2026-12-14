@@ -667,7 +667,9 @@ export class WorldView implements View {
       const [tx, tz] = this.path[0];
       const p = this.player.position;
       const d = Math.hypot(tx - p.x, tz - p.z);
-      if (d < 0.35) {
+      // Chốt vào điểm mốc khi bước của khung hình này dài hơn quãng còn lại (tránh đi lố rồi dao động khi tốc độ cao / FPS thấp)
+      if (d < Math.max(0.35, speed * dt)) {
+        if (!this.nav.blocked(tx, tz)) { p.x = tx; p.z = tz; }
         this.path.shift();
         if (!this.path.length) {
           if (this.tapMarker) this.tapMarker.visible = false;

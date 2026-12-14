@@ -23,8 +23,22 @@ export async function waitWorld(page: Page, timeout = 180_000, zoneId?: string) 
   await page.waitForSelector('.hud', { timeout });
 }
 
+const panelOpen = (page: Page) => S(page, (s) => s.ui.panel != null);
+
 export async function closePanels(page: Page) {
-  for (let i = 0; i < 3 && (await vis(page, '.panel-wrap .btn-close')); i++) await page.locator('.panel-wrap .btn-close').last().click();
+  // Bảng có thể tự đóng giữa chừng (vd. quái chạm vào người chơi → vào trận) — khi đó bỏ qua.
+  // Dưới SwiftShader, click đôi khi đã được xử lý nhưng Playwright vẫn báo quá giờ, nên kiểm
+  // bằng trạng thái thật; nếu bảng vẫn mở thì dùng phím Esc (HUD hỗ trợ Esc để đóng bảng).
+  // Esc bị HUD bỏ qua khi focus nằm trong <input> (vd. checkbox vừa tick) → bỏ focus trước khi nhấn.
+  for (let i = 0; i < 4 && (await panelOpen(page)); i++) {
+    if (i % 2 === 0) await page.locator('.panel-wrap .btn-close').last().click({ timeout: 15_000 }).catch(() => {});
+    else {
+      await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+      if (await panelOpen(page)) await page.keyboard.press('Escape');
+    }
+    await page.waitForFunction(() => (window as any).__session.ui.panel == null, null, { timeout: 10_000, polling: 200 }).catch(() => {});
+  }
+  expect(await panelOpen(page)).toBe(false);
 }
 
 /** Mở bảng bằng thanh menu dưới cùng (chữ trên nút). */
@@ -38,6 +52,10 @@ export async function openMenu(page: Page, label: string) {
 export async function finishBattle(page: Page, opts: { skip?: boolean; watchMs?: number; onWatch?: () => Promise<void> } = {}) {
   await page.waitForFunction(() => (window as any).__session.ui.screen === 'battle', null, { timeout: 60_000 });
   await page.waitForSelector('.bhud', { timeout: 120_000 });
+  // Bảo đảm tốc độ ×4 bằng nút trên HUD trận (phòng khi chưa kịp đặt trong Cài đặt)
+  for (let i = 0; i < 3 && (await S(page, (s) => s.save.settings.battleSpeed)) !== 4; i++) {
+    await page.locator('.ctrl-btn[title^="Tốc độ"]').click({ timeout: 3000 }).catch(() => {});
+  }
   if (opts.watchMs) await page.waitForTimeout(opts.watchMs);
   if (opts.onWatch) await opts.onWatch();
   if (opts.skip !== false) {
@@ -78,15 +96,29 @@ export async function talk(page: Page): Promise<'turnin' | 'accept' | 'bye'> {
   return 'bye';
 }
 
-/** Bấm mục nhiệm vụ đầu tiên trên HUD (tự tìm đường) và chờ tới khi có hội thoại/trận/đổi khu. */
-export async function followTracker(page: Page, timeout = 90_000) {
+/**
+ * Bấm mục nhiệm vụ đầu tiên trên HUD (tự tìm đường) và chờ tới khi có hội thoại/trận/đổi khu.
+ * Dưới SwiftShader khung hình rất thấp nên nhân vật đi chậm; vì vậy chỉ báo lỗi khi nhân vật
+ * ĐỨNG YÊN quá `stallMs` (kẹt thật), còn tổng thời gian được phép tới `maxMs`.
+ */
+export async function followTracker(page: Page, stallMs = 45_000, maxMs = 8 * 60_000) {
   await closePanels(page);
   await page.locator('.hq-item').first().click();
   await page.waitForTimeout(600);
-  await page.waitForFunction(() => {
-    const s = (window as any).__session;
-    return !!s.ui.dialog || s.ui.screen === 'battle' || !!s.ui.loading || (s.world && !s.world.path?.length);
-  }, null, { timeout, polling: 300 });
+  const start = Date.now();
+  let last = '', lastMove = Date.now();
+  for (;;) {
+    const st = await S(page, (s) => {
+      const w = s.world, p = w?.player?.position;
+      const done = !!s.ui.dialog || s.ui.screen === 'battle' || !!s.ui.loading || (w && !w.path?.length);
+      return { done, pos: p ? `${p.x.toFixed(1)},${p.z.toFixed(1)}` : '' };
+    });
+    if (st.done) return;
+    if (st.pos !== last) { last = st.pos; lastMove = Date.now(); }
+    if (Date.now() - lastMove > stallMs) throw new Error(`followTracker: nhân vật đứng yên tại ${last} quá ${stallMs} ms`);
+    if (Date.now() - start > maxMs) throw new Error(`followTracker: quá ${maxMs} ms vẫn chưa tới nơi (vị trí ${last})`);
+    await page.waitForTimeout(500);
+  }
 }
 
 export async function questState(page: Page, id: string): Promise<string> {

@@ -17,7 +17,7 @@ export class Overlay {
   readonly root: HTMLDivElement;
   private anchors = new Set<Anchor>();
   private v = new THREE.Vector3();
-  private floaters: { el: HTMLElement; pos: THREE.Vector3; t: number; life: number; rise: number }[] = [];
+  private floaters: { el: HTMLElement; pos: THREE.Vector3; t: number; life: number; rise: number; lift: number; liftCur: number }[] = [];
 
   constructor(parent: HTMLElement) {
     this.root = document.createElement('div');
@@ -51,7 +51,11 @@ export class Overlay {
     el.style.left = '0';
     el.style.top = '0';
     this.root.appendChild(el);
-    this.floaters.push({ el, pos: pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 0.6, 0, (Math.random() - 0.5) * 0.4)), t: 0, life, rise });
+    // Chữ mới luôn xuất phát ở dưới; các chữ đang bay gần đó được đẩy lên một bậc. Đường bay đơn điệu nên
+    // chữ cũ luôn ở trên chữ mới ≥ 1 bậc → không đè nhau kể cả ở tốc độ ×4 (nhiều số liên tiếp).
+    for (const f of this.floaters) if (Math.abs(f.pos.x - pos.x) < 1.2 && Math.abs(f.pos.z - pos.z) < 1.2) f.lift = Math.min(f.lift + 0.42, 1.7);
+    const p = pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 0.3, 0, (Math.random() - 0.5) * 0.2));
+    this.floaters.push({ el, pos: p, t: 0, life, rise, lift: 0, liftCur: 0 });
   }
 
   update(camera: THREE.Camera, dt: number) {
@@ -72,8 +76,9 @@ export class Overlay {
       f.t += dt;
       const k = f.t / f.life;
       if (k >= 1) { f.el.remove(); this.floaters.splice(i, 1); continue; }
+      f.liftCur += (f.lift - f.liftCur) * Math.min(1, dt * 20);
       this.v.copy(f.pos);
-      this.v.y += f.rise * (1 - Math.pow(1 - k, 2));
+      this.v.y += f.rise * (1 - Math.pow(1 - k, 2)) + f.liftCur;
       this.v.project(camera);
       const sc = k < 0.15 ? 0.6 + (k / 0.15) * 0.6 : 1.2 - Math.min(0.2, (k - 0.15));
       f.el.style.opacity = String(k > 0.7 ? 1 - (k - 0.7) / 0.3 : 1);

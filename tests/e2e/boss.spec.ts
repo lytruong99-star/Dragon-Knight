@@ -20,15 +20,21 @@ test('boss Bình Nguyên Orc: nhập bản lưu → tự tìm đường → đá
   await page.locator('.slot-card').first().getByRole('button', { name: 'Tiếp tục', exact: true }).click();
   await waitWorld(page);
   expect(await S(page, (s) => [s.save.world.zoneId, s.save.player.level >= 11])).toEqual(['binh_nguyen_orc', true]);
-  // Tốc độ ×4
-  await page.locator('.hud-tr-btns .ico-btn').last().click();
-  await page.locator('.settings .seg button', { hasText: '×4' }).click();
-  await closePanels(page);
+  // Tốc độ ×4 (nếu quái đã chạm vào người chơi thì finishBattle sẽ đặt lại trên HUD trận)
+  if ((await screen(page)) === 'world') {
+    await page.locator('.hud-tr-btns .ico-btn').last().click({ timeout: 5000 }).catch(() => {});
+    await page.locator('.settings .seg button', { hasText: '×4' }).click({ timeout: 5000 }).catch(() => {});
+    await closePanels(page);
+  }
 
   // Tự tìm đường tới boss; nếu quái dọc đường chạm vào thì đánh xong rồi đi tiếp
   let bossStarted = false;
   for (let i = 0; i < 8 && !bossStarted; i++) {
-    if ((await screen(page)) !== 'battle') await followTracker(page, 150_000);
+    if ((await screen(page)) !== 'battle') {
+      await followTracker(page);
+      // Tới nơi → callback tương tác mở trận sau một nhịp; chờ ngắn trước khi kiểm tra
+      await page.waitForFunction(() => (window as any).__session.ui.screen === 'battle', null, { timeout: 8000, polling: 200 }).catch(() => {});
+    }
     if ((await screen(page)) === 'battle' || (await vis(page, '.bhud'))) {
       await page.waitForSelector('.bhud', { timeout: 120_000 });
       const kind = await S(page, (s) => s.ui.battle?.ctx.kind);
@@ -47,6 +53,11 @@ test('boss Bình Nguyên Orc: nhập bản lưu → tự tìm đường → đá
   });
   await page.screenshot({ path: SHOTS + '11-boss-result.png' });
   expect(win).toBe(true);
+  // Hồi quy: nhật ký trận vẫn tự cuộn xuống cuối sau khi chạm giới hạn 80 dòng
+  const blog = await page.evaluate(() => { const el = document.querySelector('.blog'); return el ? { lines: el.children.length, gap: el.scrollHeight - el.scrollTop - el.clientHeight } : null; });
+  expect(blog).not.toBeNull();
+  expect(blog!.lines).toBe(80);
+  expect(blog!.gap).toBeLessThan(40);
   await closeResult(page);
   expect(await S(page, (s) => s.save.stats.kills['orc_warlord'])).toBe(1);
 
@@ -54,12 +65,18 @@ test('boss Bình Nguyên Orc: nhập bản lưu → tự tìm đường → đá
   await page.locator('.act-btn[title="Về thành"]').click();
   await waitWorld(page, 180_000, 'thanh_gio_bac');
   expect(await S(page, (s) => s.world.zone.id)).toBe('thanh_gio_bac');
-  await followTracker(page, 120_000);
+  await followTracker(page);
   await page.waitForSelector('.dialog');
   expect(await talk(page)).toBe('turnin');
   expect(await S(page, (s) => s.save.emblems.unlocked)).toContain('emblem_fire');
   await openMenu(page, 'Long Ấn');
-  await page.locator('.emblem-card', { hasText: 'Long Ấn Hỏa' }).getByRole('button', { name: 'Kích hoạt', exact: true }).click();
+  const card = page.locator('.emblem-card', { hasText: 'Long Ấn Hỏa' });
+  // Phần thưởng nhiệm vụ tự kích hoạt Long Ấn đầu tiên → thử tắt rồi bật lại qua UI
+  if (await card.getByRole('button', { name: 'Tắt', exact: true }).isVisible()) {
+    await card.getByRole('button', { name: 'Tắt', exact: true }).click();
+    expect(await S(page, (s) => s.save.emblems.active)).toBe(null);
+  }
+  await card.getByRole('button', { name: 'Kích hoạt', exact: true }).click();
   expect(await S(page, (s) => s.save.emblems.active)).toBe('emblem_fire');
   await page.screenshot({ path: SHOTS + '12-emblem.png' });
   expect(errors).toEqual([]);

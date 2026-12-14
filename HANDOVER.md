@@ -61,3 +61,18 @@ Trong game:
 1. Chạy typecheck, `npm test`, `npm run assets:validate`, `npm run build` (và `npm run e2e` khi có thời gian).
 2. Cập nhật `CHANGELOG.md` và `package.json` version.
 3. Commit, sau đó gắn tag `vX.Y.Z`.
+
+## Đưa mã lên GitHub
+
+Kho git local hiện **chưa có remote**. Phiên làm việc trên cloud không có repo GitHub nào dành cho dự án và không có quyền tạo repo mới, nên mã chưa được đẩy lên đâu cả. Chủ dự án tự làm như sau:
+
+1. Tạo một repo **rỗng** trên GitHub. Không tạo sẵn README hay .gitignore để tránh xung đột lịch sử.
+2. Chạy trong thư mục dự án:
+
+   ```bash
+   git remote add origin https://github.com/<tài-khoản>/<tên-repo>.git
+   git push -u origin main
+   git push origin --tags
+   ```
+
+Không dùng `--force`. Repo không chứa token hay khóa API; nếu sau này cần, đặt trong biến môi trường và đừng commit.

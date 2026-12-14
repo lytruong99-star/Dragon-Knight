@@ -17,7 +17,11 @@ export function BattleHud() {
   const [banner, setBanner] = useState<typeof b.banner>(null);
   const [ult, setUlt] = useState<typeof b.ult>(null);
 
-  useEffect(() => { logRef.current?.scrollTo({ top: 1e6 }); }, [b.log.length]);
+  // Log bị cắt còn 80 dòng nên độ dài ngừng thay đổi → theo dõi id dòng cuối. Chỉ tự cuộn khi người chơi
+  // đang ở cuối danh sách (cho phép kéo lên đọc lại mà không bị giật xuống).
+  const logStick = useRef(true);
+  const lastLogId = b.log.length ? b.log[b.log.length - 1].id : -1;
+  useEffect(() => { if (logStick.current) logRef.current?.scrollTo({ top: 1e6 }); }, [lastLogId, logOpen]);
   useEffect(() => {
     if (!b.banner) return;
     setBanner(b.banner);
@@ -86,7 +90,7 @@ export function BattleHud() {
         <button className="ctrl-btn" onClick={() => s.skipBattle()} title="Bỏ qua hoạt cảnh — tính kết quả ngay">
           <UiIcon name="skip" size={22} /><span>Bỏ qua</span>
         </button>
-        <button className={`ctrl-btn ${logOpen ? 'on' : ''}`} onClick={() => setLogOpen(!logOpen)}>
+        <button className={`ctrl-btn ${logOpen ? 'on' : ''}`} onClick={() => { logStick.current = true; setLogOpen(!logOpen); }}>
           <UiIcon name="quests" size={22} /><span>Nhật ký</span>
         </button>
         <button className="ctrl-btn" onClick={() => bv.cam.reset()}>
@@ -95,7 +99,7 @@ export function BattleHud() {
       </div>
 
       {logOpen && (
-        <div className="blog" ref={logRef}>
+        <div className="blog" ref={logRef} onScroll={(e) => { const el = e.currentTarget; logStick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 40; }}>
           {b.log.map((l) => <div key={l.id} className={`bl ${l.cls ?? ''}`}>{l.text}</div>)}
         </div>
       )}
