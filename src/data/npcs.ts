@@ -1,0 +1,28 @@
+import type { NpcDef } from './schema';
+
+type N = Partial<NpcDef> & Pick<NpcDef, 'id' | 'name' | 'title' | 'zone' | 'modelId' | 'pos' | 'role' | 'greeting'>;
+const n = (x: N): NpcDef => ({ rot: 0, idleAnim: 'Idle', wander: 0, loadout: [], ...x }) as NpcDef;
+
+export const NPCS: NpcDef[] = [
+  // ---------- Thành Gió Bắc ----------
+  n({ id: 'npc_captain', name: 'Aldric', title: 'Đội Trưởng Hiệp Sĩ', zone: 'thanh_gio_bac', modelId: 'char_knight', pos: [5, 2], rot: -0.6, role: 'quest', greeting: 'Hiệp sĩ trẻ! Long Ấn đã chọn ngươi. Gió Bắc đang cần một người lập khế ước.', loadout: ['1H_Sword', 'Round_Shield', 'Knight_Helmet', 'Knight_Cape'], tint: '#e0c070' }),
+  n({ id: 'npc_king', name: 'Edmund III', title: 'Quốc Vương Gió Bắc', zone: 'thanh_gio_bac', modelId: 'char_knight', pos: [0, -27], rot: 0, role: 'quest', greeting: 'Thần dân của ta, Bahamut đã thức tỉnh. Chỉ khế ước giả mới chống lại được hắn.', loadout: ['2H_Sword', 'Knight_Cape'], idleAnim: 'Idle', tint: '#ffd75e' }),
+  n({ id: 'npc_summoner', name: 'Lyra', title: 'Pháp Sư Triệu Hồi', zone: 'thanh_gio_bac', modelId: 'char_mage', pos: [-21, -9], rot: 0.8, role: 'summon', greeting: 'Album Quái Vật ghi lại mọi sinh vật ngươi đánh bại. Hãy để ta giúp ngươi lập khế ước.', loadout: ['2H_Staff', 'Mage_Hat', 'Mage_Cape'], idleAnim: 'Spellcasting', tint: '#c49bff' }),
+  n({ id: 'npc_academy', name: 'Merlin', title: 'Học Giả Học Viện', zone: 'thanh_gio_bac', modelId: 'char_mage', pos: [22, -10], rot: -0.8, role: 'academy', greeting: 'Kỹ năng phải được mài giũa. Mỗi cấp độ ngươi đạt được là một điểm kỹ năng.', loadout: ['1H_Wand', 'Spellbook_open', 'Mage_Hat'], tint: '#7fb2ff' }),
+  n({ id: 'npc_smith', name: 'Brom', title: 'Thợ Rèn', zone: 'thanh_gio_bac', modelId: 'char_barbarian', pos: [19, 13], rot: -1.2, role: 'forge', greeting: 'Cần cường hóa vũ khí? Mang Đá Cường Hóa và vàng tới đây!', loadout: ['2H_Axe', 'Barbarian_Hat'] }),
+  n({ id: 'npc_merchant', name: 'Rosa', title: 'Thương Nhân Chợ Trung Tâm', zone: 'thanh_gio_bac', modelId: 'char_rogue', pos: [-11, 19], rot: 0.4, role: 'shop', greeting: 'Hàng mới về đây! Trang bị, sách kinh nghiệm, thức ăn cho pet...', loadout: ['Rogue_Cape'] }),
+  n({ id: 'npc_storage', name: 'Gord', title: 'Thủ Kho', zone: 'thanh_gio_bac', modelId: 'char_barbarian', pos: [-27, 17], rot: 0.9, role: 'storage', greeting: 'Kho đồ của ngươi được giữ an toàn tuyệt đối.', loadout: ['Mug', 'Barbarian_Cape'] }),
+  n({ id: 'npc_stable', name: 'Finn', title: 'Mã Phu', zone: 'thanh_gio_bac', modelId: 'char_rogue_hooded', pos: [31, 27], rot: -0.9, role: 'stable', greeting: 'Một hiệp sĩ cần một thú cưỡi tốt. Xem chuồng của ta nhé!', loadout: ['Rogue_Cape'] }),
+  n({ id: 'npc_farm', name: 'Hilda', title: 'Chủ Nông Trại Pet', zone: 'thanh_gio_bac', modelId: 'char_rogue', pos: [-31, 31], rot: 0.7, role: 'farm', greeting: 'Pet được huấn luyện ở nông trại sẽ lớn nhanh hơn đấy.', loadout: [] }),
+  n({ id: 'npc_guild', name: 'Bastian', title: 'Hội Trưởng Đại Sảnh', zone: 'thanh_gio_bac', modelId: 'char_knight', pos: [-35, -27], rot: 0.6, role: 'guild', greeting: 'Bang hội cần máy chủ trực tuyến — sẽ mở khi có backend multiplayer.', loadout: ['1H_Sword', 'Spike_Shield'] }),
+  n({ id: 'npc_fashion', name: 'Elise', title: 'Thợ May Thời Trang', zone: 'thanh_gio_bac', modelId: 'char_mage', pos: [11, 24], rot: -0.4, role: 'fashion', greeting: 'Trang phục thần thoại sẽ thay đổi hoàn toàn diện mạo của ngươi!', loadout: ['Spellbook'], tint: '#ff9ad5' }),
+  n({ id: 'npc_arena', name: 'Thorne', title: 'Võ Sư Đấu Trường', zone: 'thanh_gio_bac', modelId: 'char_barbarian', pos: [34, -27], rot: -0.7, role: 'arena', greeting: 'Đấu trường PvE luôn mở cửa. Thử sức với các đội quân tinh nhuệ!', loadout: ['1H_Axe', 'Barbarian_Round_Shield', 'Barbarian_Hat'] }),
+  n({ id: 'npc_gatekeeper', name: 'Sylas', title: 'Người Giữ Cổng Dịch Chuyển', zone: 'thanh_gio_bac', modelId: 'char_mage', pos: [6, 37], rot: -0.3, role: 'teleport', greeting: 'Cổng dịch chuyển dẫn tới các vùng đất đã được giải phóng.', loadout: ['2H_Staff', 'Mage_Cape'], idleAnim: 'Spellcasting' }),
+  n({ id: 'npc_citizen_1', name: 'Tom', title: 'Dân Thành', zone: 'thanh_gio_bac', modelId: 'char_rogue_hooded', pos: [-6, 6], role: 'citizen', greeting: 'Nghe nói Orc lại kéo quân về bình nguyên...', wander: 9 }),
+  n({ id: 'npc_citizen_2', name: 'Mia', title: 'Dân Thành', zone: 'thanh_gio_bac', modelId: 'char_rogue', pos: [8, -14], role: 'citizen', greeting: 'Đài phun nước này có từ thời Long Ấn đầu tiên.', wander: 10 }),
+  n({ id: 'npc_citizen_3', name: 'Gareth', title: 'Lính Tuần Tra', zone: 'thanh_gio_bac', modelId: 'char_knight', pos: [0, 30], role: 'citizen', greeting: 'Thành Gió Bắc là vùng an toàn. Quái vật không thể vào đây.', wander: 14, loadout: ['1H_Sword', 'Rectangle_Shield', 'Knight_Helmet'] }),
+  n({ id: 'npc_citizen_4', name: 'Pip', title: 'Thầy Bói', zone: 'thanh_gio_bac', modelId: 'char_mage', pos: [-16, -2], role: 'citizen', greeting: 'Ta thấy... một con rồng đen trong tương lai của ngươi.', wander: 6, loadout: ['Mage_Hat'] }),
+  // ---------- Bình Nguyên Orc ----------
+  n({ id: 'npc_scout', name: 'Wren', title: 'Trinh Sát Bình Nguyên', zone: 'binh_nguyen_orc', modelId: 'char_rogue_hooded', pos: [5, 62], rot: -0.4, role: 'quest', greeting: 'Cẩn thận, bầy sói và goblin đang lảng vảng khắp bình nguyên.', loadout: ['2H_Crossbow', 'Rogue_Cape'] }),
+  n({ id: 'npc_guard', name: 'Doran', title: 'Lính Gác Tiền Đồn', zone: 'binh_nguyen_orc', modelId: 'char_knight', pos: [14, -16], rot: -0.6, role: 'quest', greeting: 'Doanh trại Orc ở ngay phía đông bắc. Đại Tướng của chúng rất đáng sợ.', loadout: ['1H_Sword', 'Badge_Shield', 'Knight_Helmet'] }),
+];
