@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#20242c;font:12px sans-serif;color:#fff}#g{display:grid;grid-template-columns:repeat(var(--cols),256px);gap:2px}.c{position:relative}.c span{position:absolute;left:4px;top:2px;text-shadow:0 0 3px #000}</style>
+<script type="importmap">{"imports":{"three":"/tan-lua-long-vuc/node_modules/three/build/three.module.js","three/addons/":"/tan-lua-long-vuc/node_modules/three/examples/jsm/"}}</script></head>
+<body><div id="g"></div><script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+const p=new URLSearchParams(location.search);
+const urls=p.get('u').split(',');
+const anim=p.get('anim');
+document.getElementById('g').style.setProperty('--cols', p.get('cols')||6);
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(256,256);renderer.outputColorSpace=THREE.SRGBColorSpace;
+const loader=new GLTFLoader();const draco=new DRACOLoader();draco.setDecoderPath('/tan-lua-long-vuc/node_modules/three/examples/jsm/libs/draco/gltf/');loader.setDRACOLoader(draco);loader.setMeshoptDecoder(MeshoptDecoder);
+const info=[];
+for(const u of urls){
+  const scene=new THREE.Scene();scene.background=new THREE.Color(0x4a5568);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x445566,1.6));const d=new THREE.DirectionalLight(0xffffff,2);d.position.set(3,5,4);scene.add(d);
+  let label=u.split('/').pop();
+  try{
+    const g=await loader.loadAsync(u);
+    const root=g.scene;scene.add(root);
+    let tris=0;root.traverse(o=>{if(o.isMesh){const gi=o.geometry;tris+=(gi.index?gi.index.count:gi.attributes.position.count)/3;}});
+    if(g.animations.length){const m=new THREE.AnimationMixer(root);const clip=g.animations.find(a=>anim&&a.name.toLowerCase().includes(anim))||g.animations.find(a=>/idle/i.test(a.name))||g.animations[0];m.clipAction(clip).play();m.update(0.3);}
+    root.updateMatrixWorld(true);
+    const box=new THREE.Box3().setFromObject(root);const size=box.getSize(new THREE.Vector3());const c=box.getCenter(new THREE.Vector3());
+    const r=Math.max(size.x,size.y,size.z);
+    const cam=new THREE.PerspectiveCamera(35,1,r/100,r*100);cam.position.set(c.x+r*0.9,c.y+r*0.6,c.z+r*1.5);cam.lookAt(c);
+    renderer.render(scene,cam);
+    info.push({u:label,tris:Math.round(tris),anims:g.animations.map(a=>a.name),size:[size.x,size.y,size.z].map(v=>+v.toFixed(2))});
+    label+=` ${Math.round(tris)}t h${size.y.toFixed(1)}`;
+  }catch(e){info.push({u:label,err:String(e)});label+=' ERR';renderer.setClearColor(0x880000);renderer.clear();}
+  const img=new Image();img.src=renderer.domElement.toDataURL();const div=document.createElement('div');div.className='c';div.append(img);const s=document.createElement('span');s.textContent=label;div.append(s);document.getElementById('g').append(div);
+}
+window.__info=info;window.__done=true;
+</script></body></html>

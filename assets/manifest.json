@@ -1,0 +1,4578 @@
+{
+  "schemaVersion": 1,
+  "project": "Tàn Lửa Long Vực",
+  "generatedAt": "2026-12-14T15:14:23.098Z",
+  "notes": [
+    "Mọi model 3D lấy từ nguồn có giấy phép CC0 hoặc CC-BY-4.0, được tối ưu bằng gltf-transform (dedup, prune, resample, weld, meshopt).",
+    "Âm thanh và nhạc nền được tổng hợp thủ tục bằng Web Audio API (src/audio) — không có file âm thanh bên thứ ba.",
+    "Hiệu ứng (VFX) và texture địa hình được sinh thủ tục trong mã nguồn (src/rendering) — sáng tác mới của dự án.",
+    "Tài nguyên CC-BY-4.0 cần giữ dòng attribution khi phân phối lại (xem trường attribution và CREDITS.md)."
+  ],
+  "assets": [
+    {
+      "id": "anim_kaykit_rig_medium",
+      "category": "animations",
+      "file": "assets/animations/anim_kaykit_rig_medium.glb",
+      "version": 1,
+      "sourceFile": "Skeleton_Warrior.glb",
+      "pack": "KayKit Skeletons Character Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0",
+      "tags": [
+        "animation-library",
+        "rig_medium"
+      ],
+      "bytes": 3126716,
+      "sourceBytes": 4863620,
+      "sha256": "856eb15872a7fe84ea05a54a65dc5e1813f57e6e7dd79ef5a217730d538a97cd",
+      "triangles": 0,
+      "skinned": false,
+      "animations": [
+        "1H_Melee_Attack_Chop",
+        "1H_Melee_Attack_Jump_Chop",
+        "1H_Melee_Attack_Slice_Diagonal",
+        "1H_Melee_Attack_Slice_Horizontal",
+        "1H_Melee_Attack_Stab",
+        "1H_Ranged_Aiming",
+        "1H_Ranged_Reload",
+        "1H_Ranged_Shoot",
+        "1H_Ranged_Shooting",
+        "2H_Melee_Attack_Chop",
+        "2H_Melee_Attack_Slice",
+        "2H_Melee_Attack_Spin",
+        "2H_Melee_Attack_Spinning",
+        "2H_Melee_Attack_Stab",
+        "2H_Melee_Idle",
+        "2H_Ranged_Aiming",
+        "2H_Ranged_Reload",
+        "2H_Ranged_Shoot",
+        "2H_Ranged_Shooting",
+        "Block",
+        "Block_Attack",
+        "Block_Hit",
+        "Blocking",
+        "Cheer",
+        "Death_A",
+        "Death_A_Pose",
+        "Death_B",
+        "Death_B_Pose",
+        "Death_C_Pose",
+        "Death_C_Skeletons",
+        "Death_C_Skeletons_Resurrect",
+        "Dodge_Backward",
+        "Dodge_Forward",
+        "Dodge_Left",
+        "Dodge_Right",
+        "Dualwield_Melee_Attack_Chop",
+        "Dualwield_Melee_Attack_Slice",
+        "Dualwield_Melee_Attack_Stab",
+        "Hit_A",
+        "Hit_B",
+        "Idle",
+        "Idle_B",
+        "Idle_Combat",
+        "Interact",
+        "Jump_Full_Long",
+        "Jump_Full_Short",
+        "Jump_Idle",
+        "Jump_Land",
+        "Jump_Start",
+        "Lie_Down",
+        "Lie_Idle",
+        "Lie_Pose",
+        "Lie_StandUp",
+        "PickUp",
+        "Running_A",
+        "Running_B",
+        "Running_C",
+        "Running_Strafe_Left",
+        "Running_Strafe_Right",
+        "Sit_Chair_Down",
+        "Sit_Chair_Idle",
+        "Sit_Chair_Pose",
+        "Sit_Chair_StandUp",
+        "Sit_Floor_Down",
+        "Sit_Floor_Idle",
+        "Sit_Floor_Pose",
+        "Sit_Floor_StandUp",
+        "Skeleton_Inactive_Standing_Pose",
+        "Skeletons_Awaken_Floor",
+        "Skeletons_Awaken_Floor_Long",
+        "Skeletons_Awaken_Standing",
+        "Skeletons_Inactive_Floor_Pose",
+        "Spawn_Air",
+        "Spawn_Ground",
+        "Spawn_Ground_Skeletons",
+        "Spellcast_Long",
+        "Spellcast_Raise",
+        "Spellcast_Shoot",
+        "Spellcast_Summon",
+        "Spellcasting",
+        "T-Pose",
+        "Taunt",
+        "Taunt_Longer",
+        "Throw",
+        "Unarmed_Idle",
+        "Unarmed_Melee_Attack_Kick",
+        "Unarmed_Melee_Attack_Punch_A",
+        "Unarmed_Melee_Attack_Punch_B",
+        "Unarmed_Pose",
+        "Use_Item",
+        "Walking_A",
+        "Walking_B",
+        "Walking_Backwards",
+        "Walking_C",
+        "Walking_D_Skeletons"
+      ],
+      "textures": [],
+      "materials": [],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "boss_orc_skull",
+      "category": "bosses",
+      "file": "assets/bosses/boss_orc_skull.glb",
+      "version": 1,
+      "sourceFile": "Orc_Skull.glb",
+      "pack": "Quaternius Ultimate Monsters",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://quaternius.com/packs/ultimatemonsters.html",
+      "mirror": "https://github.com/a2315758011/game-assets/tree/main/packs/quaternius-ultimate-monsters (Draco GLB từ drcmda/projects)",
+      "tags": [
+        "boss",
+        "map1"
+      ],
+      "bytes": 369124,
+      "sourceBytes": 366264,
+      "sha256": "d4c66ef2cbfb2f040f2e3b17fe1bec7dc6f39385317580665f90e1ff17679f46",
+      "triangles": 7364,
+      "skinned": true,
+      "animations": [
+        "Death",
+        "Duck",
+        "HitReact",
+        "Idle",
+        "Jump",
+        "Jump_Idle",
+        "Jump_Land",
+        "No",
+        "Punch",
+        "Run",
+        "Walk",
+        "Wave",
+        "Weapon",
+        "Yes"
+      ],
+      "textures": [],
+      "materials": [
+        "Orc_Main",
+        "Belt.001",
+        "Orc_Mouth",
+        "Orc_Secondary",
+        "Metal",
+        "MushroomKing_Main",
+        "Wood"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "boss_shadow_dragon",
+      "category": "bosses",
+      "file": "assets/bosses/boss_shadow_dragon.glb",
+      "version": 1,
+      "sourceFile": "shadow-dragon.glb",
+      "pack": "Vinish.dev Free Animated Dragons",
+      "author": "vinish.dev",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://vinish.dev/free-3d-models/dragons",
+      "mirror": "https://github.com/a2315758011/game-assets/tree/main/packs/vinish-animated-dragons-2026",
+      "attribution": "Dragon models by vinish.dev (https://vinish.dev/free-3d-models/dragons), licensed under CC BY 4.0.",
+      "tags": [
+        "boss",
+        "bahamut",
+        "map6"
+      ],
+      "bytes": 1408132,
+      "sourceBytes": 1269480,
+      "sha256": "4c38f930cf21d460f411d5a84d7d3499fbe392fccd1ca7d856996e8c82f8ef60",
+      "triangles": 89149,
+      "skinned": true,
+      "animations": [
+        "Idle",
+        "Walk",
+        "Fly",
+        "Roar",
+        "Attack"
+      ],
+      "textures": [
+        {
+          "name": "scales",
+          "mime": "image/webp",
+          "size": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "scales_normal",
+          "mime": "image/jpeg",
+          "size": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "plate",
+          "mime": "image/webp",
+          "size": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "plate_normal",
+          "mime": "image/jpeg",
+          "size": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "membrane",
+          "mime": "image/webp",
+          "size": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "membrane_normal",
+          "mime": "image/jpeg",
+          "size": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "horn",
+          "mime": "image/webp",
+          "size": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "horn_normal",
+          "mime": "image/jpeg",
+          "size": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "eyeViolet",
+          "mime": "image/webp",
+          "size": [
+            256,
+            256
+          ]
+        }
+      ],
+      "materials": [
+        "Scales",
+        "Plates",
+        "Membrane_Torn",
+        "Horn_Black",
+        "Claw",
+        "Tooth",
+        "Tongue",
+        "Eye_Violet",
+        "Glow_Violet"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "mon_mushroomking",
+      "category": "bosses",
+      "file": "assets/bosses/mon_mushroomking.glb",
+      "version": 1,
+      "sourceFile": "MushroomKing.glb",
+      "pack": "Quaternius Ultimate Monsters",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://quaternius.com/packs/ultimatemonsters.html",
+      "mirror": "https://github.com/a2315758011/game-assets/tree/main/packs/quaternius-ultimate-monsters (Draco GLB từ drcmda/projects)",
+      "tags": [
+        "map2"
+      ],
+      "bytes": 355152,
+      "sourceBytes": 358640,
+      "sha256": "b337e9357f4ca4a1f598942f4a3f53bb7965cb47eda36e9d465eb44929e1706b",
+      "triangles": 6044,
+      "skinned": true,
+      "animations": [
+        "Death",
+        "Duck",
+        "HitReact",
+        "Idle",
+        "Jump",
+        "Jump_Idle",
+        "Jump_Land",
+        "No",
+        "Punch",
+        "Run",
+        "Walk",
+        "Wave",
+        "Weapon",
+        "Yes"
+      ],
+      "textures": [],
+      "materials": [
+        "MushroomKing_Secondary",
+        "MushroomKing_Main",
+        "Orc_Main",
+        "Eye_Black",
+        "Eye_White"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "mon_skeleton_mage",
+      "category": "bosses",
+      "file": "assets/bosses/mon_skeleton_mage.glb",
+      "version": 2,
+      "sourceFile": "Skeleton_Mage.glb",
+      "pack": "KayKit Skeletons Character Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0",
+      "tags": [
+        "map4"
+      ],
+      "bytes": 130276,
+      "sourceBytes": 4761048,
+      "sha256": "1fdddaacea2742140c02e9d5aad75f4ef73c7d61879f61835b1503b391a2e74d",
+      "triangles": 4588,
+      "skinned": true,
+      "animations": [],
+      "textures": [
+        {
+          "name": "skeleton_texture",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "skeleton",
+        "Glow"
+      ],
+      "compression": "EXT_meshopt_compression",
+      "animLibrary": "anim_kaykit_rig_medium"
+    },
+    {
+      "id": "char_knight",
+      "category": "characters",
+      "file": "assets/characters/char_knight.glb",
+      "version": 2,
+      "sourceFile": "Knight.glb",
+      "pack": "KayKit Adventurers Character Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "tags": [
+        "warrior",
+        "male"
+      ],
+      "bytes": 172180,
+      "sourceBytes": 3659532,
+      "sha256": "9e016af924c17eb846b96f60cad243ae6a60d8f6436f5ccc08477e74d0060d29",
+      "triangles": 6652,
+      "skinned": true,
+      "animations": [],
+      "textures": [
+        {
+          "name": "knight_texture",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "knight_texture"
+      ],
+      "compression": "EXT_meshopt_compression",
+      "animLibrary": "anim_kaykit_rig_medium"
+    },
+    {
+      "id": "char_mage",
+      "category": "characters",
+      "file": "assets/characters/char_mage.glb",
+      "version": 2,
+      "sourceFile": "Mage.glb",
+      "pack": "KayKit Adventurers Character Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "tags": [
+        "mage",
+        "priest"
+      ],
+      "bytes": 146796,
+      "sourceBytes": 3589240,
+      "sha256": "b7aa0df7811426f0cde0ea35df84448afd2c09ce464c53703b263c30f2499ba7",
+      "triangles": 5683,
+      "skinned": true,
+      "animations": [],
+      "textures": [
+        {
+          "name": "mage_texture",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "mage_texture"
+      ],
+      "compression": "EXT_meshopt_compression",
+      "animLibrary": "anim_kaykit_rig_medium"
+    },
+    {
+      "id": "char_rogue",
+      "category": "characters",
+      "file": "assets/characters/char_rogue.glb",
+      "version": 2,
+      "sourceFile": "Rogue.glb",
+      "pack": "KayKit Adventurers Character Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "tags": [
+        "ranger",
+        "female"
+      ],
+      "bytes": 152668,
+      "sourceBytes": 3616284,
+      "sha256": "ede37c906cbba9b79dd5f4c2844308b9603644a12b4a933b4efb1488e73ceeaf",
+      "triangles": 6205,
+      "skinned": true,
+      "animations": [],
+      "textures": [
+        {
+          "name": "rogue_texture",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "rogue_texture"
+      ],
+      "compression": "EXT_meshopt_compression",
+      "animLibrary": "anim_kaykit_rig_medium"
+    },
+    {
+      "id": "char_rogue_hooded",
+      "category": "characters",
+      "file": "assets/characters/char_rogue_hooded.glb",
+      "version": 2,
+      "sourceFile": "Rogue_Hooded.glb",
+      "pack": "KayKit Adventurers Character Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "tags": [
+        "ranger",
+        "male"
+      ],
+      "bytes": 147888,
+      "sourceBytes": 3597652,
+      "sha256": "0b283844c480b8083945b05b61bfc02e9c3df9196c583db0cbd6b11116b481ce",
+      "triangles": 5863,
+      "skinned": true,
+      "animations": [],
+      "textures": [
+        {
+          "name": "rogue_texture",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "rogue_texture"
+      ],
+      "compression": "EXT_meshopt_compression",
+      "animLibrary": "anim_kaykit_rig_medium"
+    },
+    {
+      "id": "amb_eagle",
+      "category": "environments",
+      "file": "assets/environments/amb_eagle.glb",
+      "version": 1,
+      "sourceFile": "eagle.glb",
+      "pack": "Quaternius Animal Pack Vol.2 / Animals Pack",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/beep2bleep/FreeAssetsByKenneyNLandQuaternius",
+      "mirror": "https://github.com/a2315758011/game-assets/tree/main/packs/quaternius-animal-pets",
+      "tags": [
+        "ambient",
+        "bird"
+      ],
+      "bytes": 89032,
+      "sourceBytes": 201392,
+      "sha256": "05a4cf9473de11ec92093c2ad4cc5967638498af09d6a2496bf6873509c62b99",
+      "triangles": 1532,
+      "skinned": true,
+      "animations": [
+        "Flying",
+        "Idle"
+      ],
+      "textures": [],
+      "materials": [
+        "Wings",
+        "Beak",
+        "Head",
+        "Claws"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "bld_archery",
+      "category": "environments",
+      "file": "assets/environments/bld_archery.glb",
+      "version": 1,
+      "sourceFile": "building_archeryrange_blue.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "building",
+        "city",
+        "arena"
+      ],
+      "bytes": 78280,
+      "sourceBytes": 3090,
+      "sha256": "7945b00dd5fb5ef2a8dd4b4efdbfa29bca1ce2fac49e04fa6b69c8b6371b2f32",
+      "triangles": 3819,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "bld_barracks",
+      "category": "environments",
+      "file": "assets/environments/bld_barracks.glb",
+      "version": 1,
+      "sourceFile": "building_barracks_blue.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "building",
+        "city",
+        "guild"
+      ],
+      "bytes": 83380,
+      "sourceBytes": 3078,
+      "sha256": "2be7bcc88c245333e8760e0cff9d5a279c9d55b73f07957b0559a24bb6838dbc",
+      "triangles": 4007,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "bld_blacksmith",
+      "category": "environments",
+      "file": "assets/environments/bld_blacksmith.glb",
+      "version": 1,
+      "sourceFile": "building_blacksmith_blue.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "building",
+        "city"
+      ],
+      "bytes": 57940,
+      "sourceBytes": 3103,
+      "sha256": "49012466994a052a77d035eaf7dadcca995b2997c26e9cc03ded41640c57ce03",
+      "triangles": 2410,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "bld_bridge",
+      "category": "environments",
+      "file": "assets/environments/bld_bridge.glb",
+      "version": 1,
+      "sourceFile": "building_bridge_A.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "building"
+      ],
+      "bytes": 26868,
+      "sourceBytes": 3039,
+      "sha256": "d7dca0e02c99b733ba35584273d457b89f1e691efbf8105f0a911cb22d4ede2a",
+      "triangles": 604,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "bld_castle",
+      "category": "environments",
+      "file": "assets/environments/bld_castle.glb",
+      "version": 1,
+      "sourceFile": "building_castle_blue.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "building",
+        "city"
+      ],
+      "bytes": 105524,
+      "sourceBytes": 3072,
+      "sha256": "02c1ba5fd801d7a04f3996c84ee3683777129edfc77d13216b73896870bb931a",
+      "triangles": 5659,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "bld_church",
+      "category": "environments",
+      "file": "assets/environments/bld_church.glb",
+      "version": 1,
+      "sourceFile": "building_church_blue.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "building",
+        "city",
+        "summon-hall"
+      ],
+      "bytes": 44388,
+      "sourceBytes": 3089,
+      "sha256": "0caef90f4f702624f6c08870e591cc534570de16402cb9b36521386b998ac830",
+      "triangles": 1601,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "bld_grain",
+      "category": "environments",
+      "file": "assets/environments/bld_grain.glb",
+      "version": 1,
+      "sourceFile": "building_grain.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "building",
+        "farm"
+      ],
+      "bytes": 22372,
+      "sourceBytes": 3041,
+      "sha256": "fc0a6f7c940a8a97149063a2fa06341b800630d76960782656522c98d948ef4e",
+      "triangles": 230,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "bld_home_a",
+      "category": "environments",
+      "file": "assets/environments/bld_home_a.glb",
+      "version": 1,
+      "sourceFile": "building_home_A_blue.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "building",
+        "city"
+      ],
+      "bytes": 35612,
+      "sourceBytes": 3090,
+      "sha256": "8cdbe894f71ae196cd1927a7241d0f0276e7ce44ad9bd83717bdb53162a81ba6",
+      "triangles": 1011,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "bld_home_b",
+      "category": "environments",
+      "file": "assets/environments/bld_home_b.glb",
+      "version": 1,
+      "sourceFile": "building_home_B_blue.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "building",
+        "city"
+      ],
+      "bytes": 42504,
+      "sourceBytes": 3090,
+      "sha256": "8008a49d692b86796cc58d130a0f5439f588d8acfe2717c00e5d99ad8c1711ab",
+      "triangles": 1393,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "bld_lumbermill",
+      "category": "environments",
+      "file": "assets/environments/bld_lumbermill.glb",
+      "version": 1,
+      "sourceFile": "building_lumbermill_blue.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "building",
+        "city",
+        "stable"
+      ],
+      "bytes": 76068,
+      "sourceBytes": 7358,
+      "sha256": "52b4229892490689a014523f736af3e2407af3fa62d5a1bebbec5d356f3dd883",
+      "triangles": 3170,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "bld_market",
+      "category": "environments",
+      "file": "assets/environments/bld_market.glb",
+      "version": 1,
+      "sourceFile": "building_market_blue.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "building",
+        "city"
+      ],
+      "bytes": 65596,
+      "sourceBytes": 3091,
+      "sha256": "21a553b5f74621153153438e4d9ffe12f4eccd2f41216fba29ff3db41a305a59",
+      "triangles": 3125,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "bld_orc_barracks",
+      "category": "environments",
+      "file": "assets/environments/bld_orc_barracks.glb",
+      "version": 1,
+      "sourceFile": "building_barracks_red.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "building",
+        "orc-camp"
+      ],
+      "bytes": 83376,
+      "sourceBytes": 3075,
+      "sha256": "087823e2f8c97bbe325b8a5a4f4cab05e1e2c9406efb4af60c09898307517ee3",
+      "triangles": 4007,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "bld_orc_catapult",
+      "category": "environments",
+      "file": "assets/environments/bld_orc_catapult.glb",
+      "version": 1,
+      "sourceFile": "building_tower_catapult_red.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "building",
+        "orc-camp"
+      ],
+      "bytes": 64536,
+      "sourceBytes": 7291,
+      "sha256": "93a51b21cbfa2abf7601798632d273287b2c936865828003a6d1181ebf8ee3b1",
+      "triangles": 2864,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "bld_orc_mine",
+      "category": "environments",
+      "file": "assets/environments/bld_orc_mine.glb",
+      "version": 1,
+      "sourceFile": "building_mine_red.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "building",
+        "orc-camp"
+      ],
+      "bytes": 39192,
+      "sourceBytes": 3081,
+      "sha256": "2cc3072c95cbcdb190a35e8d973fc8196d3b09dea64570d5128a59104fc4aa39",
+      "triangles": 1126,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "bld_orc_tower",
+      "category": "environments",
+      "file": "assets/environments/bld_orc_tower.glb",
+      "version": 1,
+      "sourceFile": "building_tower_A_red.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "building",
+        "orc-camp"
+      ],
+      "bytes": 52452,
+      "sourceBytes": 5042,
+      "sha256": "21fd8aeb85d6955e5b1644925be0f900dfd8c1fd3224c70213e757b0abe6740b",
+      "triangles": 2138,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "bld_ruin",
+      "category": "environments",
+      "file": "assets/environments/bld_ruin.glb",
+      "version": 1,
+      "sourceFile": "building_destroyed.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "building",
+        "ruin"
+      ],
+      "bytes": 36920,
+      "sourceBytes": 3079,
+      "sha256": "d2f01d9d1f2a4400e41831f93846abacf10e49f76d4ef5ebc12bd2ae198872bc",
+      "triangles": 882,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "bld_scaffold",
+      "category": "environments",
+      "file": "assets/environments/bld_scaffold.glb",
+      "version": 1,
+      "sourceFile": "building_scaffolding.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "building"
+      ],
+      "bytes": 70160,
+      "sourceBytes": 3092,
+      "sha256": "4e9380148821c8692b4eeedf9c07f7a3ad147bbf179edfb1a48b18ee276896d0",
+      "triangles": 2672,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "bld_tavern",
+      "category": "environments",
+      "file": "assets/environments/bld_tavern.glb",
+      "version": 1,
+      "sourceFile": "building_tavern_blue.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "building",
+        "city"
+      ],
+      "bytes": 73568,
+      "sourceBytes": 3093,
+      "sha256": "42a760dc9c244ca7612c644e26faac8dcf358c8ed254dda782d05f3562904bac",
+      "triangles": 2992,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "bld_tower_a",
+      "category": "environments",
+      "file": "assets/environments/bld_tower_a.glb",
+      "version": 1,
+      "sourceFile": "building_tower_A_blue.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "building",
+        "city",
+        "academy"
+      ],
+      "bytes": 52452,
+      "sourceBytes": 5047,
+      "sha256": "d636773b3fe746203a271f1411434f6279ee63d3f438637b17b846a7c82b5c8e",
+      "triangles": 2138,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "bld_tower_b",
+      "category": "environments",
+      "file": "assets/environments/bld_tower_b.glb",
+      "version": 1,
+      "sourceFile": "building_tower_B_blue.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "building",
+        "city"
+      ],
+      "bytes": 57692,
+      "sourceBytes": 5048,
+      "sha256": "4f26cb2e0b34b28514eac48d586b9415de22a46ee95999da18f1787f975593a2",
+      "triangles": 2418,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "bld_watermill",
+      "category": "environments",
+      "file": "assets/environments/bld_watermill.glb",
+      "version": 1,
+      "sourceFile": "building_watermill_blue.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "building",
+        "city"
+      ],
+      "bytes": 52384,
+      "sourceBytes": 5235,
+      "sha256": "4e4eef8ab88ef3f7aa35d9a8436bdc3a81381fcca56efed725c2f3ede4f3ccc9",
+      "triangles": 1921,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "bld_well",
+      "category": "environments",
+      "file": "assets/environments/bld_well.glb",
+      "version": 1,
+      "sourceFile": "building_well_blue.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "building",
+        "city"
+      ],
+      "bytes": 31540,
+      "sourceBytes": 3083,
+      "sha256": "5d4300b13227873910ce0471b80dc387fbe5bce04100a5ebaa6f05970e5f1702",
+      "triangles": 726,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "bld_windmill",
+      "category": "environments",
+      "file": "assets/environments/bld_windmill.glb",
+      "version": 1,
+      "sourceFile": "building_windmill_blue.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "building",
+        "city",
+        "farm"
+      ],
+      "bytes": 67744,
+      "sourceBytes": 7328,
+      "sha256": "8f83227f6e65765209aa9c24fba67d2b85f807f3d53103367da59c5acd66ad36",
+      "triangles": 2653,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "cloud_big",
+      "category": "environments",
+      "file": "assets/environments/cloud_big.glb",
+      "version": 1,
+      "sourceFile": "cloud_big.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "nature"
+      ],
+      "bytes": 24316,
+      "sourceBytes": 3043,
+      "sha256": "ce78f84e91fa6a3fdcbc7ac0b3a6bc7ae7d283da2c130e316698ff360fba843d",
+      "triangles": 672,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "cloud_small",
+      "category": "environments",
+      "file": "assets/environments/cloud_small.glb",
+      "version": 1,
+      "sourceFile": "cloud_small.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "nature"
+      ],
+      "bytes": 21676,
+      "sourceBytes": 3049,
+      "sha256": "9752d75f9b7f659dd050a193e4af49291e75954c4ac29db6ae0d7e88e9dfa299",
+      "triangles": 366,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "fence_stone",
+      "category": "environments",
+      "file": "assets/environments/fence_stone.glb",
+      "version": 1,
+      "sourceFile": "fence_stone_straight.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "building",
+        "fence"
+      ],
+      "bytes": 23084,
+      "sourceBytes": 3079,
+      "sha256": "f8d6318182dac26cbb042d8762f20969f26108f8f9008900492ebe24a3cc4f2c",
+      "triangles": 284,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "fence_wood",
+      "category": "environments",
+      "file": "assets/environments/fence_wood.glb",
+      "version": 1,
+      "sourceFile": "fence_wood_straight.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "building",
+        "fence"
+      ],
+      "bytes": 23108,
+      "sourceBytes": 3061,
+      "sha256": "00e18c5fbd26ecb04b2c2ccc001bac9ecdd80d03a7498bead45cd53f5ca08d22",
+      "triangles": 212,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "hill_a",
+      "category": "environments",
+      "file": "assets/environments/hill_a.glb",
+      "version": 1,
+      "sourceFile": "hill_single_A.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "nature"
+      ],
+      "bytes": 19528,
+      "sourceBytes": 3032,
+      "sha256": "ba0ec35d52c48e9e1db59e09e38b141d1107a60b1c01647c5e15a0398291c0a8",
+      "triangles": 60,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "hills_b_trees",
+      "category": "environments",
+      "file": "assets/environments/hills_b_trees.glb",
+      "version": 1,
+      "sourceFile": "hills_B_trees.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "nature"
+      ],
+      "bytes": 27484,
+      "sourceBytes": 3058,
+      "sha256": "ab04fbb24940cb3020ae206364e3b413a3ab7e3c26c6f357fea749eb5208ad7a",
+      "triangles": 406,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "mountain_a",
+      "category": "environments",
+      "file": "assets/environments/mountain_a.glb",
+      "version": 1,
+      "sourceFile": "mountain_A_grass_trees.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "nature"
+      ],
+      "bytes": 28132,
+      "sourceBytes": 3085,
+      "sha256": "e83f7242c7359f269697902d31653daa93e04e0ccb19878a9c5ef60fa90335a7",
+      "triangles": 468,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "mountain_c",
+      "category": "environments",
+      "file": "assets/environments/mountain_c.glb",
+      "version": 1,
+      "sourceFile": "mountain_C_grass.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "nature"
+      ],
+      "bytes": 27204,
+      "sourceBytes": 3068,
+      "sha256": "4d7de79f117e95ec758686582fbb4c01789005612a68f7a224bcc4c1ce2e73d6",
+      "triangles": 480,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "prop_banner_blue",
+      "category": "environments",
+      "file": "assets/environments/prop_banner_blue.glb",
+      "version": 1,
+      "sourceFile": "banner_shield_blue.gltf.glb",
+      "pack": "KayKit Dungeon Remastered 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+      "tags": [
+        "prop",
+        "city"
+      ],
+      "bytes": 33268,
+      "sourceBytes": 55104,
+      "sha256": "1078e614f990df6fc95fca765481d2d8c7be4c06b20b94b0a8aa9ba440ae99e1",
+      "triangles": 639,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "dungeon_texture",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "texture"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "prop_banner_red",
+      "category": "environments",
+      "file": "assets/environments/prop_banner_red.glb",
+      "version": 1,
+      "sourceFile": "banner_patternA_red.gltf.glb",
+      "pack": "KayKit Dungeon Remastered 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+      "tags": [
+        "prop",
+        "orc-camp"
+      ],
+      "bytes": 21180,
+      "sourceBytes": 25164,
+      "sha256": "2bfffd3e6fb3a0c074eb27161a3621a042e16f0d5f637ce9233d34b7e6aa3581",
+      "triangles": 110,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "dungeon_texture",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "texture"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "prop_barrel",
+      "category": "environments",
+      "file": "assets/environments/prop_barrel.glb",
+      "version": 1,
+      "sourceFile": "barrel.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "prop"
+      ],
+      "bytes": 23804,
+      "sourceBytes": 3042,
+      "sha256": "8318b8b341304d15715b2582851d3413d3f15b8d2018be8cd44ed668404ac542",
+      "triangles": 240,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "prop_barrel_large",
+      "category": "environments",
+      "file": "assets/environments/prop_barrel_large.glb",
+      "version": 1,
+      "sourceFile": "barrel_large_decorated.gltf.glb",
+      "pack": "KayKit Dungeon Remastered 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+      "tags": [
+        "prop"
+      ],
+      "bytes": 37812,
+      "sourceBytes": 73628,
+      "sha256": "6fd1387fc550e3350a7218b061480b2a6a11bead8e935ff6413491cc5d2290c7",
+      "triangles": 1047,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "dungeon_texture",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "texture"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "prop_bucket",
+      "category": "environments",
+      "file": "assets/environments/prop_bucket.glb",
+      "version": 1,
+      "sourceFile": "bucket_water.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "prop"
+      ],
+      "bytes": 20668,
+      "sourceBytes": 3058,
+      "sha256": "7f1beda92ec61cb71fa52911b2845455b65dd6cc292278ca3eb72eacb34625bf",
+      "triangles": 128,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "prop_chest",
+      "category": "environments",
+      "file": "assets/environments/prop_chest.glb",
+      "version": 1,
+      "sourceFile": "chest.glb",
+      "pack": "KayKit Dungeon Remastered 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+      "tags": [
+        "prop",
+        "icon"
+      ],
+      "bytes": 34684,
+      "sourceBytes": 81412,
+      "sha256": "693da979c5e88a86102fa1829058d41383c7271c66c114ca7f7141a96d4c49ad",
+      "triangles": 728,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "dungeon_texture",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "texture"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "prop_chest_gold",
+      "category": "environments",
+      "file": "assets/environments/prop_chest_gold.glb",
+      "version": 1,
+      "sourceFile": "chest_gold.glb",
+      "pack": "KayKit Dungeon Remastered 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+      "tags": [
+        "prop",
+        "icon"
+      ],
+      "bytes": 51576,
+      "sourceBytes": 140140,
+      "sha256": "6b11bd408c021375bcbe238b3fe1601f49b159b6c335767c03e1fcf009e08578",
+      "triangles": 1568,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "dungeon_texture",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "texture"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "prop_coins",
+      "category": "environments",
+      "file": "assets/environments/prop_coins.glb",
+      "version": 1,
+      "sourceFile": "coin_stack_large.gltf.glb",
+      "pack": "KayKit Dungeon Remastered 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+      "tags": [
+        "prop",
+        "icon"
+      ],
+      "bytes": 53716,
+      "sourceBytes": 101076,
+      "sha256": "587e9962c33847c88ba7ffcde489667b76ad8b5ad82c63f196298a5d121c3413",
+      "triangles": 1776,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "dungeon_texture",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "texture"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "prop_crate",
+      "category": "environments",
+      "file": "assets/environments/prop_crate.glb",
+      "version": 1,
+      "sourceFile": "crate_A_big.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "prop"
+      ],
+      "bytes": 20444,
+      "sourceBytes": 3055,
+      "sha256": "8e2afee5cbc090c21d6eb34d5bea2b226b4ea2e05528416752fd180037293aa1",
+      "triangles": 132,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "prop_crate_open",
+      "category": "environments",
+      "file": "assets/environments/prop_crate_open.glb",
+      "version": 1,
+      "sourceFile": "crate_open.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "prop"
+      ],
+      "bytes": 22436,
+      "sourceBytes": 3054,
+      "sha256": "c84a5afb8d71af9e9b718f6ac37e47ac52eaab2a70d95a80b9064952d0ec25e7",
+      "triangles": 260,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "prop_flag_blue",
+      "category": "environments",
+      "file": "assets/environments/prop_flag_blue.glb",
+      "version": 1,
+      "sourceFile": "flag_blue.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "prop"
+      ],
+      "bytes": 19180,
+      "sourceBytes": 3023,
+      "sha256": "ee54a6efa217daae9470768b558b2b6416acf63fc3dc7bc575adac240449274e",
+      "triangles": 48,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "prop_flag_red",
+      "category": "environments",
+      "file": "assets/environments/prop_flag_red.glb",
+      "version": 1,
+      "sourceFile": "flag_red.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "prop",
+        "orc-camp"
+      ],
+      "bytes": 19180,
+      "sourceBytes": 3020,
+      "sha256": "f54793a8562a3da7ceb89bfb27d7b8f5a373d7203b7b1f3d88aa8f256166e6c2",
+      "triangles": 48,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "prop_lumber",
+      "category": "environments",
+      "file": "assets/environments/prop_lumber.glb",
+      "version": 1,
+      "sourceFile": "resource_lumber.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "prop"
+      ],
+      "bytes": 23024,
+      "sourceBytes": 3060,
+      "sha256": "175488884fbe5cdfde1534b62a91d59b1b52a84276327c1daae045723052d314",
+      "triangles": 220,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "prop_sack",
+      "category": "environments",
+      "file": "assets/environments/prop_sack.glb",
+      "version": 1,
+      "sourceFile": "sack.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "prop"
+      ],
+      "bytes": 19672,
+      "sourceBytes": 3031,
+      "sha256": "068cd6609b7b113fcc9c0244fc26202d18ce9eb3ce3c827c39f9d8138cf73120",
+      "triangles": 92,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "prop_stone",
+      "category": "environments",
+      "file": "assets/environments/prop_stone.glb",
+      "version": 1,
+      "sourceFile": "resource_stone.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "prop"
+      ],
+      "bytes": 22928,
+      "sourceBytes": 3061,
+      "sha256": "41e781fda06818d43ea2340a0a7b231511013e8de97a20f4cc63c5a34ea0e62a",
+      "triangles": 220,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "prop_target",
+      "category": "environments",
+      "file": "assets/environments/prop_target.glb",
+      "version": 1,
+      "sourceFile": "target.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "prop"
+      ],
+      "bytes": 20612,
+      "sourceBytes": 3016,
+      "sha256": "80600b09206807ee6910df52288bfad10003adb5cedd4a28ceada90b83e82d88",
+      "triangles": 156,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "prop_tent",
+      "category": "environments",
+      "file": "assets/environments/prop_tent.glb",
+      "version": 1,
+      "sourceFile": "tent.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "prop",
+        "orc-camp"
+      ],
+      "bytes": 19884,
+      "sourceBytes": 3008,
+      "sha256": "cdeb9b48a76901d19add5a801dcddea2637dcfc846c2f85bc61473be32abc67d",
+      "triangles": 86,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "prop_torch",
+      "category": "environments",
+      "file": "assets/environments/prop_torch.glb",
+      "version": 1,
+      "sourceFile": "torch_lit.gltf.glb",
+      "pack": "KayKit Dungeon Remastered 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+      "tags": [
+        "prop"
+      ],
+      "bytes": 23044,
+      "sourceBytes": 31244,
+      "sha256": "6fd157bf21dd49bf1c519127f455878adf02069f025c85f1d3d6fa98befa5636",
+      "triangles": 270,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "dungeon_texture",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "texture"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "prop_weaponrack",
+      "category": "environments",
+      "file": "assets/environments/prop_weaponrack.glb",
+      "version": 1,
+      "sourceFile": "weaponrack.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "prop"
+      ],
+      "bytes": 19164,
+      "sourceBytes": 3027,
+      "sha256": "ea1c1e21868f3722778490a11ce74f1db950a0f99c8abfd12c72b0cf7e2259a8",
+      "triangles": 42,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "prop_wheelbarrow",
+      "category": "environments",
+      "file": "assets/environments/prop_wheelbarrow.glb",
+      "version": 1,
+      "sourceFile": "wheelbarrow.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "prop"
+      ],
+      "bytes": 24636,
+      "sourceBytes": 3059,
+      "sha256": "88314302552a90c607b34fc824f5ea8579b7c12a3725d998b064defb3b3c690d",
+      "triangles": 396,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "rock_a",
+      "category": "environments",
+      "file": "assets/environments/rock_a.glb",
+      "version": 1,
+      "sourceFile": "rock_single_A.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "nature"
+      ],
+      "bytes": 18724,
+      "sourceBytes": 3031,
+      "sha256": "045396cdac239e9b5c09eaf33fd281c35ce6f3199e690661eb9038960b5200a8",
+      "triangles": 18,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "rock_c",
+      "category": "environments",
+      "file": "assets/environments/rock_c.glb",
+      "version": 1,
+      "sourceFile": "rock_single_C.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "nature"
+      ],
+      "bytes": 19084,
+      "sourceBytes": 3052,
+      "sha256": "83b07fc3b4a61758b20f508ffd392f315511f179478d50d066488bc6ba98eca7",
+      "triangles": 40,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "rock_e",
+      "category": "environments",
+      "file": "assets/environments/rock_e.glb",
+      "version": 1,
+      "sourceFile": "rock_single_E.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "nature"
+      ],
+      "bytes": 19792,
+      "sourceBytes": 3057,
+      "sha256": "c7c32c6f79f487876549e340ffb3bd47cbab4d3467e17453e866158520d5490f",
+      "triangles": 71,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "tree_a",
+      "category": "environments",
+      "file": "assets/environments/tree_a.glb",
+      "version": 1,
+      "sourceFile": "tree_single_A.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "nature"
+      ],
+      "bytes": 19504,
+      "sourceBytes": 3053,
+      "sha256": "2e17349640bfea67638b097e7570239297ff74a678a73b2ef160d27d44cc7a5b",
+      "triangles": 50,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "tree_b",
+      "category": "environments",
+      "file": "assets/environments/tree_b.glb",
+      "version": 1,
+      "sourceFile": "tree_single_B.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "nature"
+      ],
+      "bytes": 20972,
+      "sourceBytes": 3056,
+      "sha256": "9d020ebe94d3ce503a4a70dcf90a24cea7296387ea26140f026d72022544f85d",
+      "triangles": 220,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "trees_a_large",
+      "category": "environments",
+      "file": "assets/environments/trees_a_large.glb",
+      "version": 1,
+      "sourceFile": "trees_A_large.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "nature"
+      ],
+      "bytes": 38964,
+      "sourceBytes": 3066,
+      "sha256": "4a0ae63cf371487df061f0ee8b2102a92c2abc07a95e831320231b0b567c2d91",
+      "triangles": 864,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "trees_a_medium",
+      "category": "environments",
+      "file": "assets/environments/trees_a_medium.glb",
+      "version": 1,
+      "sourceFile": "trees_A_medium.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "nature"
+      ],
+      "bytes": 30052,
+      "sourceBytes": 3066,
+      "sha256": "34f52eea86d4518117b21d11e6fad423e40198d472f01cdf4f898c25a9bb4d88",
+      "triangles": 480,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "trees_b_large",
+      "category": "environments",
+      "file": "assets/environments/trees_b_large.glb",
+      "version": 1,
+      "sourceFile": "trees_B_large.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "nature"
+      ],
+      "bytes": 37348,
+      "sourceBytes": 3067,
+      "sha256": "341ca91ec7aaf2b6b7687ec0bca511c9cb84fb79bd56132b33b11d92d087102f",
+      "triangles": 1540,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "trees_b_small",
+      "category": "environments",
+      "file": "assets/environments/trees_b_small.glb",
+      "version": 1,
+      "sourceFile": "trees_B_small.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "nature"
+      ],
+      "bytes": 26452,
+      "sourceBytes": 3059,
+      "sha256": "3f8f8b2aec79ce1530d73b00b3e1c0d243d0d60676642f507f496b2957790727",
+      "triangles": 660,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "wall_corner",
+      "category": "environments",
+      "file": "assets/environments/wall_corner.glb",
+      "version": 1,
+      "sourceFile": "wall_corner_A_outside.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "building",
+        "wall"
+      ],
+      "bytes": 26532,
+      "sourceBytes": 3063,
+      "sha256": "1b5360db603486b44f16a29d1920095fc0d5a5f9c8529e0c1dc3f1d0a95ca35f",
+      "triangles": 414,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "wall_gate",
+      "category": "environments",
+      "file": "assets/environments/wall_gate.glb",
+      "version": 1,
+      "sourceFile": "wall_straight_gate.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "building",
+        "wall"
+      ],
+      "bytes": 35860,
+      "sourceBytes": 7198,
+      "sha256": "dca9bb1e3f72bf7b7b3be50189fb357a002d7cbb45913deec3178eb8421b650c",
+      "triangles": 820,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "wall_straight",
+      "category": "environments",
+      "file": "assets/environments/wall_straight.glb",
+      "version": 1,
+      "sourceFile": "wall_straight.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "building",
+        "wall"
+      ],
+      "bytes": 27012,
+      "sourceBytes": 3009,
+      "sha256": "e21bd14fb01e875f0548122c22821d45b6c873fb2e18d7390080fce412e187fe",
+      "triangles": 504,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "waterlily",
+      "category": "environments",
+      "file": "assets/environments/waterlily.glb",
+      "version": 1,
+      "sourceFile": "waterlily_A.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "nature"
+      ],
+      "bytes": 19260,
+      "sourceBytes": 3027,
+      "sha256": "bb81fc2b1ded35ef23c3a584dc62267e1adb1f3fc3365653992d579cdb14ad1d",
+      "triangles": 68,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "waterplant",
+      "category": "environments",
+      "file": "assets/environments/waterplant.glb",
+      "version": 1,
+      "sourceFile": "waterplant_B.gltf",
+      "pack": "KayKit Medieval Hexagon Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "tags": [
+        "nature"
+      ],
+      "bytes": 20812,
+      "sourceBytes": 3056,
+      "sha256": "90b3413794addca94e4bf2f261c173478236a24bf91909a983a4f1366e8edf8f",
+      "triangles": 162,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "hexagons_medieval",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "hexagons_medieval"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "mon_armabee",
+      "category": "monsters",
+      "file": "assets/monsters/mon_armabee.glb",
+      "version": 1,
+      "sourceFile": "Armabee.glb",
+      "pack": "Quaternius Ultimate Monsters",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://quaternius.com/packs/ultimatemonsters.html",
+      "mirror": "https://github.com/a2315758011/game-assets/tree/main/packs/quaternius-ultimate-monsters (Draco GLB từ drcmda/projects)",
+      "tags": [
+        "map2"
+      ],
+      "bytes": 92740,
+      "sourceBytes": 97232,
+      "sha256": "2a7599a18004794438561defbbeae805d1372724bce50741c83b96bb47cec64f",
+      "triangles": 2280,
+      "skinned": true,
+      "animations": [
+        "Death",
+        "Fast_Flying",
+        "Flying_Idle",
+        "Headbutt",
+        "HitReact",
+        "No",
+        "Punch",
+        "Yes"
+      ],
+      "textures": [],
+      "materials": [
+        "Armabee_Main",
+        "Armabee_Secondary",
+        "Eye_White",
+        "Wings"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "mon_bluedemon",
+      "category": "monsters",
+      "file": "assets/monsters/mon_bluedemon.glb",
+      "version": 1,
+      "sourceFile": "BlueDemon.glb",
+      "pack": "Quaternius Ultimate Monsters",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://quaternius.com/packs/ultimatemonsters.html",
+      "mirror": "https://github.com/a2315758011/game-assets/tree/main/packs/quaternius-ultimate-monsters (Draco GLB từ drcmda/projects)",
+      "tags": [
+        "map5",
+        "demon"
+      ],
+      "bytes": 95848,
+      "sourceBytes": 75380,
+      "sha256": "2e86811ca615a1a5eb7e06e56fd9d948faa3f9ba6d4324a3c0a9028a7fd8f576",
+      "triangles": 5800,
+      "skinned": true,
+      "animations": [
+        "Idle"
+      ],
+      "textures": [],
+      "materials": [
+        "BlueDemon_Main",
+        "BlueDemon_Secondary",
+        "Eye_Black",
+        "Eye_White",
+        "Wood"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "mon_cactoro",
+      "category": "monsters",
+      "file": "assets/monsters/mon_cactoro.glb",
+      "version": 1,
+      "sourceFile": "Cactoro.glb",
+      "pack": "Quaternius Ultimate Monsters",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://quaternius.com/packs/ultimatemonsters.html",
+      "mirror": "https://github.com/a2315758011/game-assets/tree/main/packs/quaternius-ultimate-monsters (Draco GLB từ drcmda/projects)",
+      "tags": [
+        "map2",
+        "map4"
+      ],
+      "bytes": 363872,
+      "sourceBytes": 368420,
+      "sha256": "a87f639dfccbefc445891b90e87da50691755e15ebda4a77f72b8b72842d5b57",
+      "triangles": 6398,
+      "skinned": true,
+      "animations": [
+        "Death",
+        "Duck",
+        "HitReact",
+        "Idle",
+        "Jump",
+        "Jump_Idle",
+        "Jump_Land",
+        "No",
+        "Punch",
+        "Run",
+        "Walk",
+        "Wave",
+        "Weapon",
+        "Yes"
+      ],
+      "textures": [],
+      "materials": [
+        "Cactoro_Main",
+        "Cactoro_Secondary",
+        "Cactoro_Red",
+        "Eye_Black",
+        "Eye_White"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "mon_demon",
+      "category": "monsters",
+      "file": "assets/monsters/mon_demon.glb",
+      "version": 1,
+      "sourceFile": "Demon.glb",
+      "pack": "Quaternius Ultimate Monsters",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://quaternius.com/packs/ultimatemonsters.html",
+      "mirror": "https://github.com/a2315758011/game-assets/tree/main/packs/quaternius-ultimate-monsters (Draco GLB từ drcmda/projects)",
+      "tags": [
+        "map6",
+        "demon"
+      ],
+      "bytes": 357372,
+      "sourceBytes": 356688,
+      "sha256": "38524a364257ac3051fbc6462f705fd1ab0aaadde30f03d24c8bda108dd5fc5e",
+      "triangles": 6712,
+      "skinned": true,
+      "animations": [
+        "Death",
+        "Duck",
+        "HitReact",
+        "Idle",
+        "Jump",
+        "Jump_Idle",
+        "Jump_Land",
+        "No",
+        "Punch",
+        "Run",
+        "Walk",
+        "Wave",
+        "Weapon",
+        "Yes"
+      ],
+      "textures": [],
+      "materials": [
+        "Demon_Main",
+        "Black",
+        "Eye_White",
+        "Eye_Black"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "mon_dragon_baby",
+      "category": "monsters",
+      "file": "assets/monsters/mon_dragon_baby.glb",
+      "version": 1,
+      "sourceFile": "Dragon_Evolved.glb",
+      "pack": "Quaternius Ultimate Monsters",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://quaternius.com/packs/ultimatemonsters.html",
+      "mirror": "https://github.com/a2315758011/game-assets/tree/main/packs/quaternius-ultimate-monsters (Draco GLB từ drcmda/projects)",
+      "tags": [
+        "map6",
+        "dragonkin"
+      ],
+      "bytes": 276248,
+      "sourceBytes": 273664,
+      "sha256": "285fb09da34ce49971010a06994808275561416d37de6026fbd1c58e3896946b",
+      "triangles": 7440,
+      "skinned": true,
+      "animations": [
+        "Death",
+        "Fast_Flying",
+        "Flying_Idle",
+        "Headbutt",
+        "HitReact",
+        "No",
+        "Punch",
+        "Yes"
+      ],
+      "textures": [],
+      "materials": [
+        "Dragon_Main",
+        "Dragon_Secondary",
+        "Dragon_Horn",
+        "Eye_Black"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "mon_ghost",
+      "category": "monsters",
+      "file": "assets/monsters/mon_ghost.glb",
+      "version": 1,
+      "sourceFile": "Ghost.glb",
+      "pack": "Quaternius Ultimate Monsters",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://quaternius.com/packs/ultimatemonsters.html",
+      "mirror": "https://github.com/a2315758011/game-assets/tree/main/packs/quaternius-ultimate-monsters (Draco GLB từ drcmda/projects)",
+      "tags": [
+        "map4",
+        "demon"
+      ],
+      "bytes": 178648,
+      "sourceBytes": 186460,
+      "sha256": "d1feb4bcdd003ac16eb137748887e3c5a80562e28e6874b456f2c43e5acf2048",
+      "triangles": 3192,
+      "skinned": true,
+      "animations": [
+        "Death",
+        "Fast_Flying",
+        "Flying_Idle",
+        "Headbutt",
+        "HitReact",
+        "No",
+        "Punch",
+        "Yes"
+      ],
+      "textures": [],
+      "materials": [
+        "Ghost_Main",
+        "Eye_Black",
+        "Eye_White"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "mon_goleling",
+      "category": "monsters",
+      "file": "assets/monsters/mon_goleling.glb",
+      "version": 1,
+      "sourceFile": "Goleling_Evolved.glb",
+      "pack": "Quaternius Ultimate Monsters",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://quaternius.com/packs/ultimatemonsters.html",
+      "mirror": "https://github.com/a2315758011/game-assets/tree/main/packs/quaternius-ultimate-monsters (Draco GLB từ drcmda/projects)",
+      "tags": [
+        "map3"
+      ],
+      "bytes": 128356,
+      "sourceBytes": 117200,
+      "sha256": "91dab9c49ecbc247b8cd01ea64e4ec14a0a6fff895801bcb061f00baaf067cb1",
+      "triangles": 5864,
+      "skinned": true,
+      "animations": [
+        "Death",
+        "Fast_Flying",
+        "Flying_Idle",
+        "Headbutt",
+        "HitReact",
+        "No",
+        "Punch",
+        "Yes"
+      ],
+      "textures": [],
+      "materials": [
+        "Goleling_Main",
+        "Goleling_Secondary",
+        "Goleling_Teeth",
+        "Gold",
+        "Eye_Black",
+        "Eye_White"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "mon_greenblob",
+      "category": "monsters",
+      "file": "assets/monsters/mon_greenblob.glb",
+      "version": 1,
+      "sourceFile": "GreenBlob.glb",
+      "pack": "Quaternius Ultimate Monsters",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://quaternius.com/packs/ultimatemonsters.html",
+      "mirror": "https://github.com/a2315758011/game-assets/tree/main/packs/quaternius-ultimate-monsters (Draco GLB từ drcmda/projects)",
+      "tags": [
+        "slime",
+        "map1"
+      ],
+      "bytes": 43908,
+      "sourceBytes": 36252,
+      "sha256": "cdf9b678c75ef5ed6c5394b53a3a3b8b272f94b03784ef612604dd931297a336",
+      "triangles": 1520,
+      "skinned": true,
+      "animations": [
+        "Bite_Front",
+        "Dance",
+        "Death",
+        "HitRecieve",
+        "Idle",
+        "Jump",
+        "No",
+        "Walk",
+        "Yes"
+      ],
+      "textures": [],
+      "materials": [
+        "Green_Main",
+        "Eye_Black",
+        "Eye_White"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "mon_hywirl",
+      "category": "monsters",
+      "file": "assets/monsters/mon_hywirl.glb",
+      "version": 1,
+      "sourceFile": "Hywirl.glb",
+      "pack": "Quaternius Ultimate Monsters",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://quaternius.com/packs/ultimatemonsters.html",
+      "mirror": "https://github.com/a2315758011/game-assets/tree/main/packs/quaternius-ultimate-monsters (Draco GLB từ drcmda/projects)",
+      "tags": [
+        "map3",
+        "sprite"
+      ],
+      "bytes": 178604,
+      "sourceBytes": 188608,
+      "sha256": "d826a1406805b87b78653ec9087281a89db312ee6ac548fd228c5e96c6fface6",
+      "triangles": 3296,
+      "skinned": true,
+      "animations": [
+        "Death",
+        "Fast_Flying",
+        "Flying_Idle",
+        "Headbutt",
+        "HitReact",
+        "No",
+        "Punch",
+        "Yes"
+      ],
+      "textures": [],
+      "materials": [
+        "Hywirl_Main",
+        "Eye_Black",
+        "Eye_White"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "mon_mushnub",
+      "category": "monsters",
+      "file": "assets/monsters/mon_mushnub.glb",
+      "version": 1,
+      "sourceFile": "Mushnub.glb",
+      "pack": "Quaternius Ultimate Monsters",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://quaternius.com/packs/ultimatemonsters.html",
+      "mirror": "https://github.com/a2315758011/game-assets/tree/main/packs/quaternius-ultimate-monsters (Draco GLB từ drcmda/projects)",
+      "tags": [
+        "map2"
+      ],
+      "bytes": 41960,
+      "sourceBytes": 35056,
+      "sha256": "8b80c5611675a5312d208ad8ac0822dccd2f1acffaa9920779fae9b864d5d53f",
+      "triangles": 1248,
+      "skinned": true,
+      "animations": [
+        "Bite_Front",
+        "Dance",
+        "Death",
+        "HitRecieve",
+        "Idle",
+        "Jump",
+        "No",
+        "Walk",
+        "Yes"
+      ],
+      "textures": [],
+      "materials": [
+        "MushroomKing_Secondary",
+        "MushroomKing_Main",
+        "Eye_Black",
+        "Eye_White"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "mon_mushnub_evolved",
+      "category": "monsters",
+      "file": "assets/monsters/mon_mushnub_evolved.glb",
+      "version": 1,
+      "sourceFile": "Mushnub_Evolved.glb",
+      "pack": "Quaternius Ultimate Monsters",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://quaternius.com/packs/ultimatemonsters.html",
+      "mirror": "https://github.com/a2315758011/game-assets/tree/main/packs/quaternius-ultimate-monsters (Draco GLB từ drcmda/projects)",
+      "tags": [
+        "map2"
+      ],
+      "bytes": 68628,
+      "sourceBytes": 48592,
+      "sha256": "09c53d5ba5a61bc3b8bd61f2dfdfbacd24be168907687e5a9e750368d50ada30",
+      "triangles": 3072,
+      "skinned": true,
+      "animations": [
+        "Bite_Front",
+        "Dance",
+        "Death",
+        "HitRecieve",
+        "Idle",
+        "Jump",
+        "No",
+        "Walk",
+        "Yes"
+      ],
+      "textures": [],
+      "materials": [
+        "MushroomKing_Secondary",
+        "MushroomKing_Main",
+        "Tongue",
+        "Spikes",
+        "Eye_Black",
+        "Eye_White",
+        "Teeth"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "mon_orc",
+      "category": "monsters",
+      "file": "assets/monsters/mon_orc.glb",
+      "version": 1,
+      "sourceFile": "Orc.glb",
+      "pack": "Quaternius Ultimate Monsters",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://quaternius.com/packs/ultimatemonsters.html",
+      "mirror": "https://github.com/a2315758011/game-assets/tree/main/packs/quaternius-ultimate-monsters (Draco GLB từ drcmda/projects)",
+      "tags": [
+        "orc",
+        "map1"
+      ],
+      "bytes": 373752,
+      "sourceBytes": 369332,
+      "sha256": "a103a6d15036635dc9100338afd238aec4379a74cd61149d3b58ebbac9d66cae",
+      "triangles": 7344,
+      "skinned": true,
+      "animations": [
+        "Death",
+        "Duck",
+        "HitReact",
+        "Idle",
+        "Jump",
+        "Jump_Idle",
+        "Jump_Land",
+        "No",
+        "Punch",
+        "Run",
+        "Walk",
+        "Wave",
+        "Weapon",
+        "Yes"
+      ],
+      "textures": [],
+      "materials": [
+        "Orc_Main",
+        "Orc_Secondary",
+        "Belt",
+        "Orc_Mouth",
+        "Tongue",
+        "Gold",
+        "Orc_Hair",
+        "Eye_Black",
+        "Eye_White",
+        "Wood"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "mon_pinkblob",
+      "category": "monsters",
+      "file": "assets/monsters/mon_pinkblob.glb",
+      "version": 1,
+      "sourceFile": "PinkBlob.glb",
+      "pack": "Quaternius Ultimate Monsters",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://quaternius.com/packs/ultimatemonsters.html",
+      "mirror": "https://github.com/a2315758011/game-assets/tree/main/packs/quaternius-ultimate-monsters (Draco GLB từ drcmda/projects)",
+      "tags": [
+        "slime"
+      ],
+      "bytes": 40916,
+      "sourceBytes": 33760,
+      "sha256": "21f3986e9c8367bab80b828093e1b2252d9175500cc1a8a3b546bacd9ad02059",
+      "triangles": 1030,
+      "skinned": true,
+      "animations": [
+        "Bite_Front",
+        "Dance",
+        "Death",
+        "HitRecieve",
+        "Idle",
+        "Jump",
+        "No",
+        "Walk",
+        "Yes"
+      ],
+      "textures": [],
+      "materials": [
+        "Pink_Main",
+        "Pink_Secondary",
+        "Eye_Black",
+        "Eye_White"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "mon_skeleton_warrior",
+      "category": "monsters",
+      "file": "assets/monsters/mon_skeleton_warrior.glb",
+      "version": 2,
+      "sourceFile": "Skeleton_Warrior.glb",
+      "pack": "KayKit Skeletons Character Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0",
+      "tags": [
+        "map4",
+        "tomb-guard"
+      ],
+      "bytes": 168148,
+      "sourceBytes": 4863620,
+      "sha256": "b80260a9503859bb26e1735d0c7c381fe14de9bb3c7308246dca21f615479296",
+      "triangles": 5934,
+      "skinned": true,
+      "animations": [],
+      "textures": [
+        {
+          "name": "skeleton_texture",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "skeleton",
+        "Glow"
+      ],
+      "compression": "EXT_meshopt_compression",
+      "animLibrary": "anim_kaykit_rig_medium"
+    },
+    {
+      "id": "mon_snake",
+      "category": "monsters",
+      "file": "assets/monsters/mon_snake.glb",
+      "version": 1,
+      "sourceFile": "Snake_Angry.glb",
+      "pack": "Quaternius Monster Pack (Patreon free, 2018–2019)",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/beep2bleep/FreeAssetsByKenneyNLandQuaternius",
+      "mirror": "https://github.com/a2315758011/game-assets/tree/main/packs/quaternius-monster-pack-2",
+      "tags": [
+        "map5"
+      ],
+      "bytes": 78628,
+      "sourceBytes": 51800,
+      "sha256": "a7ef64164f8c17885069b8c050fe5c1520264be0e4b4cfd57c529ca67d1a844a",
+      "triangles": 1714,
+      "skinned": true,
+      "animations": [
+        "SnakeArmature|Snake_Attack",
+        "SnakeArmature|Snake_Idle",
+        "SnakeArmature|Snake_Jump",
+        "SnakeArmature|Snake_Walk"
+      ],
+      "textures": [],
+      "materials": [
+        "DarkGreen",
+        "LightGreen",
+        "Red",
+        "Teeth",
+        "Purple",
+        "Yellow",
+        "DarkRed"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "mon_spider",
+      "category": "monsters",
+      "file": "assets/monsters/mon_spider.glb",
+      "version": 1,
+      "sourceFile": "Spider.glb",
+      "pack": "Quaternius Monster Pack (Patreon free, 2018–2019)",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/beep2bleep/FreeAssetsByKenneyNLandQuaternius",
+      "mirror": "https://github.com/a2315758011/game-assets/tree/main/packs/quaternius-monster-pack-2",
+      "tags": [
+        "map4"
+      ],
+      "bytes": 160776,
+      "sourceBytes": 163128,
+      "sha256": "c85701d83172d5858588ce1e71b983e176464d10b8b16c21d61faaab1b9b9c50",
+      "triangles": 2712,
+      "skinned": true,
+      "animations": [
+        "SpiderArmature|Spider_Attack",
+        "SpiderArmature|Spider_Death",
+        "SpiderArmature|Spider_Idle",
+        "SpiderArmature|Spider_Jump",
+        "SpiderArmature|Spider_Walk"
+      ],
+      "textures": [],
+      "materials": [
+        "Material",
+        "Material.001"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "mon_tribal",
+      "category": "monsters",
+      "file": "assets/monsters/mon_tribal.glb",
+      "version": 1,
+      "sourceFile": "Tribal.glb",
+      "pack": "Quaternius Ultimate Monsters",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://quaternius.com/packs/ultimatemonsters.html",
+      "mirror": "https://github.com/a2315758011/game-assets/tree/main/packs/quaternius-ultimate-monsters (Draco GLB từ drcmda/projects)",
+      "tags": [
+        "goblin",
+        "map1"
+      ],
+      "bytes": 368480,
+      "sourceBytes": 370388,
+      "sha256": "10782db5ffee829b45ea305add4bfb33372bf403a237ad62db0ff0c0e84e164e",
+      "triangles": 6620,
+      "skinned": true,
+      "animations": [
+        "Death",
+        "Duck",
+        "HitReact",
+        "Idle",
+        "Jump",
+        "Jump_Idle",
+        "Jump_Land",
+        "No",
+        "Punch",
+        "Run",
+        "Walk",
+        "Wave",
+        "Weapon",
+        "Yes"
+      ],
+      "textures": [],
+      "materials": [
+        "Tribal_Main",
+        "Tribal_Secondary",
+        "Tribal_Gold",
+        "Eye_White",
+        "Eye_Black"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "mon_wolf",
+      "category": "monsters",
+      "file": "assets/monsters/mon_wolf.glb",
+      "version": 1,
+      "sourceFile": "wolf.glb",
+      "pack": "Quaternius Animal Pack Vol.2 / Animals Pack",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/beep2bleep/FreeAssetsByKenneyNLandQuaternius",
+      "mirror": "https://github.com/a2315758011/game-assets/tree/main/packs/quaternius-animal-pets",
+      "tags": [
+        "wolf",
+        "map1",
+        "mount"
+      ],
+      "bytes": 76068,
+      "sourceBytes": 129104,
+      "sha256": "d98cef654bb38cb4e92c0e3d3bd112d0f1c98bd08fc1f160249491c599d097e2",
+      "triangles": 622,
+      "skinned": true,
+      "animations": [
+        "Idle",
+        "Walking"
+      ],
+      "textures": [],
+      "materials": [
+        "Wolf"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "mount_horse",
+      "category": "mounts",
+      "file": "assets/mounts/mount_horse.glb",
+      "version": 1,
+      "sourceFile": "horse.glb",
+      "pack": "Quaternius Animal Pack Vol.2 / Animals Pack",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/beep2bleep/FreeAssetsByKenneyNLandQuaternius",
+      "mirror": "https://github.com/a2315758011/game-assets/tree/main/packs/quaternius-animal-pets",
+      "tags": [
+        "mount",
+        "ground"
+      ],
+      "bytes": 199244,
+      "sourceBytes": 349448,
+      "sha256": "67afaf9847993e2a9794fde4cd216b209df8acd1daa56b002b80e310a676caf3",
+      "triangles": 690,
+      "skinned": true,
+      "animations": [
+        "Death",
+        "Idle",
+        "Jump",
+        "Run",
+        "Walk",
+        "WalkSlow"
+      ],
+      "textures": [],
+      "materials": [
+        "Material.003",
+        "Material.006"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "mount_saddled_drake",
+      "category": "mounts",
+      "file": "assets/mounts/mount_saddled_drake.glb",
+      "version": 1,
+      "sourceFile": "saddled-drake.glb",
+      "pack": "Vinish.dev Free Animated Dragons",
+      "author": "vinish.dev",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://vinish.dev/free-3d-models/dragons",
+      "mirror": "https://github.com/a2315758011/game-assets/tree/main/packs/vinish-animated-dragons-2026",
+      "attribution": "Dragon models by vinish.dev (https://vinish.dev/free-3d-models/dragons), licensed under CC BY 4.0.",
+      "tags": [
+        "mount",
+        "ground"
+      ],
+      "bytes": 1325152,
+      "sourceBytes": 1229640,
+      "sha256": "ea57b47bcab03b626ab497bac8becb5f428820eea4934c8dae69034f5a31c4c5",
+      "triangles": 87259,
+      "skinned": true,
+      "animations": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Roar",
+        "Attack"
+      ],
+      "textures": [
+        {
+          "name": "scales",
+          "mime": "image/webp",
+          "size": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "scales_normal",
+          "mime": "image/jpeg",
+          "size": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "plate",
+          "mime": "image/webp",
+          "size": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "plate_normal",
+          "mime": "image/jpeg",
+          "size": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "horn",
+          "mime": "image/webp",
+          "size": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "horn_normal",
+          "mime": "image/jpeg",
+          "size": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "eyeGold",
+          "mime": "image/webp",
+          "size": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "leather",
+          "mime": "image/webp",
+          "size": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "leather_normal",
+          "mime": "image/jpeg",
+          "size": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "blanket",
+          "mime": "image/webp",
+          "size": [
+            256,
+            256
+          ]
+        }
+      ],
+      "materials": [
+        "Scales",
+        "Plates",
+        "Horn_Bone",
+        "Claw",
+        "Spike",
+        "Tooth",
+        "Tongue",
+        "Eye_Gold",
+        "Saddle",
+        "Strap",
+        "Brass",
+        "Blanket",
+        "Iron"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "char_barbarian",
+      "category": "npc",
+      "file": "assets/npc/char_barbarian.glb",
+      "version": 2,
+      "sourceFile": "Barbarian.glb",
+      "pack": "KayKit Adventurers Character Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "tags": [
+        "npc",
+        "blacksmith"
+      ],
+      "bytes": 154136,
+      "sourceBytes": 3613268,
+      "sha256": "d35822692d10d2b9b62feedcc6d0baa531da3828728bc8113c0fe1b898b086b4",
+      "triangles": 6269,
+      "skinned": true,
+      "animations": [],
+      "textures": [
+        {
+          "name": "barbarian_texture",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "barbarian_texture"
+      ],
+      "compression": "EXT_meshopt_compression",
+      "animLibrary": "anim_kaykit_rig_medium"
+    },
+    {
+      "id": "pet_cat",
+      "category": "pets",
+      "file": "assets/pets/pet_cat.glb",
+      "version": 1,
+      "sourceFile": "Cat.glb",
+      "pack": "Quaternius Ultimate Monsters",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://quaternius.com/packs/ultimatemonsters.html",
+      "mirror": "https://github.com/a2315758011/game-assets/tree/main/packs/quaternius-ultimate-monsters (Draco GLB từ drcmda/projects)",
+      "tags": [
+        "pet"
+      ],
+      "bytes": 51912,
+      "sourceBytes": 40812,
+      "sha256": "1fad3730ea7337cd866626230b185b1b142c3f2fe4a6fc9adc6f8b4e780aa5f0",
+      "triangles": 1772,
+      "skinned": true,
+      "animations": [
+        "Bite_Front",
+        "Dance",
+        "Death",
+        "HitRecieve",
+        "Idle",
+        "Jump",
+        "No",
+        "Walk",
+        "Yes"
+      ],
+      "textures": [],
+      "materials": [
+        "Cat_Main",
+        "Cat_Secondary",
+        "Ears",
+        "Eye_Black",
+        "Eye_White"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "pet_fire_dragon",
+      "category": "pets",
+      "file": "assets/pets/pet_fire_dragon.glb",
+      "version": 1,
+      "sourceFile": "fire-dragon.glb",
+      "pack": "Vinish.dev Free Animated Dragons",
+      "author": "vinish.dev",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://vinish.dev/free-3d-models/dragons",
+      "mirror": "https://github.com/a2315758011/game-assets/tree/main/packs/vinish-animated-dragons-2026",
+      "attribution": "Dragon models by vinish.dev (https://vinish.dev/free-3d-models/dragons), licensed under CC BY 4.0.",
+      "tags": [
+        "pet",
+        "dragonkin",
+        "mount-fly"
+      ],
+      "bytes": 1190852,
+      "sourceBytes": 1096164,
+      "sha256": "1f6b9cd07b4916e81f80bc802e9c2889ec51d84c3df633d347e7239e820f94c0",
+      "triangles": 68041,
+      "skinned": true,
+      "animations": [
+        "Idle",
+        "Walk",
+        "Fly",
+        "Roar",
+        "Attack"
+      ],
+      "textures": [
+        {
+          "name": "scales",
+          "mime": "image/webp",
+          "size": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "scales_normal",
+          "mime": "image/jpeg",
+          "size": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "plate",
+          "mime": "image/webp",
+          "size": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "plate_normal",
+          "mime": "image/jpeg",
+          "size": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "membrane",
+          "mime": "image/webp",
+          "size": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "membrane_normal",
+          "mime": "image/jpeg",
+          "size": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "horn",
+          "mime": "image/webp",
+          "size": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "horn_normal",
+          "mime": "image/jpeg",
+          "size": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "eyeFire",
+          "mime": "image/webp",
+          "size": [
+            256,
+            256
+          ]
+        }
+      ],
+      "materials": [
+        "Scales",
+        "Plates",
+        "Membrane",
+        "Horn_Dark",
+        "Claw",
+        "Spike",
+        "Tooth",
+        "Tongue",
+        "Eye_Fire"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "pet_ice_dragon",
+      "category": "pets",
+      "file": "assets/pets/pet_ice_dragon.glb",
+      "version": 1,
+      "sourceFile": "ice-dragon.glb",
+      "pack": "Vinish.dev Free Animated Dragons",
+      "author": "vinish.dev",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://vinish.dev/free-3d-models/dragons",
+      "mirror": "https://github.com/a2315758011/game-assets/tree/main/packs/vinish-animated-dragons-2026",
+      "attribution": "Dragon models by vinish.dev (https://vinish.dev/free-3d-models/dragons), licensed under CC BY 4.0.",
+      "tags": [
+        "pet",
+        "dragonkin",
+        "mount-fly"
+      ],
+      "bytes": 1153632,
+      "sourceBytes": 1066940,
+      "sha256": "61e493be719b6188458e7ba5557e9e89595934e4eddabfa011e6517b61a25e96",
+      "triangles": 65600,
+      "skinned": true,
+      "animations": [
+        "Idle",
+        "Walk",
+        "Fly",
+        "Roar",
+        "Attack"
+      ],
+      "textures": [
+        {
+          "name": "scales",
+          "mime": "image/webp",
+          "size": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "scales_normal",
+          "mime": "image/jpeg",
+          "size": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "plate",
+          "mime": "image/webp",
+          "size": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "plate_normal",
+          "mime": "image/jpeg",
+          "size": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "membrane",
+          "mime": "image/webp",
+          "size": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "membrane_normal",
+          "mime": "image/jpeg",
+          "size": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "eyeIce",
+          "mime": "image/webp",
+          "size": [
+            256,
+            256
+          ]
+        }
+      ],
+      "materials": [
+        "Scales_Ice",
+        "Plates",
+        "Fin",
+        "Claw_Ice",
+        "Tooth",
+        "Tongue",
+        "Eye_Ice",
+        "Crystal"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "pet_red_fox",
+      "category": "pets",
+      "file": "assets/pets/pet_red_fox.glb",
+      "version": 1,
+      "sourceFile": "red_fox.glb",
+      "pack": "Quaternius Animal Pack Vol.2 / Animals Pack",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/beep2bleep/FreeAssetsByKenneyNLandQuaternius",
+      "mirror": "https://github.com/a2315758011/game-assets/tree/main/packs/quaternius-animal-pets",
+      "tags": [
+        "pet",
+        "fire-fox"
+      ],
+      "bytes": 38704,
+      "sourceBytes": 71256,
+      "sha256": "bd16f5dd0953e68f8c8a0506e0f4cd2d0225616eaea36bccecab8eeead222a4e",
+      "triangles": 490,
+      "skinned": true,
+      "animations": [
+        "ArmatureAction"
+      ],
+      "textures": [],
+      "materials": [
+        "Material.001",
+        "Material.002"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "pet_yeti",
+      "category": "pets",
+      "file": "assets/pets/pet_yeti.glb",
+      "version": 1,
+      "sourceFile": "Yeti.glb",
+      "pack": "Quaternius Ultimate Monsters",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://quaternius.com/packs/ultimatemonsters.html",
+      "mirror": "https://github.com/a2315758011/game-assets/tree/main/packs/quaternius-ultimate-monsters (Draco GLB từ drcmda/projects)",
+      "tags": [
+        "pet",
+        "tank"
+      ],
+      "bytes": 358148,
+      "sourceBytes": 366348,
+      "sha256": "c9360c62c7898051b81c1f7a2b0a513d4102f5c99282512a851da6c73ed3ab42",
+      "triangles": 6094,
+      "skinned": true,
+      "animations": [
+        "Death",
+        "Duck",
+        "HitReact",
+        "Idle",
+        "Jump",
+        "Jump_Idle",
+        "Jump_Land",
+        "No",
+        "Punch",
+        "Run",
+        "Walk",
+        "Wave",
+        "Weapon",
+        "Yes"
+      ],
+      "textures": [],
+      "materials": [
+        "Yeti_Main",
+        "Yeti_Secondary",
+        "Eye_Black",
+        "Eye_White",
+        "Yeti_Teeth",
+        "Tongue"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "wpn_arrow_bundle",
+      "category": "weapons",
+      "file": "assets/weapons/wpn_arrow_bundle.glb",
+      "version": 1,
+      "sourceFile": "arrow_bundle.gltf",
+      "pack": "KayKit Adventurers Character Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "tags": [
+        "weapon",
+        "icon"
+      ],
+      "bytes": 25744,
+      "sourceBytes": 3078,
+      "sha256": "0ef63a1307f9b25e3b93d283585dd99f6e5d66e478220787333b2f0218d39aeb",
+      "triangles": 280,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "rogue_texture",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "rogue_texture"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "wpn_axe_1handed",
+      "category": "weapons",
+      "file": "assets/weapons/wpn_axe_1handed.glb",
+      "version": 1,
+      "sourceFile": "axe_1handed.gltf",
+      "pack": "KayKit Adventurers Character Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "tags": [
+        "weapon",
+        "icon"
+      ],
+      "bytes": 22688,
+      "sourceBytes": 3087,
+      "sha256": "7e0e7da6d86403f227c2a50587fbe5ed076688e8059194b833b33c314bdfe4bc",
+      "triangles": 274,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "barbarian_texture",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "barbarian_texture"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "wpn_crossbow_2handed",
+      "category": "weapons",
+      "file": "assets/weapons/wpn_crossbow_2handed.glb",
+      "version": 1,
+      "sourceFile": "crossbow_2handed.gltf",
+      "pack": "KayKit Adventurers Character Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "tags": [
+        "weapon",
+        "icon"
+      ],
+      "bytes": 32940,
+      "sourceBytes": 3083,
+      "sha256": "91467fb812a64cfc1f42f3e2d62cd887302ceb1d3407ff4003b1c18beef44c8a",
+      "triangles": 792,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "rogue_texture",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "rogue_texture"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "wpn_dagger",
+      "category": "weapons",
+      "file": "assets/weapons/wpn_dagger.glb",
+      "version": 1,
+      "sourceFile": "dagger.gltf",
+      "pack": "KayKit Adventurers Character Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "tags": [
+        "weapon",
+        "icon"
+      ],
+      "bytes": 22300,
+      "sourceBytes": 3065,
+      "sha256": "7dc7571e6d8e2b7fa3ba20f00156ca7be8ee15215af7630fbf0b71c285f0f35c",
+      "triangles": 172,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "rogue_texture",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "rogue_texture"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "wpn_quiver",
+      "category": "weapons",
+      "file": "assets/weapons/wpn_quiver.glb",
+      "version": 1,
+      "sourceFile": "quiver.gltf",
+      "pack": "KayKit Adventurers Character Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "tags": [
+        "weapon",
+        "icon"
+      ],
+      "bytes": 24992,
+      "sourceBytes": 3065,
+      "sha256": "0df73af0af48a8cae8df134ba6eae293e8a4fbcd6916b64f8bb379eeddd9ab06",
+      "triangles": 255,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "rogue_texture",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "rogue_texture"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "wpn_shield_badge",
+      "category": "weapons",
+      "file": "assets/weapons/wpn_shield_badge.glb",
+      "version": 1,
+      "sourceFile": "shield_badge.gltf",
+      "pack": "KayKit Adventurers Character Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "tags": [
+        "weapon",
+        "icon"
+      ],
+      "bytes": 21048,
+      "sourceBytes": 3080,
+      "sha256": "c1e52f32ce362fd00e5e8b4fbf8d183ae711929eee2094c90864b7f16152599e",
+      "triangles": 262,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "knight_texture",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "knight_texture"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "wpn_shield_round",
+      "category": "weapons",
+      "file": "assets/weapons/wpn_shield_round.glb",
+      "version": 1,
+      "sourceFile": "shield_round.gltf",
+      "pack": "KayKit Adventurers Character Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "tags": [
+        "weapon",
+        "icon"
+      ],
+      "bytes": 21648,
+      "sourceBytes": 3083,
+      "sha256": "e5f9e4a34b70517934e5acb100ce9cc206c19014ae7c1a862a50c24522ca8711",
+      "triangles": 284,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "knight_texture",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "knight_texture"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "wpn_spellbook_open",
+      "category": "weapons",
+      "file": "assets/weapons/wpn_spellbook_open.glb",
+      "version": 1,
+      "sourceFile": "spellbook_open.gltf",
+      "pack": "KayKit Adventurers Character Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "tags": [
+        "weapon",
+        "icon"
+      ],
+      "bytes": 24476,
+      "sourceBytes": 3076,
+      "sha256": "469d20091c971b638a995b45e26d74d26f849e8c3a02fda40c402bf601abac63",
+      "triangles": 292,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "mage_texture",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "mage_texture"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "wpn_staff",
+      "category": "weapons",
+      "file": "assets/weapons/wpn_staff.glb",
+      "version": 1,
+      "sourceFile": "staff.gltf",
+      "pack": "KayKit Adventurers Character Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "tags": [
+        "weapon",
+        "icon"
+      ],
+      "bytes": 25904,
+      "sourceBytes": 3061,
+      "sha256": "65970041e6224941a981d0ae77642222827fb664c20c4522fab3b190af7a05e5",
+      "triangles": 440,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "mage_texture",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "mage_texture"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "wpn_sword_1handed",
+      "category": "weapons",
+      "file": "assets/weapons/wpn_sword_1handed.glb",
+      "version": 1,
+      "sourceFile": "sword_1handed.gltf",
+      "pack": "KayKit Adventurers Character Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "tags": [
+        "weapon",
+        "icon"
+      ],
+      "bytes": 21860,
+      "sourceBytes": 3080,
+      "sha256": "6883ba0a88e4a40c1a91039de06ede3488e35007c59d8ca0714bb64305c7c4e4",
+      "triangles": 300,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "knight_texture",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "knight_texture"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "wpn_sword_2handed",
+      "category": "weapons",
+      "file": "assets/weapons/wpn_sword_2handed.glb",
+      "version": 1,
+      "sourceFile": "sword_2handed.gltf",
+      "pack": "KayKit Adventurers Character Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "tags": [
+        "weapon",
+        "icon"
+      ],
+      "bytes": 24284,
+      "sourceBytes": 3081,
+      "sha256": "a4bb4fdca43c84cff3db194c1ed8fff26da978e056c1b4b865145bd610ced8e3",
+      "triangles": 412,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "knight_texture",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "knight_texture"
+      ],
+      "compression": "EXT_meshopt_compression"
+    },
+    {
+      "id": "wpn_wand",
+      "category": "weapons",
+      "file": "assets/weapons/wpn_wand.glb",
+      "version": 1,
+      "sourceFile": "wand.gltf",
+      "pack": "KayKit Adventurers Character Pack 1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "tags": [
+        "weapon",
+        "icon"
+      ],
+      "bytes": 21256,
+      "sourceBytes": 3058,
+      "sha256": "7b2d99179dc00581ca158bc3f91e1646311ee759d972fa9a9e1582eff2257a14",
+      "triangles": 150,
+      "skinned": false,
+      "animations": [],
+      "textures": [
+        {
+          "name": "mage_texture",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "mage_texture"
+      ],
+      "compression": "EXT_meshopt_compression"
+    }
+  ]
+}
