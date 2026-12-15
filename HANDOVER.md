@@ -21,39 +21,43 @@ Agent nào kết thúc phiên thì sửa mục **Phiên gần nhất** và **Vi�
 
 ## Phiên gần nhất
 
-**ChatGPT — T-311 (BLOCKED), trên nhánh `feature/antigravity-t311-hf-asset-factory`.** Đã thêm `scripts/hf_asset_probe.py` (80f6a7d) và [docs/HF_ASSET_FACTORY.md](docs/HF_ASSET_FACTORY.md) (223a978). Chưa chạy script trong workspace, chưa xác thực token, chưa sinh GLB, chưa thay gameplay hoặc asset. Main không đổi. Antigravity thử probe anonymous trước, hoặc dùng HF_TOKEN mới từ secret; tuyệt đối không dùng token đã lộ.
+**Google Antigravity: tiếp quản T-311 (DOING) trên nhánh `feature/antigravity-t311-hf-asset-factory`; trước đó hoàn tất T-206 (DONE), T-401 (DONE), T-402 (REVIEW), T-502 đợt 1 (REVIEW).**
 
-
-**Claude Code: T-001 (DONE) và T-201 (DONE).**
-
-- **T-001**, nhánh `feature/claude-t001-dual-agent-setup`, đã merge vào `main` ở `f44a7b7`:
-  - AGENTS.md là nguồn quy tắc chung;
-  - CLAUDE.md và `.agents/rules/dragon-knight.md` trỏ về AGENTS.md;
-  - tài liệu `docs/`: AI_TASK_BOARD, DECISIONS, KNOWN_ISSUES, ART_DIRECTION, ASSET_PIPELINE;
-  - ảnh concept trong `docs/concept/`.
-- **T-201**, nhánh `feature/claude-t201-rung-hoa-linh` (`2b6ed2f`), đã merge vào `main`: khu Rừng Hoa Linh chơi được. Chi tiết trong CHANGELOG mục T-201.
-  - **Dữ liệu:** zones, layouts, quests, npcs, species, items, skills, nhạc `forest`, VFX `pollen`.
-  - **Test logic:** `tests/integration/rung-hoa-linh.test.ts` chơi Q8→Q13 cho cả 4 nghề.
-  - **Test giao diện:** `tests/e2e/forest.spec.ts` (ảnh `screenshots/20`, `22`, `23`, `24`; ảnh 21 chỉ có khi gặp quái dọc đường).
-  - **Kết quả kiểm thử:** typecheck sạch; `npm test` 41/41; `assets:validate` 0 lỗi; `npm run build` thành công; `npm run e2e` 3/3 qua trong 33,1 phút (boss khu 1: 8,6 phút; Rừng Hoa Linh: 7,9 phút; vòng chơi khu 1: 16,6 phút). E2E chạy trên Chromium + SwiftShader, không phải Safari hay iPad.
+- **T-311 (tiếp quản từ ChatGPT `2b23d65`):** giữ `scripts/hf_asset_probe.py` và [docs/HF_ASSET_FACTORY.md](docs/HF_ASSET_FACTORY.md), thử kết nối Hugging Face anonymous tới `microsoft/TRELLIS.2` để tạo thử model 3D Chiến Sĩ từ ảnh concept.
+- **T-206**, nhánh `feature/antigravity-t206-forest-material-icons` (`2a1cf02`), đã merge `--no-ff` vào `main`:
+  - vẽ 4 biểu tượng SVG riêng cho nguyên liệu Rừng Hoa Linh (`spore_dust`, `bee_stinger`, `thorn_vine`, `fairy_petal`) trong `src/ui/icons.tsx` và gắn vào `src/data/items.ts`;
+  - thêm test tự động trong `tests/data/data.test.ts` kiểm tra mọi `svg:` trong dữ liệu vật phẩm đều có định nghĩa tương ứng; ảnh nghiệm thu `screenshots/33-forest-material-icons.png`.
+- **T-401**, nhánh `feature/antigravity-t401-webgl-fallback` (`a46fcb7`), đã merge `--no-ff` vào `main`:
+  - thêm `detectWebGL()`, `WebGLUnavailableError` và callback `onContextLost`/`onContextRestored` trong `src/rendering/engine.ts`;
+  - hiển thị màn hình báo lỗi tiếng Việt có hướng dẫn khắc phục (Safari iPad / tăng tốc phần cứng / nút tải lại) trong `src/ui/App.tsx`, `src/game/session.ts`, `src/main.tsx`, `src/dev/harness.ts`;
+  - thêm `tests/unit/webgl.test.ts` (5 test) và `tests/e2e/webgl-fallback.spec.ts` (qua trong 5,2 giây, ảnh `screenshots/30-webgl-fallback.png`); hỗ trợ `CHROME_EXECUTABLE` trong `playwright.config.ts`.
+- **T-402 (REVIEW — chờ chủ dự án duyệt đồ họa trước khi merge `main`)**, nhánh `feature/antigravity-t402-camera-occlusion` (`977b02a`):
+  - thêm `CameraOccluder` trong `src/rendering/camera.ts` và tích hợp vào `WorldView`: làm mờ mượt nhà cửa, tường, cột đèn, cổng, cây chắn giữa camera và nhân vật (cả mesh tĩnh lẫn từng bản sao riêng lẻ của `InstancedMesh` mà không làm mờ các cây/nhà khác);
+  - loại bỏ cấp phát `Vector3` mỗi khung hình trong `FollowCamera.update()`;
+  - `tests/unit/camera-occlusion.test.ts` (2/2 qua), ảnh chụp trực tiếp trong Thành Gió Bắc: `screenshots/31-camera-occlusion-city.png`.
+- **T-502 đợt 1 (REVIEW — chờ chủ dự án duyệt đồ họa trước khi merge `main`)**, nhánh `feature/antigravity-t502-ipad-rendering-opt` (`9a72de4`):
+  - gộp draw call toàn cảnh (`placements` + `scatter` + hồ sen gộp 1 `InstancedMesh`/asset, gộp 16 cột đèn thành 3 `InstancedMesh` qua `lampPosts()`, gộp 8 cột đấu trường thành 1 `InstancedMesh`, tắt `castShadow` cho núi/đồi đường chân trời và lá sen);
+  - LOD khoảng cách 3 bậc cho NPC/decor/quái theo mức đồ họa, loại bỏ cấp phát mỗi khung hình trong `SkyAndLight.apply()` và `WorldView.update()`, giải phóng geometry/material đạo cụ thủ tục trong `WorldView.dispose()`, tỷ lệ hạt VFX theo mức đồ họa (`setFxQuality`);
+  - thêm VFX theo concept cho Cáo Lửa (lửa đuôi + chóp tai) và Mèo Robot (mắt + lõi năng lượng xanh dương + hạt quay) neo theo `Box3` thật của model (`screenshots/32-pet-vfx-farm.png`);
+  - **Đo trực tiếp trên `/?harness=world` (Chromium + SwiftShader, mức High — KHÔNG công bố làm FPS iPad):**
+    - Thành Gió Bắc: `drawCalls` 205 → 180 (−12,2%), `geometries` 171 → 124 (−27,5%);
+    - Rừng Hoa Linh: `drawCalls` 147 → 111 (−24,5%), `triangles` 327.205 → 290.823 (−11,1%), `geometries` 93 → 82, `textures` 149 → 109 (−26,8%);
+  - `tests/unit/rendering-opt.test.ts` (4/4 qua). Đợt 2 (nén texture KTX2) cần công cụ `toktx` chưa cài trong môi trường này.
+- **Kết quả kiểm thử trên `main`:** `npm run typecheck` sạch; `npm test` 47/47 qua; `npm run assets:validate` 0 lỗi; `npm run build` thành công; `npx playwright test tests/e2e/webgl-fallback.spec.ts` 1/1 qua; ảnh chụp giao diện Túi đồ `screenshots/33-forest-material-icons.png` 0 lỗi trang. (Lưu ý: chạy `forest.spec.ts` trong cùng lệnh bị quá giới hạn 10 phút sau khi đã tới trận boss Hoa Tiên Tử; toàn bộ bộ E2E cũ chưa chạy lại trọn vẹn ở phiên này.)
 - **Chưa làm:**
-  - model 3D theo concept;
-  - biểu tượng riêng cho nguyên liệu khu 2 (T-206).
+  - model 3D nhân vật, thú cưỡi, pet theo concept (T-301…T-310): khảo sát thêm xác nhận gói Quaternius Modular Fantasy miễn phí chỉ có Peasant/Ranger (không có giáp tấm/pháp sư/mục sư và mặt phong cách phương Tây), môi trường VM không có Blender/công cụ dựng model thủ công nên giữ nguyên quy tắc D-009 (không ghép primitive);
+  - đợt 2 của T-502 (nén KTX2).
 
 ## Việc tiếp theo
 
-**T-311:** Antigravity đọc [HF_ASSET_FACTORY.md](docs/HF_ASSET_FACTORY.md), chạy probe, kiểm tra quota miễn phí và thử T-301 từ concept. Dừng nếu hết quota hoặc mạng chặn. Không merge khi chưa nghiệm thu.
-
-
-1. **Antigravity: T-301…T-308**, model nhân vật, thú cưỡi và pet theo concept, làm theo [docs/ASSET_PIPELINE.md](docs/ASSET_PIPELINE.md) mục 4 và 5.
-   - Bắt đầu với T-301 (Chiến Sĩ). Nó kiểm chứng toàn bộ đường ống: model nền có giấy phép → Blender → GLB → `asset-sources.mjs` → `import-assets.mjs` → `classes.ts`.
-   - Nghiệm thu bằng ảnh chụp 4 góc từ game đang chạy.
-   - Song song có thể làm T-309 (model nàng tiên cho Hoa Tiên Tử: đổi `modelId` và bỏ `placeholderModel` trong `species.ts`) và T-206 (biểu tượng nguyên liệu).
-2. **Claude: T-203 hoặc T-205**, khu tiếp theo theo mẫu T-201:
-   - layout từ asset có sẵn, nhóm quái, nhiệm vụ, test tích hợp nối tiếp `playthrough.ts`;
-   - cân bằng lại chỉ số loài theo D-015 trước;
-   - T-202 còn bị chặn vì thiếu model kỳ lân.
-3. **Chủ dự án:** T-002 (đẩy tag) và T-501 (đo trên iPad thật).
+1. **Antigravity (đang làm T-311):** đọc [HF_ASSET_FACTORY.md](docs/HF_ASSET_FACTORY.md), kiểm tra kết nối anonymous tới `microsoft/TRELLIS.2`, thử tạo model Chiến Sĩ 3D từ concept, xử lý tối ưu/rig/animation trong Blender headless và kiểm chứng 4 góc từ game thật.
+2. **Chủ dự án:**
+   - duyệt ảnh chụp nhánh `feature/antigravity-t402-camera-occlusion` (`screenshots/31-camera-occlusion-city.png`) và `feature/antigravity-t502-ipad-rendering-opt` (`screenshots/32-pet-vfx-farm.png`) để merge vào `main` (lưu ý: hai nhánh cùng sửa `src/rendering/world-view.ts`, nên merge T-402 trước rồi rebase/merge T-502 vào `main`);
+   - T-002 (đẩy tag `v0.1.0`) và T-501 (đo trên iPad Air M3 Safari thật);
+   - quyết định nguồn model 3D cho T-301…T-310.
+3. **Claude Code:**
+   - **T-101** (thêm `skill1`, `skill2`, `ultimate`, `mountedRun` vào `AnimRole`), **T-103** (`RiderSocket` cho thú cưỡi), hoặc **T-203 / T-205** (khu 4 Sa Mạc Vĩnh Hằng / khu 6 Long Vực Hắc Ám, cân bằng lại chỉ số loài theo D-015 trước);
+   - tránh sửa `src/rendering/camera.ts` và phần `load()`/`update()` của `src/rendering/world-view.ts` trong khi T-402 và T-502 đang chờ duyệt `REVIEW`.
 
 ## Bắt đầu nhanh
 
@@ -94,6 +98,10 @@ Trong game:
   | `feature/3d-character-overhaul` | báo cáo khảo sát asset, đã gộp vào T-001 |
   | `feature/claude-t001-dual-agent-setup` | T-001, đã merge vào `main` |
   | `feature/claude-t201-rung-hoa-linh` | T-201, đã merge vào `main` |
+  | `feature/antigravity-t206-forest-material-icons` | T-206, đã merge vào `main` |
+  | `feature/antigravity-t401-webgl-fallback` | T-401, đã merge vào `main` |
+  | `feature/antigravity-t402-camera-occlusion` | T-402, **REVIEW** (chờ duyệt ảnh chụp) |
+  | `feature/antigravity-t502-ipad-rendering-opt` | T-502 đợt 1, **REVIEW** (chờ duyệt ảnh chụp) |
 
 - **Tag `v0.1.0` chưa có trên GitHub (T-002).** Proxy của phiên cloud chặn đẩy tag. Chủ dự án tự chạy trên máy mình:
 

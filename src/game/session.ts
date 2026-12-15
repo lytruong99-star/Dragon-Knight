@@ -23,7 +23,7 @@ import { exportJson, IdbBackend, importJson, MemoryBackend, newGame, ProbedBacke
 import { idbFactory } from '../platform/env';
 import type { SaveData, Settings } from '../persistence/schema';
 import { bossReady, canStartBattle, CITY_ZONE, travel, zoneAccess } from '../world/zones';
-import { Engine } from '../rendering/engine';
+import { Engine, WebGLUnavailableError } from '../rendering/engine';
 import type { WorldView } from '../rendering/world-view';
 import type { BattleView } from '../rendering/battle-view';
 import type { PreviewView } from '../rendering/preview-view';
@@ -35,6 +35,7 @@ export type PanelId =
   | 'shop' | 'forge' | 'storage' | 'farm' | 'fashion' | 'guild' | 'arena' | 'settings' | 'achievements' | 'dev';
 
 export interface Toast { id: number; text: string; kind: 'info' | 'good' | 'bad' | 'quest' | 'level' | 'loot' }
+export interface WebGLErrorUi { title: string; message: string; detail?: string; recoverable: boolean }
 export interface BattleUi {
   ctx: BattleContext;
   log: { text: string; cls?: string; id: number }[];
@@ -79,6 +80,7 @@ export class GameSession {
     questDone: null as QuestCompleteUi | null,
     interact: null as string | null,
     error: null as string | null,
+    webglError: null as WebGLErrorUi | null,
     storageWarning: null as string | null,
   };
 
@@ -92,6 +94,7 @@ export class GameSession {
   private notified = new Set<string>();
   private autoQuest: string | null = null;
   private pendingTravel: string | null = null;
+  private attached = false;
 
   constructor(memoryOnly = false) {
     const factory = memoryOnly ? null : idbFactory();
@@ -156,11 +159,43 @@ export class GameSession {
 
   // ------------------------------------------------------------------ Khởi động
   attach(stage: HTMLElement, canvas: HTMLCanvasElement) {
-    if (this.engine) return;
+    if (this.attached) return;
+    this.attached = true;
     this.stage = stage;
     this.canvas = canvas;
-    this.engine = new Engine(canvas);
-    this.engine.start();
+    try {
+      const engine = new Engine(canvas);
+      engine.onContextLost = (detail) => {
+        this.ui.webglError = {
+          title: 'Đồ họa 3D tạm thời bị gián đoạn',
+          message: 'Trình duyệt đã tạm giải phóng ngữ cảnh WebGL (thường do thiếu bộ nhớ GPU hoặc vừa chuyển ứng dụng). Bạn có thể chờ tự khôi phục hoặc tải lại trang.',
+          detail,
+          recoverable: true,
+        };
+        this.bump();
+      };
+      engine.onContextRestored = () => {
+        if (this.ui.webglError?.recoverable) {
+          this.ui.webglError = null;
+          this.bump();
+        }
+      };
+      this.engine = engine;
+      this.engine.start();
+    } catch (e) {
+      console.error('[webgl] Không khởi tạo được WebGLRenderer:', e);
+      const isWebgl = e instanceof WebGLUnavailableError;
+      this.ui.webglError = {
+        title: 'Không thể khởi tạo đồ họa 3D (WebGL)',
+        message: isWebgl
+          ? e.message
+          : 'Trình duyệt hiện tại không thể bật đồ họa 3D (WebGL) cần thiết để chạy Tàn Lửa Long Vực.',
+        detail: isWebgl ? e.detail : (e instanceof Error ? e.message : String(e)),
+        recoverable: false,
+      };
+      this.bump();
+      return;
+    }
     window.setInterval(() => this.tick(), 1000);
     const flush = () => { if (this.save) void this.saveNow(); };
     document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
@@ -286,6 +321,17 @@ export class GameSession {
 
   // ------------------------------------------------------------------ Thế giới
   async enterZone() {
+    if (!this.engine || !this.stage || !this.canvas) {
+      if (!this.ui.webglError) {
+        this.ui.webglError = {
+          title: 'Không thể khởi tạo đồ họa 3D (WebGL)',
+          message: 'Trình duyệt hiện tại không có ngữ cảnh WebGL để tải thế giới 3D.',
+          recoverable: false,
+        };
+      }
+      this.bump();
+      return;
+    }
     const save = this.save!;
     const z = DB.zones.get(save.world.zoneId);
     this.ui.loading = { progress: 0, label: 'Đang tải…', title: z.name, desc: z.desc };

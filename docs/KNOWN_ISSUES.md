@@ -15,7 +15,6 @@ Sửa xong mục nào thì xóa mục đó và ghi vào CHANGELOG. Mục có ID 
 - Chưa có LOD, chưa gộp draw call, chưa nén texture KTX2 (T-502).
 
 ## Kỹ thuật
-- **Không có WebGL** (tắt tăng tốc phần cứng, trình duyệt quá cũ): `WebGLRenderer` ném lỗi ở màn hình tiêu đề và chỉ còn màn hình tối, không có thông báo (T-401).
 - Trong khung nhúng (artifact claude.ai), IndexedDB có thể bị chặn. Khi đó tiến trình chỉ giữ trong phiên chơi; người chơi phải dùng Xuất/Dán JSON.
 - `scripts/import-assets.mjs` cần các gói nguồn đặt ở `VENDOR_ROOT`; các gói này không có trong repo. GLB đã tối ưu thì có trong `assets/`.
 - E2E chạy khoảng 25 phút trên SwiftShader, nên chạy nền và không đưa vào CI nhanh.
@@ -30,4 +29,3 @@ Sửa xong mục nào thì xóa mục đó và ghi vào CHANGELOG. Mục có ID 
 ## Thiết kế, cố ý giới hạn
 - Đấu Trường chỉ đấu với AI. Hội chỉ hiện thông báo "cần máy chủ". Không có tính năng online nào (D-008).
 - Khu 3–6 mới có dữ liệu, chưa chơi được (T-202…T-205). Khu 2 Rừng Hoa Linh đã chơi được (T-201).
-- Nguyên liệu mới của Rừng Hoa Linh dùng lại biểu tượng SVG có sẵn (gel, fang, horn, feather), nên có thể trùng hình với nguyên liệu khu 1.
