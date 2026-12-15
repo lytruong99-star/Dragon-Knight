@@ -1,20 +1,51 @@
 # Bàn giao
 
-Tài liệu dành cho người hoặc agent tiếp quản dự án (Google Antigravity, OpenAI Codex, Claude Code…).
+Đây là trạng thái mới nhất cho agent hoặc người tiếp theo (Claude Code, Google Antigravity…).
+- Quy tắc chung: [AGENTS.md](AGENTS.md).
+- Việc cần làm: [docs/AI_TASK_BOARD.md](docs/AI_TASK_BOARD.md).
+- Lỗi và giới hạn: [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
 
-## Trạng thái (v0.1.0)
+Agent nào kết thúc phiên thì sửa mục **Phiên gần nhất** và **Việc tiếp theo**. Đừng viết thêm nhật ký dài vào đây; lịch sử thay đổi ghi trong [CHANGELOG.md](CHANGELOG.md).
 
-- **Phase 1 (Vertical Slice) chạy được từ đầu đến cuối.** Xem bảng trạng thái trong [README.md](README.md).
-- **Kiểm thử đã chạy thật:**
-  - `npm test`: 36 test xanh, gồm chơi trọn Phase 1 bằng logic cho cả 4 nghề.
-  - Playwright E2E qua UI trên Chromium + SwiftShader. Kết quả chi tiết nằm trong [CHANGELOG.md](CHANGELOG.md).
-- **Chưa kiểm chứng:** Safari, iPad thật, PWA cài lên màn hình chính iOS, hiệu năng thật trên thiết bị đích.
+## Trạng thái hiện tại
+
+- **Phase 1 (Vertical Slice, v0.1.0) chơi được từ đầu đến cuối:**
+  - tạo nhân vật (4 nghề, chọn giới tính) → Thành Gió Bắc (khu an toàn) → Bình Nguyên Orc (khu chiến đấu 1, có boss);
+  - pet, thú cưỡi, trang bị, nhiệm vụ, lưu và tải.
+- **Khu chiến đấu 2–6** đã có dữ liệu loài và script boss, nhưng chưa có bản đồ chơi được (T-201…T-205).
+- **Đồ họa nhân vật** đang dùng model chibi KayKit CC0 tạm thời. Model nữ dùng chung với nam, Mục Sư dùng chung model với Pháp Sư. Các model theo concept (T-301…T-308) chưa có. Xem [docs/ART_DIRECTION.md](docs/ART_DIRECTION.md) và [docs/ASSET_PIPELINE.md](docs/ASSET_PIPELINE.md).
+- **Kiểm thử đã chạy thật** (commit `cf58214` / `13e2f0d`, ghi trong CHANGELOG):
+  - typecheck sạch;
+  - `npm test` 36/36;
+  - `assets:validate` 0 lỗi;
+  - E2E 2/2 trên Chromium + SwiftShader.
+- **Chưa kiểm chứng:** Safari và iPad thật, PWA trên iOS, FPS trên thiết bị đích (T-501).
+
+## Phiên gần nhất
+
+**Claude Code, nhánh `feature/claude-t001-dual-agent-setup`: T-001, thiết lập hệ thống phát triển hai agent.**
+- **Đã làm:**
+  - AGENTS.md: quy trình phiên, Git, phân công, quy tắc bắt buộc.
+  - CLAUDE.md: chỉ trỏ về AGENTS.md, kèm mẹo riêng cho Claude.
+  - `.agents/rules/dragon-knight.md`: rule `always_on` cho Antigravity.
+  - Các tài liệu chuyên đề trong `docs/`: AI_TASK_BOARD, DECISIONS, KNOWN_ISSUES, ART_DIRECTION, ASSET_PIPELINE (đổi tên từ ASSET_OVERHAUL_3D).
+  - Lưu ảnh concept vào `docs/concept/`.
+- **Kiểm thử:** xem CHANGELOG mục T-001. Phiên này chỉ sửa tài liệu, không đổi mã game.
+- **Chưa làm:** model 3D theo concept. Phiên trước đã kết luận môi trường cloud không đủ điều kiện; báo cáo nằm trong ASSET_PIPELINE mục 5.
+
+## Việc tiếp theo
+
+1. **Antigravity: T-301…T-308**, model nhân vật, thú cưỡi và pet theo concept, làm theo [docs/ASSET_PIPELINE.md](docs/ASSET_PIPELINE.md) mục 4 và 5.
+   - Bắt đầu với T-301 (Chiến Sĩ). Nó kiểm chứng toàn bộ đường ống: model nền có giấy phép → Blender → GLB → `asset-sources.mjs` → `import-assets.mjs` → `classes.ts`.
+   - Nghiệm thu bằng ảnh chụp 4 góc từ game đang chạy.
+2. **Claude: T-201, khu Rừng Hoa Linh**, làm trên nhánh `feature/claude-t201-rung-hoa-linh`.
+3. **Chủ dự án:** T-002 (đẩy tag) và T-501 (đo trên iPad thật).
 
 ## Bắt đầu nhanh
 
 ```bash
 npm install && npm run dev
-npx tsc --noEmit -p . && npm test
+npm run typecheck && npm test
 ```
 
 Trong game:
@@ -29,45 +60,27 @@ Trong game:
 | Đổi công thức chiến đấu | `src/combat/engine.ts`, hằng số trong `src/data/config.ts` |
 | Đổi hành vi boss | `src/bosses/scripts.ts` |
 | Thêm cảnh khu vực | `src/world/layouts.ts` (bố cục), `src/rendering/world-view.ts` (dựng cảnh), `src/data/zones.ts` |
+| Thêm hoặc đổi model 3D | `scripts/asset-sources.mjs` → `node scripts/import-assets.mjs` → `src/data/*.ts` (xem docs/ASSET_PIPELINE.md) |
+| Animation, gắn vũ khí, trang phục | `src/rendering/hero-model.ts` (`classAnimMap`, `KAYKIT_ATTACH`, `COSTUMES`), `actor.ts` |
+| Ánh sáng, môi trường, hiệu ứng | `src/rendering/engine.ts`, `world-view.ts`, `fx.ts` |
 | Thêm bảng UI | `src/ui/panels/*.tsx`, đăng ký trong `PanelHost.tsx` và `PanelId` (`src/game/session.ts`) |
 | Thêm hành động người chơi | hàm thuần trong `src/game/actions.ts`, gọi qua `session.act(...)`, viết test trong `tests/unit/actions.test.ts` |
 | Đổi cấu trúc save | `src/persistence/schema.ts` + `migrate()` trong `src/persistence/save.ts`, kèm test |
 | Âm thanh | `src/audio/audio.ts` (`audio.sfx(name)`, `audio.music(theme)`) |
 
-## Việc tiếp theo (ưu tiên giảm dần)
-
-1. **Kiểm thử trên iPad Air M3 với Safari thật.**
-   - Mở `npm run dev` qua mạng LAN hoặc bản `npm run preview`.
-   - Đo FPS: Cài đặt hiển thị số đo thật trên thiết bị.
-   - Kiểm tra cử chỉ: joystick, chụm để zoom, kéo thả đội hình.
-   - Kiểm tra mở khóa âm thanh và PWA.
-   - Ghi kết quả vào CHANGELOG.
-2. **Phase 2:** làm cảnh Rừng Hoa Linh và nhóm quái; tìm model CC0/CC-BY cho Hoa Tiên Tử và Độc Giác Thú. Hiện chưa có model kỳ lân.
-3. **Model nữ** cho Chiến Sĩ, Pháp Sư, Mục Sư; hiện đang dùng chung model nam (`src/data/classes.ts → models`).
-4. **Điều kiện Long Ấn khi triệu hồi** loài mạnh (giống game gốc, xem `docs/REFERENCE_RESEARCH.md` A4).
-5. **Tối ưu:** texture KTX2, gộp mesh tĩnh ở khu đông, LOD.
-
-## Vấn đề đã biết
-
-- Tầm nhìn khi xoay camera trong thành: một số cột đèn hoặc mái nhà ở gần camera có thể che nhân vật. Chưa có cơ chế làm mờ vật che.
-- 6 loài đang dùng model tạm tô màu (`placeholderModel: true`): robo_cat, flower_fairy, crystal_golem, desert_spider, mummy_king, medusa. Trong số đó chỉ Mèo Robot (`robo_cat`, gắn với Thành Gió Bắc) thuộc khu đang chơi được; nó dùng model mèo CC0 tô màu. Các loài còn lại thuộc khu 2–6. Asset Manager kiểm tra và liệt kê chúng.
-- 3 thú cưỡi bị đánh dấu "chưa mở bán" (tiger, snowbear, holy_dragon) vì chưa có model.
-- **Đấu Trường chỉ đấu với AI.** Hội là màn hình thông báo "cần máy chủ". Cả hai đều đã ghi rõ trong game.
-- Vòng E2E mất khoảng 12 phút trên SwiftShader, vì vậy nên chạy riêng ngoài CI nhanh.
-- Không có WebGL (tắt tăng tốc phần cứng, trình duyệt quá cũ): `WebGLRenderer` ném lỗi khi dựng khung xem trước nhân vật ở màn hình tiêu đề, cả giao diện React bị gỡ, chỉ còn màn hình tối. Cần một error boundary hoặc kiểm tra WebGL trước, rồi hiện thông báo dễ hiểu.
-- `scripts/import-assets.mjs` cần các gói nguồn đặt ở `VENDOR_ROOT`; các gói này không có trong repo. File GLB đã tối ưu thì đã được commit trong `assets/`.
-
-## Quy trình phát hành
-
-1. Chạy typecheck, `npm test`, `npm run assets:validate`, `npm run build` (và `npm run e2e` khi có thời gian).
-2. Cập nhật `CHANGELOG.md` và `package.json` version.
-3. Commit, sau đó gắn tag `vX.Y.Z`.
-
 ## GitHub
 
-- Remote `origin` là `https://github.com/lytruong99-star/Dragon-Knight` (repo riêng tư).
-- Nhánh `main` đã được đẩy lên. Lịch sử có commit merge `956f252`, gộp commit "Initial commit" (README tạo sẵn trên GitHub) bằng `--allow-unrelated-histories`; README của dự án được giữ nguyên.
-- **Tag `v0.1.0` chưa có trên GitHub.** Lần đẩy tag từ phiên cloud bị proxy chặn (HTTP 403). Chủ dự án tự chạy trên máy mình:
+- **Remote:** `origin` là `https://github.com/lytruong99-star/Dragon-Knight` (repo riêng tư).
+- **Nhánh:**
+
+  | Nhánh | Trạng thái |
+  |---|---|
+  | `main` | nhánh ổn định |
+  | `release/v0.1.0` | trỏ tới `9838c65` |
+  | `feature/3d-character-overhaul` | báo cáo khảo sát asset, đã gộp vào T-001 |
+  | `feature/claude-t001-dual-agent-setup` | thiết lập hai agent |
+
+- **Tag `v0.1.0` chưa có trên GitHub (T-002).** Proxy của phiên cloud chặn đẩy tag. Chủ dự án tự chạy trên máy mình:
 
   ```bash
   git tag -a v0.1.0 9838c65 -m "v0.1.0 — Vertical Slice"   # bỏ qua nếu tag đã có ở local
@@ -76,16 +89,19 @@ Trong game:
 
 Không dùng `--force`. Repo không chứa token hay khóa API; nếu sau này cần, đặt trong biến môi trường và đừng commit.
 
+## Quy trình phát hành
+
+1. Chạy `npm run typecheck`, `npm test`, `npm run assets:validate`, `npm run build`, `npm run e2e`.
+2. Cập nhật `CHANGELOG.md` và `version` trong `package.json`.
+3. Merge vào `main` theo AGENTS.md, rồi gắn tag `vX.Y.Z`.
+
 ## Bản chơi thử dạng artifact (claude.ai)
 
-Game được đăng thành một artifact riêng tư trên claude.ai để chơi qua link. Môi trường đó khác bản chạy độc lập:
-
-- **Model 3D:** artifact không phục vụ file `.glb` như file thường. 113 model được tải lên kho asset của artifact, mỗi model có một URL `/_blob/<id>`. Bản `assets/manifest.json` trên artifact trỏ tới các URL đó.
+- **Link:** https://claude.ai/artifact/GwZWAxtiTM7H3e3xBi5jiP (riêng tư, của chủ dự án). Môi trường này khác bản chạy độc lập.
+- **Model:** artifact không phục vụ file `.glb` như file thường. Các model được tải lên kho asset của artifact, mỗi model có URL `/_blob/<id>`, và manifest trỏ tới các URL đó.
 - **Đóng gói lại sau khi build:**
   - chạy `node scripts/artifact-bundle.mjs dist <uploads.json> .artifact-out/site`;
   - đăng thư mục `.artifact-out/site`;
   - nếu model đổi, tải model mới lên trước;
   - `uploads.json` là danh sách `{url, sha256}` lấy từ kết quả tải lên. Không commit file này.
-- **Lưu game:** khung nhúng có thể chặn IndexedDB. Khi đó game chạy bằng bộ nhớ tạm, hiện cảnh báo, và người chơi dùng Xuất JSON rồi Dán JSON để giữ tiến trình.
-- **Offline:** không có PWA hay service worker trong artifact.
-- **WebGL:** máy không có WebGL thì màn hình tiêu đề bị lỗi và để trống, vì chưa có màn hình báo lỗi riêng. Nên thêm thông báo này (xem Vấn đề đã biết).
+- **Lưu game:** IndexedDB có thể bị chặn. Khi đó game chạy bằng bộ nhớ tạm và người chơi dùng Xuất JSON và Dán JSON để giữ tiến trình. Không có PWA.

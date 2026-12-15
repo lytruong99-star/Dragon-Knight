@@ -1,5 +1,31 @@
 # Changelog
 
+## Chưa phát hành — T-001: hệ thống phát triển hai agent (Claude Code + Google Antigravity)
+
+Chỉ sửa tài liệu và quy trình, không đổi mã game, dữ liệu, save hay asset.
+
+- `AGENTS.md` viết lại thành nguồn quy tắc chung duy nhất:
+  - bản đồ tài liệu, lệnh kiểm thử;
+  - quy trình mỗi phiên: đầu phiên đọc HANDOVER → AI_TASK_BOARD → nhận việc; cuối phiên commit, push, cập nhật bảng và HANDOVER;
+  - quy tắc nhánh `feature/claude-*`, `feature/antigravity-*`, `fix/*`, `integration/*`, worktree cho việc song song, điều kiện merge `main`;
+  - phân công ưu tiên giữa hai agent, yêu cầu cố định của game, quy tắc trung thực và giấy phép.
+- `CLAUDE.md` chỉ trỏ về AGENTS.md, kèm mẹo riêng cho Claude Code.
+- `.agents/rules/dragon-knight.md` (mới): rule `trigger: always_on` cho Antigravity, tóm tắt và trỏ về AGENTS.md.
+- Tài liệu mới trong `docs/`:
+  - `AI_TASK_BOARD.md`: bảng nhiệm vụ T-001…T-502 lập từ trạng thái thật của repo;
+  - `DECISIONS.md`: D-001…D-014;
+  - `KNOWN_ISSUES.md`: chuyển từ HANDOVER sang;
+  - `ART_DIRECTION.md`: định hướng đồ họa theo concept;
+  - `ASSET_PIPELINE.md`: đổi tên từ `ASSET_OVERHAUL_3D.md`, bổ sung quy trình nhập model và hợp đồng tích hợp.
+- `docs/concept/`: lưu 2 ảnh concept chính thức (WebP q90).
+- HANDOVER.md gọn lại theo trạng thái hiện tại; README, ROADMAP (gắn ID T-xxx), ARCHITECTURE (thêm `platform/env`) được cập nhật.
+
+Kiểm thử đã chạy:
+- `npm run typecheck` sạch.
+- `npm test` 36/36.
+- Kiểm tra liên kết nội bộ trong các tài liệu Markdown: 0 liên kết hỏng.
+- Không chạy E2E vì không đổi mã.
+
 ## Chưa phát hành — chạy được trong khung nhúng (artifact claude.ai)
 
 Mục tiêu: game chạy được khi bị nhúng trong iframe sandbox (origin `null`), nơi IndexedDB, localStorage, service worker và tải file có thể bị chặn. Không thêm tính năng gameplay.

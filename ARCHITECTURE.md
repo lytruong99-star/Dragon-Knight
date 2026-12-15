@@ -26,7 +26,8 @@ src/
                 actor (model + AnimationMixer + thư viện animation dùng chung), camera, sky, ground (terrain + mask),
                 fx (hạt, cột sáng, vòng xung kích), overlay (bảng tên DOM), thumbnails (ảnh 3D thu nhỏ)
   audio/        AudioManager: nhạc nền thủ tục (sequencer + reverb) và 27 hiệu ứng âm thanh, tổng hợp bằng Web Audio
-  platform/     pwa (đăng ký service worker, tải sẵn tài nguyên để chơi offline)
+  platform/     pwa (đăng ký service worker, tải sẵn tài nguyên để chơi offline),
+                env (phát hiện khung nhúng sandbox, truy cập storage an toàn, exportText)
   ui/           React: App, screens (Title, Create, Loading, Result, NpcDialog…), hud (World/Battle, Minimap, Joystick),
                 panels (tất cả bảng), common.tsx (Panel, Btn, ItemSlot…), icons.tsx (biểu tượng SVG tự vẽ), styles.css
   dev/          harness cho cảnh thử nghiệm
