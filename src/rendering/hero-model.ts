@@ -133,7 +133,108 @@ export function speciesAnimMap(speciesId: string): Partial<Record<AnimRole, stri
   return { idle: a.idle, walk: a.walk, run: a.walk, attack: a.attack, cast: a.cast ?? a.attack, hit: a.hit, death: a.death, victory: a.victory };
 }
 
-export async function createSpeciesActor(speciesId: string, heightMul = 1) {
+function fireFoxVfx(box: THREE.Box3) {
+  const g = new THREE.Group();
+  const matHot = new THREE.SpriteMaterial({ map: softDotTexture(), color: '#ff5a18', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.9 });
+  const matCore = new THREE.SpriteMaterial({ map: softDotTexture(), color: '#ffe070', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.92 });
+  const w = Math.max(0.3, box.max.x - box.min.x);
+  const h = Math.max(0.4, box.max.y - box.min.y);
+  const d = Math.max(0.5, box.max.z - box.min.z);
+  const cx = (box.min.x + box.max.x) * 0.5;
+  const tailZ = box.min.z + d * 0.06;
+  const earZ = box.max.z - d * 0.24;
+  const sprites: THREE.Sprite[] = [];
+  // Lửa đuôi (gốc đuôi box.min.z) và chóp tai (box.max.y) theo concept Cáo Lửa
+  for (let i = 0; i < 12; i++) {
+    const isEar = i >= 10;
+    const s = new THREE.Sprite(i % 3 === 0 ? matCore : matHot);
+    s.userData.phase = (i / 12) * Math.PI * 2;
+    s.userData.isEar = isEar;
+    s.userData.side = i === 10 ? -1 : 1;
+    s.userData.speed = isEar ? 2.6 : 1.8 + (i % 4) * 0.35;
+    s.scale.setScalar((isEar ? 0.16 : 0.28 + (i % 3) * 0.07) * h);
+    g.add(s);
+    sprites.push(s);
+  }
+  g.userData.update = (t: number) => {
+    for (let i = 0; i < sprites.length; i++) {
+      const s = sprites[i];
+      const u = s.userData;
+      if (u.isEar) {
+        const pulse = 0.5 + 0.5 * Math.sin(t * 6 + u.phase);
+        s.position.set(cx + u.side * w * 0.26, box.max.y * 0.96 + pulse * 0.08 * h, earZ);
+        s.scale.setScalar((0.14 + pulse * 0.06) * h);
+      } else {
+        const life = (t * u.speed * 0.6 + u.phase) % 1;
+        const sway = Math.sin(t * 4.8 + u.phase) * 0.14 * h;
+        s.position.set(cx + sway, box.min.y + (0.35 + life * 0.8) * h, tailZ - life * 0.25 * d);
+        s.scale.setScalar((0.38 * (1 - life * 0.58)) * h);
+      }
+    }
+  };
+  g.userData.dispose = () => { matHot.dispose(); matCore.dispose(); };
+  return g;
+}
+
+function roboCatVfx(box: THREE.Box3) {
+  const g = new THREE.Group();
+  const matCyan = new THREE.SpriteMaterial({ map: softDotTexture(), color: '#38e4ff', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.9 });
+  const matWhite = new THREE.SpriteMaterial({ map: softDotTexture(), color: '#d8fbff', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.95 });
+  const w = Math.max(0.3, box.max.x - box.min.x);
+  const h = Math.max(0.4, box.max.y - box.min.y);
+  const d = Math.max(0.3, box.max.z - box.min.z);
+  const cx = (box.min.x + box.max.x) * 0.5;
+  const cz = (box.min.z + box.max.z) * 0.5;
+  // Lõi năng lượng trước ngực + ánh sáng kính mắt + hạt năng lượng xoay quanh theo concept Mèo Robot
+  const core = new THREE.Sprite(matWhite);
+  core.position.set(cx, box.min.y + h * 0.42, box.max.z + 0.05 * d);
+  const eyeL = new THREE.Sprite(matCyan);
+  const eyeR = new THREE.Sprite(matCyan);
+  eyeL.position.set(cx - w * 0.2, box.min.y + h * 0.66, box.max.z + 0.04 * d);
+  eyeR.position.set(cx + w * 0.2, box.min.y + h * 0.66, box.max.z + 0.04 * d);
+  eyeL.scale.setScalar(0.16 * h);
+  eyeR.scale.setScalar(0.16 * h);
+  g.add(core, eyeL, eyeR);
+  const orbs: THREE.Sprite[] = [];
+  const orbitR = Math.max(w, d) * 0.65;
+  for (let i = 0; i < 4; i++) {
+    const o = new THREE.Sprite(matCyan);
+    o.userData.phase = (i / 4) * Math.PI * 2;
+    o.scale.setScalar(0.12 * h);
+    g.add(o);
+    orbs.push(o);
+  }
+  g.userData.update = (t: number) => {
+    const pulse = 0.85 + 0.25 * Math.sin(t * 4.2);
+    core.scale.setScalar(0.24 * h * pulse);
+    for (let i = 0; i < orbs.length; i++) {
+      const o = orbs[i];
+      const a = t * 2.1 + o.userData.phase;
+      o.position.set(cx + Math.cos(a) * orbitR, box.min.y + (0.45 + Math.sin(t * 3 + o.userData.phase) * 0.14) * h, cz + Math.sin(a) * orbitR);
+    }
+  };
+  g.userData.dispose = () => { matCyan.dispose(); matWhite.dispose(); };
+  return g;
+}
+
+export async function createSpeciesActor(speciesId: string, heightMul = 1): Promise<Actor & { fx?: THREE.Object3D[] }> {
   const sp = DB.species.get(speciesId);
-  return Actor.create(sp.modelId, sp.height * heightMul, speciesAnimMap(speciesId), { tint: sp.tint, tintStrength: sp.placeholderModel ? 0.55 : 0.35 });
+  const h = sp.height * heightMul;
+  const a = (await Actor.create(sp.modelId, h, speciesAnimMap(speciesId), { tint: sp.tint, tintStrength: sp.placeholderModel ? 0.55 : 0.35 })) as Actor & { fx?: THREE.Object3D[] };
+  a.fx = [];
+  if (speciesId === 'fire_fox' || speciesId === 'robo_cat') {
+    a.inst.root.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(a.inst.root);
+    const fx = speciesId === 'fire_fox' ? fireFoxVfx(box) : roboCatVfx(box);
+    a.root.add(fx);
+    a.fx.push(fx);
+  }
+  if (a.fx.length) {
+    const origDispose = a.dispose.bind(a);
+    a.dispose = () => {
+      a.fx?.forEach((f) => f.userData.dispose?.());
+      origDispose();
+    };
+  }
+  return a;
 }

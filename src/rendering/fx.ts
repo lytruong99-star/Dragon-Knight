@@ -1,5 +1,17 @@
 import * as THREE from 'three';
 import { runeCircleTexture, softDotTexture, sparkTexture } from './textures';
+import type { GraphicsQuality } from './engine';
+
+let fxScale = 1;
+
+/** Điều chỉnh mật độ hạt VFX theo mức đồ họa (tiết kiệm fill-rate trên iPad ở mức thấp/trung bình). */
+export function setFxQuality(q: GraphicsQuality) {
+  fxScale = q === 'low' ? 0.45 : q === 'medium' ? 0.75 : 1;
+}
+
+export function fxQualityScale() {
+  return fxScale;
+}
 
 /** Hiệu ứng thị giác thủ tục (VFX) — hạt, vòng sáng, tia sét, đạn phép. Sáng tác mới của dự án. */
 export interface Effect {
@@ -63,7 +75,7 @@ export interface BurstOpts {
 
 /** Bùng hạt một lần. */
 export function burst(pos: THREE.Vector3, o: BurstOpts): Effect {
-  const n = o.count;
+  const n = Math.max(4, Math.round(o.count * fxScale));
   const geo = new THREE.BufferGeometry();
   const p = new Float32Array(n * 3);
   const v = new Float32Array(n * 3);
@@ -112,7 +124,8 @@ export function burst(pos: THREE.Vector3, o: BurstOpts): Effect {
 
 /** Nguồn hạt liên tục (lửa trại, hào quang, độc). */
 export function emitter(o: { rate: number; color: THREE.ColorRepresentation; life: number; speed: number; size: number; radius: number; rise: number; colorEnd?: THREE.ColorRepresentation; max?: number }): Effect & { stop(): void } {
-  const max = o.max ?? Math.ceil(o.rate * o.life) + 4;
+  const rate = Math.max(2, o.rate * fxScale);
+  const max = Math.max(6, Math.round((o.max ?? Math.ceil(o.rate * o.life) + 4) * fxScale));
   const geo = new THREE.BufferGeometry();
   const p = new Float32Array(max * 3);
   const v = new Float32Array(max * 3);
@@ -127,7 +140,7 @@ export function emitter(o: { rate: number; color: THREE.ColorRepresentation; lif
     stop() { stopped = true; },
     update(dt) {
       if (!stopped) {
-        acc += dt * o.rate;
+        acc += dt * rate;
         while (acc >= 1) {
           acc--;
           const i = next++ % max;

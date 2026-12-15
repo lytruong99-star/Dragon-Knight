@@ -7,14 +7,14 @@ import { NavGrid } from '../world/nav';
 import { LAYOUTS, type Placement, type ZoneLayout } from '../world/layouts';
 import { Actor } from './actor';
 import { FollowCamera } from './camera';
-import { campfire, FxManager, shockRing, lightPillar } from './fx';
+import { campfire, FxManager, lightPillar, setFxQuality, shockRing } from './fx';
 import { Terrain, waterMesh } from './ground';
 import { createHeroActor, createNpcActor, createSpeciesActor, HERO_HEIGHT, updateActorFx, type HeroLook } from './hero-model';
 import { instanced, type InstanceSpec } from './instancing';
 import { Overlay } from './overlay';
-import { arenaRing, fountain, lampPost, portal } from './props';
+import { arenaRing, fountain, lampPosts, portal } from './props';
 import { SkyAndLight } from './sky';
-import type { View } from './engine';
+import type { GraphicsQuality, View } from './engine';
 
 export interface WorldCallbacks {
   onNpc(npcId: string): void;
@@ -31,18 +31,41 @@ export interface MonsterGroupState {
   encounterId: string;
   speciesId: string;
   level: [number, number];
-  actor: Actor | null;
+  actor: (Actor & { fx?: THREE.Object3D[] }) | null;
   home: THREE.Vector2;
   radius: number;
   target: THREE.Vector2;
   wait: number;
   respawnAt: number;
   plate?: ReturnType<Overlay['add']>;
+  lodDt?: number;
+  shadowOn?: boolean;
 }
 
 type Interactable = { kind: 'npc' | 'gate' | 'boss' | 'monster' | 'arena'; id: string; obj: THREE.Object3D; radius: number; height: number };
 
 const tmpV = new THREE.Vector3();
+const NO_SHADOW_ASSET_RE = /^(mountain_|hill_|hills_|cloud_|waterlily|waterplant)/;
+
+/** Asset đường chân trời / bề mặt nước không cần đổ bóng để tiết kiệm shadow pass trên iPad. */
+export function shouldCastStaticShadow(assetId: string): boolean {
+  return !NO_SHADOW_ASSET_RE.test(assetId);
+}
+
+/** Tính bậc LOD khoảng cách cho thực thể thế giới (0: gần đầy đủ, 1: trung bình giảm tần suất, 2: xa ẩn/tạm dừng). */
+export function computeActorLod(distSq: number, quality: GraphicsQuality): 0 | 1 | 2 {
+  const near = quality === 'low' ? 24 : quality === 'medium' ? 34 : 46;
+  const far = quality === 'low' ? 44 : quality === 'medium' ? 62 : 82;
+  if (distSq <= near * near) return 0;
+  if (distSq <= far * far) return 1;
+  return 2;
+}
+
+function setActorShadow(actor: Actor, on: boolean) {
+  actor.inst.model.traverse((o) => {
+    if ((o as THREE.Mesh).isMesh) o.castShadow = on;
+  });
+}
 
 export class WorldView implements View {
   readonly scene = new THREE.Scene();
@@ -58,12 +81,13 @@ export class WorldView implements View {
   private mountDefId: string | null = null;
   readonly player = new THREE.Group();
   private layout: ZoneLayout;
-  private npcs = new Map<string, { def: NpcDef; actor: Actor; home: THREE.Vector2; target: THREE.Vector2 | null; wait: number; mark: HTMLElement }>();
-  private decor: { actor: Actor; kind: string; home: THREE.Vector2; wander: number; target: THREE.Vector2; wait: number; phase: number }[] = [];
+  private npcs = new Map<string, { def: NpcDef; actor: Actor; home: THREE.Vector2; target: THREE.Vector2 | null; wait: number; mark: HTMLElement; lodDt: number; shadowOn: boolean }>();
+  private decor: { actor: Actor & { fx?: THREE.Object3D[] }; kind: string; home: THREE.Vector2; wander: number; target: THREE.Vector2; wait: number; phase: number; lodDt: number; shadowOn: boolean }[] = [];
   readonly groups = new Map<string, MonsterGroupState>();
   private boss: { actor: Actor; plate: HTMLElement } | null = null;
   private animated: THREE.Object3D[] = [];
   private lamps: THREE.Object3D[] = [];
+  private proceduralProps: THREE.Object3D[] = [];
   private interact: Interactable[] = [];
   private keys = new Set<string>();
   /** Vector joystick (x phải, y lên) từ UI. */
@@ -75,6 +99,7 @@ export class WorldView implements View {
   private moving = false;
   speed = 6.5;
   paused = false;
+  private graphics: GraphicsQuality = 'medium';
   private disposers: (() => void)[] = [];
   private rng = new Rng(77);
   private bossAvailable = false;
@@ -82,6 +107,10 @@ export class WorldView implements View {
   private loaded = false;
   private tapMarker: THREE.Object3D | null = null;
   private posReportT = 0;
+  private _input = new THREE.Vector2();
+  private _move = new THREE.Vector3();
+  private _fwd = new THREE.Vector3();
+  private _right = new THREE.Vector3();
 
   constructor(private host: HTMLElement, canvas: HTMLCanvasElement, readonly zone: ZoneDef, private cb: WorldCallbacks) {
     this.layout = LAYOUTS[zone.id];
@@ -103,7 +132,9 @@ export class WorldView implements View {
   }
 
   // ------------------------------------------------------------------ Tải khu vực
-  async load(look: HeroLook, spawn: [number, number], graphics: 'low' | 'medium' | 'high') {
+  async load(look: HeroLook, spawn: [number, number], graphics: GraphicsQuality) {
+    this.graphics = graphics;
+    setFxQuality(graphics);
     const L = this.layout;
     const prog = (p: number, l: string) => this.cb.onLoadProgress?.(p, l);
     prog(0.02, 'Địa hình');
@@ -114,26 +145,18 @@ export class WorldView implements View {
     this.nav = new NavGrid(L.terrain.size, 1);
     this.nav.border(L.walkRadius);
 
-    prog(0.1, 'Công trình');
-    // Nhóm các đặt-để cùng asset → InstancedMesh khi nhiều bản sao.
-    const byAsset = new Map<string, Placement[]>();
-    for (const p of L.placements) (byAsset.get(p.asset) ?? byAsset.set(p.asset, []).get(p.asset)!).push(p);
-    let i = 0;
-    await Promise.all([...byAsset].map(async ([asset, list]) => {
-      const specs: InstanceSpec[] = list.map((p) => ({ pos: [p.pos[0], (p.y ?? 0) + this.terrain.heightAt(p.pos[0], p.pos[1]), p.pos[1]], rotY: p.rot ?? 0, scale: p.scale }));
-      if (list.length >= 3) this.scene.add(await instanced(asset, specs));
-      else for (const s of specs) {
-        const o = await instantiateStatic(asset, s.scale);
-        o.position.set(...s.pos);
-        o.rotation.y += s.rotY;
-        o.traverse((c) => { if ((c as THREE.Mesh).isMesh) { c.castShadow = true; c.receiveShadow = true; } });
-        this.scene.add(o);
-      }
-      for (const p of list) this.collide(p.pos, p.collide, p.rot ?? 0);
-      prog(0.1 + (++i / byAsset.size) * 0.35, 'Công trình');
-    }));
+    // Gộp toàn bộ bản sao tĩnh (placements + hồ sen + cây rải) theo từng assetId → 1 InstancedMesh/asset
+    const staticSpecs = new Map<string, InstanceSpec[]>();
+    const pushSpec = (asset: string, spec: InstanceSpec) => {
+      (staticSpecs.get(asset) ?? staticSpecs.set(asset, []).get(asset)!).push(spec);
+    };
+    for (const p of L.placements) {
+      pushSpec(p.asset, { pos: [p.pos[0], (p.y ?? 0) + this.terrain.heightAt(p.pos[0], p.pos[1]), p.pos[1]], rotY: p.rot ?? 0, scale: p.scale });
+      this.collide(p.pos, p.collide, p.rot ?? 0);
+    }
 
-    prog(0.5, 'Đặc điểm');
+    prog(0.15, 'Đặc điểm');
+    const lampPositions: [number, number, number][] = [];
     for (const s of L.specials) {
       const y = this.terrain.heightAt(s.pos[0], s.pos[1]);
       let o: THREE.Object3D | null = null;
@@ -148,8 +171,9 @@ export class WorldView implements View {
         this.overlay.add(plate, o, 6.8, 80);
         this.nav.rect(s.pos[0] - 2.2, s.pos[1], 1, 1);
         this.nav.rect(s.pos[0] + 2.2, s.pos[1], 1, 1);
-      } else if (s.kind === 'lamp') { o = lampPost(); this.lamps.push(o); }
-      else if (s.kind === 'arena') {
+      } else if (s.kind === 'lamp') {
+        lampPositions.push([s.pos[0], y, s.pos[1]]);
+      } else if (s.kind === 'arena') {
         o = arenaRing();
         this.interact.push({ kind: 'arena', id: 'arena', obj: o, radius: 8.5, height: 2 });
       } else if (s.kind === 'pond') {
@@ -159,9 +183,7 @@ export class WorldView implements View {
         o.add(w);
         for (let k = 0; k < 9; k++) {
           const a = this.rng.range(0, Math.PI * 2), r = this.rng.range(1, (s.size ?? 8) * 0.8);
-          const lily = await instantiateStatic(k % 3 ? 'waterlily' : 'waterplant', 8);
-          lily.position.set(Math.cos(a) * r, 0.14, Math.sin(a) * r);
-          o.add(lily);
+          pushSpec(k % 3 ? 'waterlily' : 'waterplant', { pos: [s.pos[0] + Math.cos(a) * r, y + 0.14, s.pos[1] + Math.sin(a) * r], rotY: this.rng.range(0, Math.PI * 2), scale: 8 });
         }
       } else if (s.kind === 'campfire') {
         this.fx.add(campfire(new THREE.Vector3(s.pos[0], y, s.pos[1])));
@@ -169,13 +191,38 @@ export class WorldView implements View {
       if (o) {
         o.position.set(s.pos[0], y, s.pos[1]);
         this.scene.add(o);
+        this.proceduralProps.push(o);
         if (o.userData.update || o.children.some((c) => c.userData.update)) this.animated.push(o);
       }
       if (s.collide) this.nav.circle(s.pos[0], s.pos[1], s.collide);
     }
+    if (lampPositions.length) {
+      const grp = lampPosts(lampPositions);
+      this.scene.add(grp);
+      this.lamps.push(grp);
+      this.proceduralProps.push(grp);
+    }
 
-    prog(0.55, 'Cây cối');
-    await this.scatter();
+    prog(0.25, 'Cây cối');
+    this.collectScatter(pushSpec);
+
+    prog(0.3, 'Công trình');
+    let done = 0;
+    const totalAssets = Math.max(1, staticSpecs.size);
+    await Promise.all([...staticSpecs].map(async ([asset, specs]) => {
+      const castShadow = shouldCastStaticShadow(asset);
+      if (specs.length >= 2) {
+        this.scene.add(await instanced(asset, specs, { castShadow, receiveShadow: true }));
+      } else {
+        const s = specs[0];
+        const o = await instantiateStatic(asset, s.scale);
+        o.position.set(...s.pos);
+        o.rotation.y += s.rotY;
+        o.traverse((c) => { if ((c as THREE.Mesh).isMesh) { c.castShadow = castShadow; c.receiveShadow = true; } });
+        this.scene.add(o);
+      }
+      prog(0.3 + (++done / totalAssets) * 0.35, 'Công trình');
+    }));
 
     prog(0.7, 'Cư dân');
     await this.spawnNpcs();
@@ -193,6 +240,7 @@ export class WorldView implements View {
     ring.rotation.x = -Math.PI / 2;
     ring.visible = false;
     this.tapMarker = ring;
+    this.proceduralProps.push(ring);
     this.scene.add(ring);
     this.loaded = true;
     await releaseUnused(new Set(this.usedAssets()));
@@ -227,11 +275,10 @@ export class WorldView implements View {
     return true;
   }
 
-  private async scatter() {
+  private collectScatter(pushSpec: (asset: string, spec: InstanceSpec) => void) {
     const rng = new Rng(this.layout.terrain.seed * 31);
     const placed: [number, number, number][] = [];
     for (const s of this.layout.scatter) {
-      const per = new Map<string, InstanceSpec[]>();
       let tries = 0, n = 0;
       while (n < s.count && tries++ < s.count * 40) {
         let x = 0, z = 0;
@@ -245,11 +292,10 @@ export class WorldView implements View {
         if (placed.some(([px, pz, pr]) => (px - x) ** 2 + (pz - z) ** 2 < Math.max(sp, pr) ** 2)) continue;
         placed.push([x, z, sp]);
         const asset = rng.pick(s.assets);
-        (per.get(asset) ?? per.set(asset, []).get(asset)!).push({ pos: [x, this.terrain.heightAt(x, z) - 0.05, z], rotY: rng.range(0, Math.PI * 2), scale: rng.range(s.scale[0], s.scale[1]) });
+        pushSpec(asset, { pos: [x, this.terrain.heightAt(x, z) - 0.05, z], rotY: rng.range(0, Math.PI * 2), scale: rng.range(s.scale[0], s.scale[1]) });
         if (s.collide && inside) this.nav.circle(x, z, s.collide);
         n++;
       }
-      for (const [asset, list] of per) this.scene.add(await instanced(asset, list));
     }
   }
 
@@ -272,7 +318,7 @@ export class WorldView implements View {
       this.scene.add(actor.root);
       const plate = this.makePlate(def.name, def.title, def.role === 'citizen' ? 'citizen' : 'npc');
       this.overlay.add(plate, actor.root, HERO_HEIGHT + 0.45, def.role === 'citizen' ? 26 : 55);
-      this.npcs.set(def.id, { def, actor, home: new THREE.Vector2(x, z), target: null, wait: this.rng.range(1, 5), mark: plate.querySelector('.qmark') as HTMLElement });
+      this.npcs.set(def.id, { def, actor, home: new THREE.Vector2(x, z), target: null, wait: this.rng.range(1, 5), mark: plate.querySelector('.qmark') as HTMLElement, lodDt: 0, shadowOn: true });
       if (def.role !== 'citizen') {
         this.interact.push({ kind: 'npc', id: def.id, obj: actor.root, radius: 2.6, height: HERO_HEIGHT });
         this.nav.circle(x, z, 0.8);
@@ -282,7 +328,7 @@ export class WorldView implements View {
 
   private async spawnDecor() {
     for (const d of this.layout.decor) {
-      let actor: Actor;
+      let actor: Actor & { fx?: THREE.Object3D[] };
       if (d.kind === 'species') actor = await createSpeciesActor(d.asset);
       else if (d.kind === 'mount') {
         const m = DB.mounts.find('mount_horse');
@@ -292,7 +338,7 @@ export class WorldView implements View {
       actor.root.position.set(d.pos[0], y, d.pos[1]);
       if (d.kind === 'bird') actor.play('walk');
       this.scene.add(actor.root);
-      this.decor.push({ actor, kind: d.kind, home: new THREE.Vector2(...d.pos), wander: d.wander ?? 0, target: new THREE.Vector2(...d.pos), wait: 2, phase: this.rng.range(0, 6) });
+      this.decor.push({ actor, kind: d.kind, home: new THREE.Vector2(...d.pos), wander: d.wander ?? 0, target: new THREE.Vector2(...d.pos), wait: 2, phase: this.rng.range(0, 6), lodDt: 0, shadowOn: true });
       if (d.kind === 'mount') this.nav.circle(d.pos[0], d.pos[1], 1.2);
     }
   }
@@ -643,8 +689,8 @@ export class WorldView implements View {
     if (!this.loaded) return;
     const now = Date.now();
     this.grace = Math.max(0, this.grace - dt);
-    // Di chuyển
-    const input = new THREE.Vector2(this.joy.x, this.joy.y);
+    // Di chuyển (dùng lại vector tạm, không cấp phát mới mỗi khung hình)
+    const input = this._input.set(this.joy.x, this.joy.y);
     if (!this.paused) {
       if (this.keys.has('KeyW') || this.keys.has('ArrowUp')) input.y += 1;
       if (this.keys.has('KeyS') || this.keys.has('ArrowDown')) input.y -= 1;
@@ -655,11 +701,11 @@ export class WorldView implements View {
       if (!this.keys.has('KeyE')) this.keys.delete('_e');
     } else input.set(0, 0);
     const speed = this.speed * (this.mountDefId ? DB.mounts.get(this.mountDefId).speed : 1);
-    let move = new THREE.Vector3();
+    const move = this._move.set(0, 0, 0);
     if (input.lengthSq() > 0.01) {
       this.stopPath();
-      const f = this.cam.forward();
-      const r = new THREE.Vector3(-f.z, 0, f.x);
+      const f = this.cam.forward(this._fwd);
+      const r = this._right.set(-f.z, 0, f.x);
       move.addScaledVector(f, input.y).addScaledVector(r, input.x);
       if (move.lengthSq() > 1) move.normalize();
       move.multiplyScalar(speed * Math.min(1, input.length()));
@@ -716,7 +762,7 @@ export class WorldView implements View {
     this.mount?.update(dt);
     this.updateNpcs(dt);
     this.updateDecor(dt, t);
-    this.updateMonsters(dt, now);
+    this.updateMonsters(dt, t, now);
     this.boss?.actor.update(dt);
     for (const o of this.animated) { o.userData.update?.(t); o.children.forEach((c) => c.userData.update?.(t)); }
     this.fx.update(dt);
@@ -739,8 +785,26 @@ export class WorldView implements View {
   }
 
   private updateNpcs(dt: number) {
+    const p = this.player.position;
+    const allowShadow = this.graphics !== 'low';
     for (const n of this.npcs.values()) {
-      n.actor.update(dt);
+      const ap = n.actor.root.position;
+      const dx = ap.x - p.x, dz = ap.z - p.z;
+      const lod = computeActorLod(dx * dx + dz * dz, this.graphics);
+      // NPC nhiệm vụ/dịch vụ luôn hiện để người chơi nhìn thấy từ xa; chỉ ẩn cư dân đi dạo ở quá xa
+      const visible = lod < 2 || n.def.role !== 'citizen';
+      n.actor.root.visible = visible;
+      if (!visible) continue;
+      const wantShadow = allowShadow && lod === 0;
+      if (n.shadowOn !== wantShadow) {
+        n.shadowOn = wantShadow;
+        setActorShadow(n.actor, wantShadow);
+      }
+      if (lod === 0) n.actor.update(dt);
+      else {
+        n.lodDt += dt;
+        if (n.lodDt >= 0.045) { n.actor.update(n.lodDt); n.lodDt = 0; }
+      }
       if (!n.def.wander) continue;
       if (n.target) {
         if (this.stepWalker(n.actor, n.target, dt, 1.6)) { n.target = null; n.wait = this.rng.range(2, 6); n.actor.play('idle'); }
@@ -753,15 +817,34 @@ export class WorldView implements View {
   }
 
   private updateDecor(dt: number, t: number) {
+    const p = this.player.position;
+    const allowShadow = this.graphics !== 'low';
     for (const d of this.decor) {
-      d.actor.update(dt);
       if (d.kind === 'bird') {
         const r = 22, a = t * 0.18 + d.phase;
-        const p = d.actor.root.position;
-        p.set(d.home.x + Math.cos(a) * r, 20 + Math.sin(t * 0.5 + d.phase) * 2, d.home.y + Math.sin(a) * r);
+        const bp = d.actor.root.position;
+        bp.set(d.home.x + Math.cos(a) * r, 20 + Math.sin(t * 0.5 + d.phase) * 2, d.home.y + Math.sin(a) * r);
         d.actor.root.rotation.y = -a;
+        d.lodDt += dt;
+        if (d.lodDt >= 0.045) { d.actor.update(d.lodDt); d.lodDt = 0; }
         continue;
       }
+      const ap = d.actor.root.position;
+      const dx = ap.x - p.x, dz = ap.z - p.z;
+      const lod = computeActorLod(dx * dx + dz * dz, this.graphics);
+      d.actor.root.visible = lod < 2;
+      if (lod === 2) continue;
+      const wantShadow = allowShadow && lod === 0;
+      if (d.shadowOn !== wantShadow) {
+        d.shadowOn = wantShadow;
+        setActorShadow(d.actor, wantShadow);
+      }
+      if (lod === 0) d.actor.update(dt);
+      else {
+        d.lodDt += dt;
+        if (d.lodDt >= 0.045) { d.actor.update(d.lodDt); d.lodDt = 0; }
+      }
+      updateActorFx(d.actor, t);
       if (!d.wander) continue;
       if ((d.wait -= dt) <= 0) {
         if (this.stepWalker(d.actor, d.target, dt, 1.2)) {
@@ -774,8 +857,9 @@ export class WorldView implements View {
     }
   }
 
-  private updateMonsters(dt: number, now: number) {
+  private updateMonsters(dt: number, t: number, now: number) {
     const p = this.player.position;
+    const allowShadow = this.graphics !== 'low';
     for (const g of this.groups.values()) {
       if (!g.actor) {
         if (g.respawnAt && now >= g.respawnAt) {
@@ -788,7 +872,23 @@ export class WorldView implements View {
         continue;
       }
       const actor = g.actor;
-      actor.update(dt);
+      const ap = actor.root.position;
+      const dx = ap.x - p.x, dz = ap.z - p.z;
+      const distSq = dx * dx + dz * dz;
+      const lod = computeActorLod(distSq, this.graphics);
+      actor.root.visible = lod < 2;
+      if (lod === 2) continue;
+      const wantShadow = allowShadow && lod === 0;
+      if ((g.shadowOn ?? true) !== wantShadow) {
+        g.shadowOn = wantShadow;
+        setActorShadow(actor, wantShadow);
+      }
+      if (lod === 0) actor.update(dt);
+      else {
+        g.lodDt = (g.lodDt ?? 0) + dt;
+        if (g.lodDt >= 0.045) { actor.update(g.lodDt); g.lodDt = 0; }
+      }
+      updateActorFx(actor, t);
       if (this.paused) continue;
       if ((g.wait -= dt) <= 0) {
         if (this.stepWalker(actor, g.target, dt, 1.4)) {
@@ -799,13 +899,10 @@ export class WorldView implements View {
         } else actor.play('walk');
       }
       // Chạm vào quái → vào trận (chỉ khu COMBAT; WorldView của khu SAFE không có quái)
-      if (this.grace <= 0 && this.zone.type === 'COMBAT') {
-        const d = Math.hypot(actor.root.position.x - p.x, actor.root.position.z - p.z);
-        if (d < 1.6) {
-          this.stopPath();
-          this.grace = 2;
-          this.cb.onMonster(g.id, g.encounterId);
-        }
+      if (this.grace <= 0 && this.zone.type === 'COMBAT' && distSq < 1.6 * 1.6) {
+        this.stopPath();
+        this.grace = 2;
+        this.cb.onMonster(g.id, g.encounterId);
       }
     }
   }
@@ -823,6 +920,18 @@ export class WorldView implements View {
     this.boss?.actor.dispose();
     this.terrain?.dispose();
     this.sky?.dispose();
+    const disposedMats = new Set<THREE.Material>();
+    for (const prop of this.proceduralProps) {
+      prop.traverse((o) => {
+        const m = o as THREE.Mesh;
+        if (!m.isMesh && !(m as unknown as THREE.Points).isPoints) return;
+        m.geometry?.dispose();
+        for (const mat of Array.isArray(m.material) ? m.material : [m.material]) {
+          if (mat && !disposedMats.has(mat)) { disposedMats.add(mat); mat.dispose(); }
+        }
+      });
+    }
+    this.proceduralProps.length = 0;
     this.scene.traverse((o) => {
       const m = o as THREE.InstancedMesh;
       if (m.isInstancedMesh) m.dispose();

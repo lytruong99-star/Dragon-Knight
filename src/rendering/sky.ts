@@ -1,11 +1,21 @@
 import * as THREE from 'three';
 
+const TOP_DAY = new THREE.Color(0x4c9be8);
+const TOP_NIGHT = new THREE.Color(0x0b1430);
+const BOT_DAY = new THREE.Color(0xcfe7ff);
+const BOT_NIGHT = new THREE.Color(0x1d2a4a);
+const BOT_DUSK = new THREE.Color(0xffb27a);
+const SUN_DUSK = new THREE.Color(0xff8a4a);
+const SUN_LIGHT_DUSK = new THREE.Color(0xffa060);
+const HEMI_DAY = new THREE.Color(0xcfe8ff);
+
 /** Bầu trời gradient + mặt trời, ánh sáng ngày–đêm, sương mù. */
 export class SkyAndLight {
   readonly sun: THREE.DirectionalLight;
   readonly hemi: THREE.HemisphereLight;
   readonly dome: THREE.Mesh;
   private uniforms: { top: { value: THREE.Color }; bottom: { value: THREE.Color }; sunDir: { value: THREE.Vector3 }; sunCol: { value: THREE.Color } };
+  private _dir = new THREE.Vector3();
   /** 0..1, 0.25 = bình minh, 0.5 = trưa, 0.75 = hoàng hôn. */
   time = 0.38;
   daySpeed = 1 / 600; // một ngày = 10 phút
@@ -71,20 +81,18 @@ export class SkyAndLight {
     const t = this.time;
     const ang = (t - 0.25) * Math.PI * 2; // 0 lúc bình minh
     const elev = Math.sin(ang);
-    const dir = new THREE.Vector3(Math.cos(ang) * 0.8, Math.max(0.12, elev), 0.45).normalize();
-    this.uniforms.sunDir.value.copy(dir);
+    this._dir.set(Math.cos(ang) * 0.8, Math.max(0.12, elev), 0.45).normalize();
+    this.uniforms.sunDir.value.copy(this._dir);
     const day = THREE.MathUtils.smoothstep(elev, -0.15, 0.35);
     const dusk = 1 - Math.abs(elev - 0.08) * 4;
     const k = THREE.MathUtils.clamp(dusk, 0, 1);
-    const topDay = new THREE.Color(0x4c9be8), topNight = new THREE.Color(0x0b1430);
-    const botDay = new THREE.Color(0xcfe7ff), botNight = new THREE.Color(0x1d2a4a), botDusk = new THREE.Color(0xffb27a);
-    this.uniforms.top.value.copy(topNight).lerp(topDay, day);
-    this.uniforms.bottom.value.copy(botNight).lerp(botDay, day).lerp(botDusk, k * 0.7);
-    this.uniforms.sunCol.value.set(0xfff0c8).lerp(new THREE.Color(0xff8a4a), k).multiplyScalar(day);
+    this.uniforms.top.value.copy(TOP_NIGHT).lerp(TOP_DAY, day);
+    this.uniforms.bottom.value.copy(BOT_NIGHT).lerp(BOT_DAY, day).lerp(BOT_DUSK, k * 0.7);
+    this.uniforms.sunCol.value.setHex(0xfff0c8).lerp(SUN_DUSK, k).multiplyScalar(day);
     this.sun.intensity = 0.25 + 2.4 * day;
-    this.sun.color.set(0xfff1d6).lerp(new THREE.Color(0xffa060), k * 0.8);
+    this.sun.color.setHex(0xfff1d6).lerp(SUN_LIGHT_DUSK, k * 0.8);
     this.hemi.intensity = 0.45 + 0.75 * day;
-    this.hemi.color.set(0x8090c0).lerp(new THREE.Color(0xcfe8ff), day);
+    this.hemi.color.setHex(0x8090c0).lerp(HEMI_DAY, day);
     const fog = this.scene.fog as THREE.Fog;
     fog.color.copy(this.uniforms.bottom.value);
   }

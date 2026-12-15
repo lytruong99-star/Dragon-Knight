@@ -113,7 +113,42 @@ export function portal(color = '#6fd3ff', label = ''): THREE.Group {
   return g;
 }
 
-/** Cột đèn đường — sáng về đêm. */
+/** Gộp nhiều cột đèn đường thành 3 InstancedMesh (giảm 16×3=48 draw call xuống còn 3). */
+export function lampPosts(positions: [number, number, number][]): THREE.Group {
+  const g = new THREE.Group();
+  g.name = 'inst:lamps';
+  if (!positions.length) return g;
+  const iron = new THREE.MeshStandardMaterial({ color: '#2e2a33', metalness: 0.6, roughness: 0.4 });
+  const glow = new THREE.MeshStandardMaterial({ color: '#ffe0a0', emissive: '#ffb347', emissiveIntensity: 0.4 });
+  const poleGeo = new THREE.CylinderGeometry(0.08, 0.12, 3.4, 8);
+  const cageGeo = new THREE.CylinderGeometry(0.28, 0.2, 0.5, 6);
+  const capGeo = new THREE.ConeGeometry(0.38, 0.35, 6);
+  const poles = new THREE.InstancedMesh(poleGeo, iron, positions.length);
+  const cages = new THREE.InstancedMesh(cageGeo, glow, positions.length);
+  const caps = new THREE.InstancedMesh(capGeo, iron, positions.length);
+  poles.castShadow = true;
+  const m = new THREE.Matrix4();
+  for (let i = 0; i < positions.length; i++) {
+    const [x, y, z] = positions[i];
+    m.makeTranslation(x, y + 1.7, z);
+    poles.setMatrixAt(i, m);
+    m.makeTranslation(x, y + 3.55, z);
+    cages.setMatrixAt(i, m);
+    m.makeTranslation(x, y + 3.95, z);
+    caps.setMatrixAt(i, m);
+  }
+  poles.instanceMatrix.needsUpdate = true;
+  cages.instanceMatrix.needsUpdate = true;
+  caps.instanceMatrix.needsUpdate = true;
+  poles.computeBoundingSphere();
+  cages.computeBoundingSphere();
+  caps.computeBoundingSphere();
+  g.add(poles, cages, caps);
+  g.userData.setNight = (night: number) => (glow.emissiveIntensity = 0.3 + night * 2.2);
+  return g;
+}
+
+/** Cột đèn đường đơn lẻ — sáng về đêm. */
 export function lampPost(): THREE.Group {
   const g = new THREE.Group();
   const iron = new THREE.MeshStandardMaterial({ color: '#2e2a33', metalness: 0.6, roughness: 0.4 });
@@ -131,7 +166,7 @@ export function lampPost(): THREE.Group {
   return g;
 }
 
-/** Vòng đấu trường (lối vào Battle Scene đấu trường). */
+/** Vòng đấu trường (lối vào Battle Scene đấu trường) — 8 cột đá gộp thành 1 InstancedMesh. */
 export function arenaRing(): THREE.Group {
   const g = new THREE.Group();
   const sm = stoneMat();
@@ -143,12 +178,16 @@ export function arenaRing(): THREE.Group {
   rune.rotation.x = -Math.PI / 2;
   rune.position.y = 0.52;
   g.add(rune);
+  const pillars = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.35, 0.45, 3, 8), sm, 8);
+  pillars.castShadow = true;
+  const m = new THREE.Matrix4();
   for (let i = 0; i < 8; i++) {
     const a = (i / 8) * Math.PI * 2;
-    const c = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.45, 3, 8), sm);
-    c.position.set(Math.cos(a) * 7.2, 1.5, Math.sin(a) * 7.2);
-    c.castShadow = true;
-    g.add(c);
+    m.makeTranslation(Math.cos(a) * 7.2, 1.5, Math.sin(a) * 7.2);
+    pillars.setMatrixAt(i, m);
   }
+  pillars.instanceMatrix.needsUpdate = true;
+  pillars.computeBoundingSphere();
+  g.add(pillars);
   return g;
 }
