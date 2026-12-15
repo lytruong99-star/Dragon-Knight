@@ -1,5 +1,63 @@
 # Changelog
 
+## Chưa phát hành — T-201: khu 2 Rừng Hoa Linh chơi được
+
+- **Khu Rừng Hoa Linh (Lv 16–25)** mở cho người chơi: `implemented: true`, vào khi đạt cấp 16 sau Q7 như trước.
+  - **Bản đồ:** `FOREST_LAYOUT` trong `src/world/layouts.ts`, dựng hoàn toàn từ asset CC0 đã có (không thêm model mới):
+    - rừng rậm, đường đất nối các khu quái;
+    - hồ sen và cối xay nước phía đông, ao nhỏ phía tây bắc;
+    - phế tích cổ phía tây nam;
+    - trại kiểm lâm giữa rừng;
+    - vòng đá thiêng có đuốc ở phía bắc cho boss;
+    - cổng về thành.
+  - **Quái:** 4 nhóm (Nấm Tinh, Ong Phép, Cây Gai Ăn Thịt, nhóm hỗn hợp ở khoảng rừng đông bắc).
+  - **Boss:** Hoa Tiên Tử cấp 25, kèm Cây Gai và Ong Phép, chỉ khiêu chiến được sau khi nhận Q13.
+  - **NPC:** Elowen (Tư Tế) và Kael (Kiểm Lâm).
+  - **Âm thanh:** nhạc nền thủ tục mới `forest` (điệu Lydian, nhịp chậm, không trống).
+  - **Cảnh trận:** thêm cây lớn quanh sàn đấu khi `battleGround: 'forest'`.
+- **Cân bằng lại 4 loài của khu.** Dữ liệu cũ (đánh dấu "Phase 3") có HP gốc 760–1.100 và boss 6.000, trong khi khu 1 là 150–300 và boss 650. Nay theo cùng công thức base + growth × (cấp − 1):
+  - có bảng rơi đồ và nguyên liệu triệu hồi riêng;
+  - Ong Phép có nội tại né tránh;
+  - Cây Gai có phản sát thương (đã có, thêm mô tả).
+  - Chưa ai có pet thuộc các loài này (khu bị khóa), nên không ảnh hưởng bản lưu cũ.
+- **Boss Hoa Tiên Tử có bộ kỹ năng riêng:**
+  - Cánh Hoa Phép: đánh hàng sau;
+  - Dây Leo Trói Buộc: một cột, làm chậm, 20% choáng;
+  - Hoa Nở Hồi Xuân: hồi máu toàn phe;
+  - tuyệt kỹ Bão Phấn Hoa: đánh toàn bộ, có thể trúng độc. Hiệu ứng `pollen` mới trong `battle-view.ts`;
+  - nội tại hồi 4% HP mỗi lượt;
+  - script đổi pha (đã có): triệu hồi Nấm Tinh ở 75% HP, thanh tẩy và lá chắn ở 40%.
+  - **Vẫn dùng model tạm** Vua Nấm (`placeholderModel`, T-309).
+- **Nhiệm vụ:**
+  - chuỗi chính Q9 Chuẩn Bị Lên Đường → Q10 Rừng Hoa Linh → Q11 Bầy Ong Phép → Q12 Gai Độc Trong Phế Tích → Q13 Hoa Tiên Tử Tha Hóa (mở Long Ấn Phong, danh hiệu "Người Giải Phóng Rừng Hoa");
+  - nhiệm vụ phụ "Bào Tử Chữa Lành";
+  - nhiệm vụ ngày "Tuần Tra Rừng Hoa Linh". Mục tiêu hạ quái lọc theo khu; tự tìm đường dùng `zone` của mục tiêu.
+  - Lời thoại Q8 bỏ câu "đang được xây dựng — Phase 3".
+- **Vật phẩm:**
+  - 4 nguyên liệu: Bột Bào Tử, Ngòi Ong Phép, Dây Gai Linh, Cánh Hoa Tiên;
+  - vũ khí cấp 3 cho Pháp Sư, Xạ Thủ, Mục Sư (Chiến Sĩ đã có Đại Kiếm Phá Quân nhưng trước đây chưa có nguồn rơi);
+  - Bộ Hoa Linh (mũ, giáp, quần, giày; thưởng bộ 2 và 4 món).
+- `zoneAccess`: câu báo khu bị khóa không còn nhắc "bản Vertical Slice".
+- **Test:**
+  - `tests/integration/playthrough.ts` tách kịch bản Phase 1 ra để dùng lại;
+  - `tests/integration/rung-hoa-linh.test.ts` (mới) kiểm dữ liệu và bố cục khu, rồi chơi tiếp Q8→Q13 bằng logic thật cho cả 4 nghề: vào rừng, thu phục Nấm Tinh qua Album, nhận vũ khí cấp 3, đánh boss, lưu và tải;
+  - kiểm thêm rằng ở cấp 16 thì thua boss;
+  - `tests/e2e/forest.spec.ts` (mới) chơi qua UI thật, từ bản lưu `tests/e2e/fixtures/pre-fairy.json` do chính test tích hợp sinh ra (`WRITE_E2E_FIXTURE=1`).
+
+Kiểm thử đã chạy:
+- `npm run typecheck` sạch.
+- `npm test` 41/41.
+- `npm run assets:validate` 0 lỗi.
+- `npm run build` thành công.
+- `npm run e2e` 3/3 qua, tổng 33,1 phút (Chromium headless + SwiftShader, 1180×820):
+  - boss khu 1: 8,6 phút;
+  - Rừng Hoa Linh: 7,9 phút. Vào cảnh rừng, có 2 NPC và các nhóm quái; tự tìm đường tới vòng đá; thắng Hoa Tiên Tử ở hiệp 16; không có lỗi trang;
+  - vòng chơi khu 1: 16,6 phút.
+- Ảnh `screenshots/01`–`12` được chụp lại trong lần chạy này. Ảnh `20`, `22`, `23`, `24` là ảnh mới của khu 2. Tất cả đã nén thành PNG bảng màu.
+- Chưa kiểm chứng trên Safari hay iPad thật.
+
+Kết quả cân bằng từ test tích hợp (logic, không phải UI): cả 4 nghề vào rừng ở cấp 16, đánh khoảng 30 trận trong rừng, thắng boss cấp 25 ở lần thử đầu khi đạt cấp 21. Ba nghề thắng sát nút (mất 3–4 trong 4 pet); Mục Sư thắng dư sức, không mất pet nào. Đội hình test do `autoArrange` xếp, người chơi thật có thể khác.
+
 ## Chưa phát hành — T-001: hệ thống phát triển hai agent (Claude Code + Google Antigravity)
 
 Chỉ sửa tài liệu và quy trình, không đổi mã game, dữ liệu, save hay asset.

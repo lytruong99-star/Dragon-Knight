@@ -5,17 +5,18 @@ RPG chiến thuật **theo lượt** 3D, chơi trên trình duyệt và hoàn to
 - Công nghệ: TypeScript, React 18, Three.js (WebGL2), mô hình GLB nén meshopt, IndexedDB, Web Audio, Vite, Vitest, Playwright, PWA.
 - Thiết bị mục tiêu: iPad Air (M3) chạy Safari, màn hình ngang. **Chưa kiểm chứng trên Safari hay iPad thật** — mục [Kiểm thử](#kiểm-thử) giải thích lý do.
 
-## Trạng thái hiện tại: v0.1.0, Vertical Slice (Phase 1)
+## Trạng thái hiện tại: v0.1.0 (Vertical Slice) + khu 2 Rừng Hoa Linh (chưa phát hành)
 
 | Phần | Trạng thái |
 |---|---|
-| Thành Gió Bắc (khu SAFE) | Chơi được: lâu đài, quảng trường có đài phun nước, Nhà Triệu Hồi, Học Viện, Lò Rèn, chợ, kho, chuồng ngựa, nông trại pet, hội, tiệm thời trang, đấu trường, cổng dịch chuyển, 19 NPC, chu kỳ ngày–đêm |
+| Thành Gió Bắc (khu SAFE) | Chơi được: lâu đài, quảng trường có đài phun nước, Nhà Triệu Hồi, Học Viện, Lò Rèn, chợ, kho, chuồng ngựa, nông trại pet, hội, tiệm thời trang, đấu trường, cổng dịch chuyển, 17 NPC, chu kỳ ngày–đêm |
 | Bình Nguyên Orc (Lv 1–15, COMBAT) | Chơi được: 4 loại nhóm quái, boss Orc Đại Tướng (đổi pha, có thời gian hồi sinh) |
-| 5 khu còn lại (Rừng Hoa Linh → Long Vực Hắc Ám) | **Chưa chơi được.** Mới có dữ liệu khu và boss trên Bản đồ Thế giới, hiện ở trạng thái khóa. Đây là Phase 2–3 trong [ROADMAP.md](ROADMAP.md) |
+| Rừng Hoa Linh (Lv 16–25, COMBAT) | Chơi được: rừng rậm, hồ sen, phế tích, vòng đá thiêng; 4 nhóm quái, 2 NPC, chuỗi nhiệm vụ Q9–Q13, boss Hoa Tiên Tử (triệu hồi, trói chân, hồi phục). Boss **vẫn dùng model tạm** (Vua Nấm) cho tới khi có model nàng tiên (T-309) |
+| 4 khu còn lại (Thung Lũng Thánh Quang → Long Vực Hắc Ám) | **Chưa chơi được.** Mới có dữ liệu khu và boss trên Bản đồ Thế giới, hiện ở trạng thái khóa. Đây là Phase 2–3 trong [ROADMAP.md](ROADMAP.md) |
 | Chiến đấu | Lưới 3×3, nhân vật + tối đa 4 pet, 5 đội hình, nộ và tuyệt kỹ, 15+ hiệu ứng trạng thái, AI boss. Tốc độ ×1/×2/×4, tự động hoặc thủ công, bỏ qua hoạt cảnh, nhật ký trận, số sát thương nổi |
 | Pet | Album (gặp → đánh bại → khiêu chiến → triệu hồi có đếm giờ → nhận pet), tư chất, kỹ năng, Ấn Thú, phong ấn pet dư thành Ấn Thú, huấn luyện ở nông trại |
 | Trang bị | 10 ô + thời trang; 6 phẩm chất; cường hóa +15 (thất bại không mất cấp); khảm ngọc; phù phép; set đồ. Thời trang thần thoại đổi ngoại hình model |
-| Khác | 4 nghề × 2 giới tính, 5 Long Ấn, thú cưỡi, 14 nhiệm vụ (chính, phụ, hằng ngày), thành tựu, danh hiệu, cửa hàng, kho |
+| Khác | 4 nghề × 2 giới tính, 5 Long Ấn, thú cưỡi, 21 nhiệm vụ (13 chính, 6 phụ, 2 hằng ngày), thành tựu, danh hiệu, cửa hàng, kho |
 | Online | **Không có.** Không có máy chủ và không có người chơi khác. Hội và PvP được ghi rõ là "cần máy chủ". Đấu Trường chỉ đấu với đội quái do AI điều khiển |
 
 ## Chạy dự án
@@ -29,7 +30,7 @@ npm run preview      # chạy bản build (service worker / PWA chỉ hoạt đ�
 
 Công cụ cho nhà phát triển:
 - Asset Manager và Data Editor: vào Cài đặt → "Asset Manager & Data Editor".
-- Cảnh thử riêng: `/?harness=battle` (trận đấu) và `/?harness=world&zone=binh_nguyen_orc` (thế giới).
+- Cảnh thử riêng: `/?harness=battle` (trận đấu) và `/?harness=world&zone=binh_nguyen_orc` (thế giới; đổi `zone=rung_hoa_linh` để xem khu 2).
 
 ## Điều khiển
 
@@ -52,10 +53,11 @@ Công cụ cho nhà phát triển:
 ## Kiểm thử
 
 ```bash
-npm test                 # Vitest: 36 test — chiến đấu, save/migration, dữ liệu, điều hướng, hành động, Vertical Slice 4 nghề
+npm test                 # Vitest: 41 test — chiến đấu, save/migration, dữ liệu, điều hướng, hành động, Vertical Slice và Rừng Hoa Linh cho 4 nghề
 npm run assets:validate  # kiểm tra assets/manifest.json: file, sha256, header GLB, giấy phép, ghi công
-npm run e2e              # Playwright (Chromium + SwiftShader): vòng chơi qua UI thật + trận boss
-npx vite-node scripts/make-e2e-fixture.ts   # tạo lại bản lưu mẫu cho E2E trận boss
+npm run e2e              # Playwright (Chromium + SwiftShader): vòng chơi qua UI thật + trận boss khu 1 + Rừng Hoa Linh và boss khu 2
+npx vite-node scripts/make-e2e-fixture.ts   # tạo lại bản lưu mẫu cho E2E trận boss khu 1
+WRITE_E2E_FIXTURE=1 npx vitest run tests/integration/rung-hoa-linh.test.ts -t warrior   # bản lưu mẫu cho E2E khu 2
 ```
 
 Kết quả đã chạy thật ở phiên bản này nằm trong [CHANGELOG.md](CHANGELOG.md).

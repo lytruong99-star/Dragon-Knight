@@ -17,7 +17,17 @@ export const ZONES: ZoneInput[] = [
     ],
     boss: { species: 'orc_warlord', level: 14, pos: [46, -60], escorts: ['orc_warrior', 'goblin_tribal'], requiresQuest: 'q_main_07', cooldownSec: 45 },
   },
-  { id: 'rung_hoa_linh', name: 'Rừng Hoa Linh', type: 'COMBAT', levelRange: [16, 25], desc: 'Rừng ma thuật với hoa khổng lồ, thác nước và tinh linh. (Phase 3)', music: 'forest', spawn: [0, 60], unlock: { level: 16, quest: 'q_main_07' }, implemented: false, bgColor: '#c9f0d0', battleGround: 'forest', boss: { species: 'flower_fairy', level: 25, pos: [0, -60], escorts: [], cooldownSec: 60 } },
+  {
+    id: 'rung_hoa_linh', name: 'Rừng Hoa Linh', type: 'COMBAT', levelRange: [16, 25], desc: 'Rừng ma thuật với hồ sen, phế tích cổ và tinh linh bị tha hóa. Hoa Tiên Tử ngự ở khoảng rừng thiêng phía bắc.',
+    music: 'forest', spawn: [0, 62], unlock: { level: 16, quest: 'q_main_07' }, implemented: true, bgColor: '#c9f0d0', battleGround: 'forest',
+    encounters: [
+      { id: 'enc_shroom', species: 'shroom_sprite', companions: [], level: [16, 18], groupSize: [2, 3], center: [-26, 30], radius: 15, count: 5, respawnSec: 25 },
+      { id: 'enc_bee', species: 'arcane_bee', companions: ['shroom_sprite'], level: [18, 21], groupSize: [2, 3], center: [30, 14], radius: 15, count: 4, respawnSec: 25 },
+      { id: 'enc_maneater', species: 'man_eater', companions: ['arcane_bee'], level: [20, 23], groupSize: [2, 3], center: [-28, -22], radius: 14, count: 4, respawnSec: 30 },
+      { id: 'enc_grove', species: 'man_eater', companions: ['shroom_sprite', 'arcane_bee'], level: [22, 24], groupSize: [3, 4], center: [24, -34], radius: 12, count: 3, respawnSec: 35 },
+    ],
+    boss: { species: 'flower_fairy', level: 25, pos: [0, -62], escorts: ['man_eater', 'arcane_bee'], requiresQuest: 'q_main_13', cooldownSec: 60 },
+  },
   { id: 'thung_lung_thanh_quang', name: 'Thung Lũng Thánh Quang', type: 'COMBAT', levelRange: [26, 35], desc: 'Núi non, hồ nước, pha lê và đền thờ ánh sáng. (Phase 3)', music: 'valley', spawn: [0, 60], unlock: { level: 26 }, implemented: false, bgColor: '#e8f4ff', battleGround: 'crystal' },
   { id: 'sa_mac_vinh_hang', name: 'Sa Mạc Vĩnh Hằng', type: 'COMBAT', levelRange: [36, 45], desc: 'Sa mạc, kim tự tháp và lăng mộ cổ. (Phase 3)', music: 'desert', spawn: [0, 60], unlock: { level: 36 }, implemented: false, bgColor: '#ffe2a8', battleGround: 'sand', boss: { species: 'mummy_king', level: 45, pos: [0, -60], escorts: [], cooldownSec: 60 } },
   { id: 'den_tho_xa_nu', name: 'Đền Thờ Xà Nữ', type: 'COMBAT', levelRange: [46, 55], desc: 'Đền cổ, đầm lầy, tượng hóa đá và phế tích. (Phase 3)', music: 'temple', spawn: [0, 60], unlock: { level: 46 }, implemented: false, bgColor: '#b9d6c2', battleGround: 'swamp', boss: { species: 'medusa', level: 55, pos: [0, -60], escorts: [], cooldownSec: 60 } },

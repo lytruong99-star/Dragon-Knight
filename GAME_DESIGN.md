@@ -104,7 +104,7 @@ Ngựa Chiến (cấp 5, mở qua nhiệm vụ chuồng ngựa), sói, rồng l�
 |---|---|---|---|---|
 | Thành Gió Bắc | SAFE | — | — | Chơi được |
 | Bình Nguyên Orc | COMBAT | 1–15 | Orc Đại Tướng | Chơi được |
-| Rừng Hoa Linh | COMBAT | 16–25 | Hoa Tiên Tử | Chưa có cảnh |
+| Rừng Hoa Linh | COMBAT | 16–25 | Hoa Tiên Tử (model tạm) | Chơi được |
 | Thung Lũng Thánh Quang | COMBAT | 26–35 | Độc Giác Thú (chưa có model) | Chưa có cảnh |
 | Sa Mạc Vĩnh Hằng | COMBAT | 36–45 | Xác Ướp Vương | Chưa có cảnh |
 | Đền Thờ Xà Nữ | COMBAT | 46–55 | Medusa | Chưa có cảnh |
@@ -116,9 +116,9 @@ Ngựa Chiến (cấp 5, mở qua nhiệm vụ chuồng ngựa), sói, rồng l�
 
 ## Nhiệm vụ
 
-- **Chuỗi chính:** Q1 Tiếng Gọi Long Ấn → Q2 Đội Hình Đầu Tiên → Q3 Ra Khỏi Thành → Q4 Khế Ước Đầu Tiên → Q5 Goblin → Q6 Doanh Trại Orc → Q7 Orc Đại Tướng (mở Long Ấn Hỏa và Rừng Hoa Linh) → Q8 Khải Hoàn.
-- **Nhiệm vụ phụ:** lò rèn, cường hóa, học viện, nông trại, chuồng ngựa.
-- **Nhiệm vụ hằng ngày:** săn 10 quái.
+- **Chuỗi chính:** Q1 Tiếng Gọi Long Ấn → Q2 Đội Hình Đầu Tiên → Q3 Ra Khỏi Thành → Q4 Khế Ước Đầu Tiên → Q5 Goblin → Q6 Doanh Trại Orc → Q7 Orc Đại Tướng (mở Long Ấn Hỏa và Rừng Hoa Linh) → Q8 Khải Hoàn → Q9 Chuẩn Bị Lên Đường (cấp 16) → Q10 Rừng Hoa Linh → Q11 Bầy Ong Phép (vũ khí cấp 3) → Q12 Gai Độc Trong Phế Tích (giáp Bộ Hoa Linh, cấp 21) → Q13 Hoa Tiên Tử Tha Hóa (mở Long Ấn Phong).
+- **Nhiệm vụ phụ:** lò rèn, cường hóa, học viện, nông trại, chuồng ngựa, bào tử chữa lành (Rừng Hoa Linh).
+- **Nhiệm vụ hằng ngày:** săn 10 quái (Bình Nguyên Orc), tuần tra 10 quái trong Rừng Hoa Linh (sau Q12).
 - **Loại mục tiêu:** nói chuyện, vào khu, hạ quái, thu thập, đánh boss, đạt cấp, khiêu chiến, triệu hồi, xếp đội hình, cường hóa, nâng kỹ năng.
 - **Tự tìm đường:** chạm vào nhiệm vụ để đi tới NPC hoặc mục tiêu, kể cả khi mục tiêu ở khu khác (đi qua cổng).
 

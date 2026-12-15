@@ -99,7 +99,72 @@ export const QUESTS: QuestDef[] = [
     dialog: {
       start: ['Quốc Vương đang chờ ngươi ở lâu đài phía bắc.'],
       progress: 'Lâu đài hoàng gia ở cuối đại lộ phía bắc.',
-      complete: ['Hiệp sĩ của Long Ấn... Bahamut sẽ không dừng lại ở Bình Nguyên.', 'Rừng Hoa Linh là vùng đất tiếp theo. Hãy rèn luyện, nâng cấp trang bị và đội hình. (Các bản đồ tiếp theo đang được xây dựng — Phase 3)'],
+      complete: ['Hiệp sĩ của Long Ấn... Bahamut sẽ không dừng lại ở Bình Nguyên.', 'Rừng Hoa Linh là vùng đất tiếp theo. Hãy rèn luyện, nâng cấp trang bị và đội hình trước khi lên đường.'],
+    },
+  }),
+  // ======================= Nhiệm vụ chính — Rừng Hoa Linh (khu 2) =======================
+  q({
+    id: 'q_main_09', name: 'Chuẩn Bị Lên Đường', type: 'main', giver: 'npc_king', turnIn: 'npc_gatekeeper', prereq: ['q_main_08'],
+    desc: 'Rừng Hoa Linh nguy hiểm hơn Bình Nguyên nhiều. Tiếp tục dẹp tàn quân Orc để rèn luyện, đạt cấp 16 rồi gặp Người Giữ Cổng Sylas.',
+    objectives: [{ type: 'kill', target: 'orc_warrior', count: 6, label: 'Đánh bại Chiến Binh Orc' }, { type: 'level', count: 16, label: 'Đạt cấp 16' }],
+    rewards: { exp: 1200, gold: 600, items: [{ itemId: 'con_exp_book', qty: 3 }, { itemId: 'mat_enhance_stone', qty: 4 }] },
+    dialog: {
+      start: ['Tàn quân Orc vẫn còn lảng vảng quanh doanh trại.', 'Dọn sạch chúng để rèn luyện. Khi đạt cấp 16, Sylas sẽ mở cổng tới Rừng Hoa Linh cho ngươi.'],
+      progress: 'Chiến Binh Orc ở doanh trại phía đông bắc Bình Nguyên.',
+      complete: ['Ta cảm nhận được Long Ấn của ngươi đã mạnh lên. Cổng tới Rừng Hoa Linh đã sẵn sàng.'],
+    },
+  }),
+  q({
+    id: 'q_main_10', name: 'Rừng Hoa Linh', type: 'main', giver: 'npc_gatekeeper', turnIn: 'npc_druid', prereq: ['q_main_09'], levelReq: 16,
+    desc: 'Dịch chuyển tới Rừng Hoa Linh, xua đuổi Nấm Tinh bị tha hóa rồi gặp Tư Tế Elowen ở bìa rừng.',
+    objectives: [
+      { type: 'enterZone', target: 'rung_hoa_linh', count: 1, label: 'Dịch chuyển tới Rừng Hoa Linh' },
+      { type: 'kill', target: 'shroom_sprite', count: 4, label: 'Đánh bại Nấm Tinh' },
+    ],
+    rewards: { exp: 1000, gold: 450, items: [{ itemId: 'eq_helm_3', qty: 1 }] },
+    dialog: {
+      start: ['Rừng Hoa Linh từng là nơi tinh linh ca hát. Giờ ma lực của Bahamut đã thấm vào rễ cây.', 'Hãy qua cổng, xua đuổi lũ Nấm Tinh rồi tìm Tư Tế Elowen ở bìa rừng.'],
+      progress: 'Nấm Tinh mọc thành bầy ở phía tây, gần lối vào rừng.',
+      complete: ['Ngươi là hiệp sĩ của Long Ấn? Ta là Elowen, người canh giữ khu rừng này.', 'Vòng hoa này được kết từ cây Thế Giới — nó sẽ che chở cho ngươi.'],
+    },
+  }),
+  q({
+    id: 'q_main_11', name: 'Bầy Ong Phép', type: 'main', giver: 'npc_druid', turnIn: 'npc_druid', prereq: ['q_main_10'], levelReq: 16,
+    desc: 'Đàn Ong Phép đang cướp mật ma lực bên hồ sen phía đông. Đánh bại chúng và mang ngòi ong về cho Elowen.',
+    objectives: [
+      { type: 'kill', target: 'arcane_bee', count: 5, label: 'Đánh bại Ong Phép' },
+      { type: 'collect', target: 'mat_bee_stinger', count: 3, label: 'Thu thập Ngòi Ong Phép' },
+    ],
+    rewards: { exp: 1800, gold: 700, items: [{ itemId: 'eq_weapon_{class}_3', qty: 1 }, { itemId: 'eq_boots_3', qty: 1 }] },
+    dialog: {
+      start: ['Ong Phép bay rất nhanh và nhắm vào người đứng sau.', 'Hãy che chắn hàng sau, hoặc đặt pet chịu đòn ở tiền tuyến.'],
+      progress: 'Ong Phép bay quanh hồ sen phía đông.',
+      complete: ['Ngòi ong chứa ma lực tinh khiết. Ta đã dùng nó để thức tỉnh vũ khí này cho ngươi.'],
+    },
+  }),
+  q({
+    id: 'q_main_12', name: 'Gai Độc Trong Phế Tích', type: 'main', giver: 'npc_druid', turnIn: 'npc_ranger', prereq: ['q_main_11'], levelReq: 18,
+    desc: 'Cây Gai Ăn Thịt chiếm phế tích cổ phía tây nam. Tiêu diệt chúng, đạt cấp 21 và báo cho kiểm lâm Kael ở trại giữa rừng.',
+    objectives: [
+      { type: 'kill', target: 'man_eater', count: 6, label: 'Đánh bại Cây Gai Ăn Thịt' },
+      { type: 'level', count: 21, label: 'Đạt cấp 21' },
+    ],
+    rewards: { exp: 2600, gold: 1000, items: [{ itemId: 'eq_armor_3', qty: 1 }, { itemId: 'eq_legs_3', qty: 1 }, { itemId: 'mat_enchant_scroll', qty: 2 }] },
+    dialog: {
+      start: ['Gai của chúng phản lại mọi đòn cận chiến. Pháp thuật và cung tên sẽ an toàn hơn.', 'Kael đang giữ trại ở giữa rừng, hãy báo tin cho anh ấy.'],
+      progress: 'Phế tích cổ nằm ở phía tây nam khu rừng.',
+      complete: ['Ngươi dọn được phế tích rồi sao? Giỏi lắm. Ta là Kael.', 'Bộ giáp vỏ cây này nhẹ mà bền — mặc vào trước khi đi tiếp.'],
+    },
+  }),
+  q({
+    id: 'q_main_13', name: 'Hoa Tiên Tử Tha Hóa', type: 'main', giver: 'npc_ranger', turnIn: 'npc_druid', prereq: ['q_main_12'], levelReq: 21,
+    desc: 'Giải thoát Hoa Tiên Tử khỏi ma lực của Bahamut tại khoảng rừng thiêng phía bắc. Nàng triệu hồi Nấm Tinh, trói chân và tự hồi phục rất mạnh.',
+    objectives: [{ type: 'defeatBoss', target: 'flower_fairy', count: 1, label: 'Đánh bại Hoa Tiên Tử' }],
+    rewards: { exp: 4000, gold: 2500, items: [{ itemId: 'mat_dragon_essence', qty: 5 }, { itemId: 'gem_sapphire', qty: 1 }], unlocks: ['emblem_wind'], title: 'Người Giải Phóng Rừng Hoa' },
+    dialog: {
+      start: ['Hoa Tiên Tử ngự ở khoảng rừng thiêng phía bắc, sau vòng đá cổ.', 'Nàng hồi phục rất nhanh. Hãy dồn sát thương, và mang theo người giải được hiệu ứng trói chân.'],
+      progress: 'Đi theo con đường đất về phía bắc tới vòng đá cổ.',
+      complete: ['Ma lực đã tan... Hoa Tiên Tử đã nhớ lại mình là ai.', 'Long Ấn Phong thức tỉnh trong ngươi. Gió của khu rừng sẽ theo ngươi ra trận.', 'Con đường tới Thung Lũng Thánh Quang vẫn chưa mở trong phiên bản này.'],
     },
   }),
   // ======================= Nhiệm vụ phụ =======================
@@ -138,6 +203,13 @@ export const QUESTS: QuestDef[] = [
     rewards: { exp: 100, gold: 0, unlocks: ['mount:mount_horse'] },
     dialog: { start: ['Một hiệp sĩ đi bộ thì thật mất mặt! Đạt cấp 5 và ta sẽ tặng ngươi một chiến mã.'], progress: 'Hãy luyện cấp ở Bình Nguyên.', complete: ['Đây là Ngựa Chiến của ngươi. Nhấn nút thú cưỡi để lên ngựa!'] },
   }),
+  q({
+    id: 'q_side_spores', name: 'Bào Tử Chữa Lành', type: 'side', giver: 'npc_druid', turnIn: 'npc_druid', levelReq: 16, prereq: ['q_main_10'],
+    desc: 'Elowen cần Bột Bào Tử để pha thuốc giải độc cho tinh linh trong rừng.',
+    objectives: [{ type: 'collect', target: 'mat_spore_dust', count: 6, label: 'Mang 6 Bột Bào Tử' }],
+    rewards: { exp: 700, gold: 300, items: [{ itemId: 'con_pet_meat', qty: 4 }, { itemId: 'gem_emerald', qty: 1 }] },
+    dialog: { start: ['Bào tử của Nấm Tinh vừa là chất độc, vừa là thuốc giải.', 'Mang cho ta 6 phần, ta sẽ đền đáp.'], progress: 'Nấm Tinh mọc ở phía tây, gần lối vào rừng.', complete: ['Đủ rồi! Thuốc này sẽ cứu được nhiều tinh linh.'] },
+  }),
   // ======================= Nhiệm vụ ngày =======================
   q({
     id: 'q_daily_hunt', name: 'Săn Quái Hằng Ngày', type: 'daily', giver: 'npc_scout', turnIn: 'npc_scout', levelReq: 3,
@@ -145,5 +217,12 @@ export const QUESTS: QuestDef[] = [
     objectives: [{ type: 'kill', target: '*', count: 10, label: 'Tiêu diệt quái vật bất kỳ' }],
     rewards: { exp: 220, gold: 160, items: [{ itemId: 'con_pet_meat', qty: 2 }, { itemId: 'mat_enhance_stone', qty: 1 }] },
     dialog: { start: ['Quái vật sinh sôi mỗi ngày. Giúp ta dọn dẹp bình nguyên nhé.'], progress: 'Đánh bất kỳ nhóm quái nào.', complete: ['Cảm ơn! Hẹn ngươi ngày mai.'] },
+  }),
+  q({
+    id: 'q_daily_forest', name: 'Tuần Tra Rừng Hoa Linh', type: 'daily', giver: 'npc_ranger', turnIn: 'npc_ranger', levelReq: 18, prereq: ['q_main_12'],
+    desc: 'Tiêu diệt 10 quái vật bất kỳ ở Rừng Hoa Linh. Làm mới mỗi ngày.',
+    objectives: [{ type: 'kill', target: '*', count: 10, label: 'Tiêu diệt quái vật ở Rừng Hoa Linh', zone: 'rung_hoa_linh' }],
+    rewards: { exp: 900, gold: 420, items: [{ itemId: 'con_pet_meat', qty: 2 }, { itemId: 'mat_enhance_stone', qty: 2 }] },
+    dialog: { start: ['Tinh linh bị tha hóa mọc lại mỗi ngày. Giúp ta giữ an toàn cho khu rừng.'], progress: 'Đánh bất kỳ nhóm quái nào trong rừng.', complete: ['Khu rừng yên bình thêm một ngày. Cảm ơn ngươi!'] },
   }),
 ];
