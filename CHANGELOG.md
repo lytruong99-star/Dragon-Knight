@@ -1,5 +1,14 @@
 # Changelog
 
+## Chưa phát hành — T-311 (Google Antigravity, trên nhánh `feature/antigravity-t311-hf-asset-factory`)
+
+- **T-311 — Thử nghiệm tạo model Chiến Sĩ 3D từ concept bằng Hugging Face (chế độ miễn phí) & Blender headless:**
+  - Cập nhật `scripts/hf_asset_probe.py` và thêm `scripts/hf_generate_glb.py` hỗ trợ tự phát hiện workflow Gradio (`microsoft/TRELLIS.2`, `cpuai/TRELLIS-2`, `suvadityamuk/trellis2-cuda`, `trellis-community/TRELLIS`, `gokaygokay/Flux-TRELLIS`, `yonnel/text-to-3d_flux_trellis`) và lưu metadata provenance.
+  - Sinh thử thành công không cần token qua `suvadityamuk/trellis2-cuda` (`microsoft/TRELLIS.2-4B` MIT + CUDA C++ Apache-2.0) từ ảnh cutout Chiến Sĩ.
+  - Viết `scripts/blender_process_hero.py` xử lý model thô trên Blender 4.0.2: cô lập cụm đầy đủ khỏi bản sao wrap, chuẩn hóa `1.85m` / `+Y up` / gốc chân `y=0`, decimate còn `15.989` tris, texture `2× 1024×1024 WebP`, dựng bộ xương `23` khớp tương thích KayKit (có `handslot.l/r`), skinning bảo vệ áo choàng & giày, retarget và bake `11` clip Chiến Sĩ từ `anim_kaykit_rig_medium.glb`.
+  - Thêm quyết định kỹ thuật **D-017** (`docs/DECISIONS.md`) cho phép giấy phép `MIT` kèm ghi công bắt buộc; mở rộng `scripts/validate-manifest.mjs`, `scripts/asset-sources.mjs`, `CREDITS.md` và `src/ui/screens/Credits.tsx`; nhập `assets/characters/hero_warrior_m.glb` (`833 KB`, meshopt). **Chưa thay `char_knight` mặc định trong `src/data/classes.ts`.**
+  - Thêm `runPreviewHarness` (`/?harness=preview`) và hỗ trợ `?model=` trong `src/dev/harness.ts` & `src/main.tsx`; chụp 6 ảnh nghiệm thu từ renderer thật (`screenshots/34-t311-warrior-front.png` … `39-t311-warrior-world.png`, nén PNG bảng màu theo D-013).
+
 ## Chưa phát hành — T-206 & T-401 (Google Antigravity)
 
 - **T-206 — Biểu tượng SVG riêng cho 4 nguyên liệu Rừng Hoa Linh:**

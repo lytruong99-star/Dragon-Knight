@@ -21,9 +21,16 @@ Agent nào kết thúc phiên thì sửa mục **Phiên gần nhất** và **Vi�
 
 ## Phiên gần nhất
 
-**Google Antigravity: tiếp quản T-311 (DOING) trên nhánh `feature/antigravity-t311-hf-asset-factory`; trước đó hoàn tất T-206 (DONE), T-401 (DONE), T-402 (REVIEW), T-502 đợt 1 (REVIEW).**
+**Google Antigravity: hoàn tất thử nghiệm T-311 (REVIEW — chờ chủ dự án duyệt ảnh chụp) trên nhánh `feature/antigravity-t311-hf-asset-factory`; trước đó hoàn tất T-206 (DONE), T-401 (DONE), T-402 (REVIEW), T-502 đợt 1 (REVIEW).**
 
-- **T-311 (tiếp quản từ ChatGPT `2b23d65`):** giữ `scripts/hf_asset_probe.py` và [docs/HF_ASSET_FACTORY.md](docs/HF_ASSET_FACTORY.md), thử kết nối Hugging Face anonymous tới `microsoft/TRELLIS.2` để tạo thử model 3D Chiến Sĩ từ ảnh concept.
+- **T-311 (tiếp quản từ ChatGPT `2b23d65`, commit `cb46205`):**
+  - mở rộng `scripts/hf_asset_probe.py` và thêm `scripts/hf_generate_glb.py` tự phát hiện workflow Gradio + ghi metadata provenance;
+  - thử anonymous `microsoft/TRELLIS.2`, `cpuai/TRELLIS-2`, `trellis-community/TRELLIS` đều chạm hạn mức ZeroGPU ẩn danh; chạy thành công **anonymous 1 lần gọi** qua `suvadityamuk/trellis2-cuda` (`microsoft/TRELLIS.2-4B` MIT + port CUDA C++ Apache-2.0);
+  - cài Blender 4.0.2 + viết `scripts/blender_process_hero.py`: cô lập cụm mesh đầy đủ tay khỏi artifact wrap `posY`, chuẩn hóa `1.85m`, decimate `52.818 → 15.989` tris, dựng `23` xương tương thích KayKit (có `handslot.l/r`), skinning + cách ly gót giày/áo choàng, retarget & bake `11` clip Chiến Sĩ từ `anim_kaykit_rig_medium.glb`;
+  - thêm **D-017** (`docs/DECISIONS.md`) cho phép `MIT` có attribution bắt buộc, cập nhật `validate-manifest.mjs`, `asset-sources.mjs`, `CREDITS.md`, `src/ui/screens/Credits.tsx`, nhập `assets/characters/hero_warrior_m.glb` (`853.088` bytes, meshopt + `2× 1024×1024 WebP`);
+  - thêm `runPreviewHarness` (`/?harness=preview`) và `?model=` trong `src/dev/harness.ts` & `src/main.tsx`; chụp và nén palette PNG (D-013) từ renderer thật của game: `screenshots/34-t311-warrior-front.png` … `39-t311-warrior-world.png` (`0` lỗi console/page);
+  - **chưa thay `char_knight` trong `src/data/classes.ts`** (giữ an toàn cho game; xem đánh giá trung thực mặt/gáy/áo choàng ở [docs/HF_ASSET_FACTORY.md](docs/HF_ASSET_FACTORY.md));
+  - **kiểm thử trên nhánh `feature/antigravity-t311-hf-asset-factory`:** `npm run typecheck` sạch; `npm test` `47/47` qua; `npm run assets:validate` `0` lỗi (`114` tài nguyên, `16,4 MB`); `npm run build` thành công.
 - **T-206**, nhánh `feature/antigravity-t206-forest-material-icons` (`2a1cf02`), đã merge `--no-ff` vào `main`:
   - vẽ 4 biểu tượng SVG riêng cho nguyên liệu Rừng Hoa Linh (`spore_dust`, `bee_stinger`, `thorn_vine`, `fairy_petal`) trong `src/ui/icons.tsx` và gắn vào `src/data/items.ts`;
   - thêm test tự động trong `tests/data/data.test.ts` kiểm tra mọi `svg:` trong dữ liệu vật phẩm đều có định nghĩa tương ứng; ảnh nghiệm thu `screenshots/33-forest-material-icons.png`.
@@ -50,14 +57,14 @@ Agent nào kết thúc phiên thì sửa mục **Phiên gần nhất** và **Vi�
 
 ## Việc tiếp theo
 
-1. **Antigravity (đang làm T-311):** đọc [HF_ASSET_FACTORY.md](docs/HF_ASSET_FACTORY.md), kiểm tra kết nối anonymous tới `microsoft/TRELLIS.2`, thử tạo model Chiến Sĩ 3D từ concept, xử lý tối ưu/rig/animation trong Blender headless và kiểm chứng 4 góc từ game thật.
-2. **Chủ dự án:**
-   - duyệt ảnh chụp nhánh `feature/antigravity-t402-camera-occlusion` (`screenshots/31-camera-occlusion-city.png`) và `feature/antigravity-t502-ipad-rendering-opt` (`screenshots/32-pet-vfx-farm.png`) để merge vào `main` (lưu ý: hai nhánh cùng sửa `src/rendering/world-view.ts`, nên merge T-402 trước rồi rebase/merge T-502 vào `main`);
-   - T-002 (đẩy tag `v0.1.0`) và T-501 (đo trên iPad Air M3 Safari thật);
-   - quyết định nguồn model 3D cho T-301…T-310.
-3. **Claude Code:**
+1. **Chủ dự án (T-311 — ưu tiên duyệt đồ họa):**
+   - xem 6 ảnh nghiệm thu của model thử nghiệm `hero_warrior_m` tại `screenshots/34-t311-warrior-front.png` … `39-t311-warrior-world.png` và đánh giá chi tiết trong [docs/HF_ASSET_FACTORY.md](docs/HF_ASSET_FACTORY.md);
+   - nếu muốn cải thiện chất lượng mặt anime/tóc gáy và thử `microsoft/TRELLIS.2` bản chính chủ hoặc multi-view cho T-301…T-310: cung cấp secret `HF_TOKEN` (tài khoản miễn phí) trực tiếp trong môi trường chạy;
+   - duyệt nhánh `feature/antigravity-t402-camera-occlusion` (`screenshots/31-camera-occlusion-city.png`) và `feature/antigravity-t502-ipad-rendering-opt` (`screenshots/32-pet-vfx-farm.png`) để merge vào `main` (merge T-402 trước rồi rebase/merge T-502);
+   - T-002 (đẩy tag `v0.1.0`) và T-501 (đo trên iPad Air M3 Safari thật).
+2. **Claude Code:**
    - **T-101** (thêm `skill1`, `skill2`, `ultimate`, `mountedRun` vào `AnimRole`), **T-103** (`RiderSocket` cho thú cưỡi), hoặc **T-203 / T-205** (khu 4 Sa Mạc Vĩnh Hằng / khu 6 Long Vực Hắc Ám, cân bằng lại chỉ số loài theo D-015 trước);
-   - tránh sửa `src/rendering/camera.ts` và phần `load()`/`update()` của `src/rendering/world-view.ts` trong khi T-402 và T-502 đang chờ duyệt `REVIEW`.
+   - `char_knight` và toàn bộ gameplay trên `main` chưa bị thay thế bởi `hero_warrior_m` (nhánh T-311 đang ở `REVIEW`); tránh sửa `src/rendering/camera.ts` và phần `load()`/`update()` của `src/rendering/world-view.ts` trong khi T-402 và T-502 đang chờ duyệt.
 
 ## Bắt đầu nhanh
 
@@ -102,6 +109,7 @@ Trong game:
   | `feature/antigravity-t401-webgl-fallback` | T-401, đã merge vào `main` |
   | `feature/antigravity-t402-camera-occlusion` | T-402, **REVIEW** (chờ duyệt ảnh chụp) |
   | `feature/antigravity-t502-ipad-rendering-opt` | T-502 đợt 1, **REVIEW** (chờ duyệt ảnh chụp) |
+  | `feature/antigravity-t311-hf-asset-factory` | T-311 (`cb46205`), **REVIEW** (đã sinh `hero_warrior_m.glb` + ảnh `34..39`, chưa thay `char_knight`) |
 
 - **Tag `v0.1.0` chưa có trên GitHub (T-002).** Proxy của phiên cloud chặn đẩy tag. Chủ dự án tự chạy trên máy mình:
 
