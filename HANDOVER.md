@@ -9,36 +9,44 @@ Agent nào kết thúc phiên thì sửa mục **Phiên gần nhất** và **Vi�
 
 ## Trạng thái hiện tại
 
-- **Phase 1 (Vertical Slice, v0.1.0) chơi được từ đầu đến cuối:**
-  - tạo nhân vật (4 nghề, chọn giới tính) → Thành Gió Bắc (khu an toàn) → Bình Nguyên Orc (khu chiến đấu 1, có boss);
-  - pet, thú cưỡi, trang bị, nhiệm vụ, lưu và tải.
-- **Khu chiến đấu 2–6** đã có dữ liệu loài và script boss, nhưng chưa có bản đồ chơi được (T-201…T-205).
-- **Đồ họa nhân vật** đang dùng model chibi KayKit CC0 tạm thời. Model nữ dùng chung với nam, Mục Sư dùng chung model với Pháp Sư. Các model theo concept (T-301…T-308) chưa có. Xem [docs/ART_DIRECTION.md](docs/ART_DIRECTION.md) và [docs/ASSET_PIPELINE.md](docs/ASSET_PIPELINE.md).
-- **Kiểm thử đã chạy thật** (commit `cf58214` / `13e2f0d`, ghi trong CHANGELOG):
-  - typecheck sạch;
-  - `npm test` 36/36;
-  - `assets:validate` 0 lỗi;
-  - E2E 2/2 trên Chromium + SwiftShader.
+- **Chơi được:**
+  - tạo nhân vật (4 nghề, chọn giới tính) → Thành Gió Bắc (khu an toàn) → Bình Nguyên Orc (khu chiến đấu 1, boss Orc Đại Tướng) → **Rừng Hoa Linh (khu chiến đấu 2, Lv 16–25, boss Hoa Tiên Tử)**;
+  - pet, thú cưỡi, trang bị, nhiệm vụ Q1–Q13, lưu và tải.
+- **Khu chiến đấu 3–6** đã có dữ liệu loài và script boss nhưng chưa có bản đồ (T-202…T-205). Chỉ số loài của các khu này còn lệch thang và phải cân bằng lại (xem KNOWN_ISSUES, D-015).
+- **Đồ họa:**
+  - nhân vật đang dùng model chibi KayKit CC0 tạm thời; model nữ dùng chung với nam, Mục Sư dùng chung với Pháp Sư;
+  - boss Hoa Tiên Tử mượn model Vua Nấm;
+  - các model theo concept (T-301…T-309) chưa có. Xem [docs/ART_DIRECTION.md](docs/ART_DIRECTION.md) và [docs/ASSET_PIPELINE.md](docs/ASSET_PIPELINE.md).
 - **Chưa kiểm chứng:** Safari và iPad thật, PWA trên iOS, FPS trên thiết bị đích (T-501).
 
 ## Phiên gần nhất
 
-**Claude Code, nhánh `feature/claude-t001-dual-agent-setup`: T-001, thiết lập hệ thống phát triển hai agent.**
-- **Đã làm:**
-  - AGENTS.md: quy trình phiên, Git, phân công, quy tắc bắt buộc.
-  - CLAUDE.md: chỉ trỏ về AGENTS.md, kèm mẹo riêng cho Claude.
-  - `.agents/rules/dragon-knight.md`: rule `always_on` cho Antigravity.
-  - Các tài liệu chuyên đề trong `docs/`: AI_TASK_BOARD, DECISIONS, KNOWN_ISSUES, ART_DIRECTION, ASSET_PIPELINE (đổi tên từ ASSET_OVERHAUL_3D).
-  - Lưu ảnh concept vào `docs/concept/`.
-- **Kiểm thử:** xem CHANGELOG mục T-001. Phiên này chỉ sửa tài liệu, không đổi mã game.
-- **Chưa làm:** model 3D theo concept. Phiên trước đã kết luận môi trường cloud không đủ điều kiện; báo cáo nằm trong ASSET_PIPELINE mục 5.
+**Claude Code: T-001 (DONE) và T-201 (DONE).**
+
+- **T-001**, nhánh `feature/claude-t001-dual-agent-setup`, đã merge vào `main` ở `f44a7b7`:
+  - AGENTS.md là nguồn quy tắc chung;
+  - CLAUDE.md và `.agents/rules/dragon-knight.md` trỏ về AGENTS.md;
+  - tài liệu `docs/`: AI_TASK_BOARD, DECISIONS, KNOWN_ISSUES, ART_DIRECTION, ASSET_PIPELINE;
+  - ảnh concept trong `docs/concept/`.
+- **T-201**, nhánh `feature/claude-t201-rung-hoa-linh` (`2b6ed2f`), đã merge vào `main`: khu Rừng Hoa Linh chơi được. Chi tiết trong CHANGELOG mục T-201.
+  - **Dữ liệu:** zones, layouts, quests, npcs, species, items, skills, nhạc `forest`, VFX `pollen`.
+  - **Test logic:** `tests/integration/rung-hoa-linh.test.ts` chơi Q8→Q13 cho cả 4 nghề.
+  - **Test giao diện:** `tests/e2e/forest.spec.ts` (ảnh `screenshots/20`, `22`, `23`, `24`; ảnh 21 chỉ có khi gặp quái dọc đường).
+  - **Kết quả kiểm thử:** typecheck sạch; `npm test` 41/41; `assets:validate` 0 lỗi; `npm run build` thành công; `npm run e2e` 3/3 qua trong 33,1 phút (boss khu 1: 8,6 phút; Rừng Hoa Linh: 7,9 phút; vòng chơi khu 1: 16,6 phút). E2E chạy trên Chromium + SwiftShader, không phải Safari hay iPad.
+- **Chưa làm:**
+  - model 3D theo concept;
+  - biểu tượng riêng cho nguyên liệu khu 2 (T-206).
 
 ## Việc tiếp theo
 
 1. **Antigravity: T-301…T-308**, model nhân vật, thú cưỡi và pet theo concept, làm theo [docs/ASSET_PIPELINE.md](docs/ASSET_PIPELINE.md) mục 4 và 5.
    - Bắt đầu với T-301 (Chiến Sĩ). Nó kiểm chứng toàn bộ đường ống: model nền có giấy phép → Blender → GLB → `asset-sources.mjs` → `import-assets.mjs` → `classes.ts`.
    - Nghiệm thu bằng ảnh chụp 4 góc từ game đang chạy.
-2. **Claude: T-201, khu Rừng Hoa Linh**, làm trên nhánh `feature/claude-t201-rung-hoa-linh`.
+   - Song song có thể làm T-309 (model nàng tiên cho Hoa Tiên Tử: đổi `modelId` và bỏ `placeholderModel` trong `species.ts`) và T-206 (biểu tượng nguyên liệu).
+2. **Claude: T-203 hoặc T-205**, khu tiếp theo theo mẫu T-201:
+   - layout từ asset có sẵn, nhóm quái, nhiệm vụ, test tích hợp nối tiếp `playthrough.ts`;
+   - cân bằng lại chỉ số loài theo D-015 trước;
+   - T-202 còn bị chặn vì thiếu model kỳ lân.
 3. **Chủ dự án:** T-002 (đẩy tag) và T-501 (đo trên iPad thật).
 
 ## Bắt đầu nhanh
@@ -78,7 +86,8 @@ Trong game:
   | `main` | nhánh ổn định |
   | `release/v0.1.0` | trỏ tới `9838c65` |
   | `feature/3d-character-overhaul` | báo cáo khảo sát asset, đã gộp vào T-001 |
-  | `feature/claude-t001-dual-agent-setup` | thiết lập hai agent |
+  | `feature/claude-t001-dual-agent-setup` | T-001, đã merge vào `main` |
+  | `feature/claude-t201-rung-hoa-linh` | T-201, đã merge vào `main` |
 
 - **Tag `v0.1.0` chưa có trên GitHub (T-002).** Proxy của phiên cloud chặn đẩy tag. Chủ dự án tự chạy trên máy mình:
 

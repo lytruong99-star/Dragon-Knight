@@ -29,7 +29,7 @@ export type ZoneLock = { ok: true } | { ok: false; reason: string };
 export function zoneAccess(save: SaveData, zoneId: string): ZoneLock {
   const z = DB.zones.find(zoneId);
   if (!z) return { ok: false, reason: 'Khu vực không tồn tại' };
-  if (!z.implemented) return { ok: false, reason: 'Khu vực đang được xây dựng (Phase 3) — chưa mở trong bản Vertical Slice' };
+  if (!z.implemented) return { ok: false, reason: 'Khu vực đang được xây dựng — chưa mở trong phiên bản này' };
   if (save.player.level < z.unlock.level) return { ok: false, reason: `Cần cấp ${z.unlock.level}` };
   if (z.unlock.quest && !save.world.unlockedZones.includes(zoneId)) {
     const q = DB.quests.find(z.unlock.quest);

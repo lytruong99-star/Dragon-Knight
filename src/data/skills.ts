@@ -98,6 +98,11 @@ export const SKILLS: SkillDef[] = [
   // ===== Quái các map sau (dữ liệu sẵn sàng cho Phase 3) =====
   d({ id: 'shroom_spore', name: 'Bào Tử', desc: 'Phun bào tử độc.', kind: 'basic', damageType: 'magical', power: 0.9, anim: 'ranged', vfx: 'spore', effects: [{ type: 'status', status: 'poison', chance: 20, duration: 2, value: 0.2, target: 'hit' }] }),
   d({ id: 'shroom_heal', name: 'Nấm Linh Chi', desc: 'Hồi máu toàn đội.', kind: 'active', target: 'ally', pattern: 'all', damageType: 'none', power: 0, cooldown: 3, aiHealBelow: 75, anim: 'buff', vfx: 'heal', effects: [{ type: 'heal', value: 0.7, target: 'allies' }] }),
+  // Hoa Tiên Tử (boss Rừng Hoa Linh)
+  d({ id: 'fairy_petal', name: 'Cánh Hoa Phép', desc: 'Bắn cánh hoa ma lực vào hàng sau.', kind: 'basic', damageType: 'magical', power: 1.0, priority: 'back', anim: 'ranged', vfx: 'spore' }),
+  d({ id: 'fairy_vines', name: 'Dây Leo Trói Buộc', desc: 'Dây leo quét một cột, làm chậm 30% trong 2 lượt, 20% Choáng.', kind: 'active', damageType: 'magical', pattern: 'column', power: 0.9, cooldown: 3, initialCooldown: 1, anim: 'cast', vfx: 'curse', effects: [{ type: 'status', status: 'slow', value: 30, duration: 2, target: 'hit' }, { type: 'status', status: 'stun', chance: 20, duration: 1, target: 'hit' }] }),
+  d({ id: 'fairy_bloom', name: 'Hoa Nở Hồi Xuân', desc: 'Hồi máu cho toàn bộ phe mình.', kind: 'active', target: 'ally', pattern: 'all', damageType: 'none', power: 0, cooldown: 4, initialCooldown: 2, aiHealBelow: 70, anim: 'buff', vfx: 'heal', effects: [{ type: 'heal', value: 0.6, target: 'allies' }] }),
+  d({ id: 'fairy_storm', name: 'Bão Phấn Hoa', desc: 'Tuyệt kỹ: bão phấn hoa đánh toàn bộ đối thủ, 30% Trúng độc 2 lượt.', kind: 'ultimate', damageType: 'magical', pattern: 'all', power: 0.85, anim: 'cast', vfx: 'pollen', effects: [{ type: 'status', status: 'poison', chance: 30, duration: 2, value: 0.3, target: 'hit' }] }),
   d({ id: 'bee_sting', name: 'Châm Phép', desc: 'Ngòi châm ma lực.', kind: 'basic', damageType: 'magical', power: 1.05, priority: 'back', anim: 'melee', vfx: 'zap' }),
   d({ id: 'sprite_light', name: 'Tia Linh Quang', desc: 'Tia sáng tinh linh.', kind: 'basic', damageType: 'magical', power: 1.0, anim: 'ranged', vfx: 'holyBolt' }),
   d({ id: 'golem_crush', name: 'Nghiền Pha Lê', desc: 'Đè nát mục tiêu.', kind: 'basic', power: 1.1, anim: 'melee', vfx: 'smash' }),

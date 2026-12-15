@@ -14,9 +14,9 @@ Kiểm thử:
 
 ## Phase 2: Mở rộng thế giới (khu 2–3)
 
-- ⬜ Rừng Hoa Linh (Lv 16–25): cảnh, nhóm quái, boss Hoa Tiên Tử (T-201). Hiện boss đang dùng model tạm tô màu; cần model nàng tiên có giấy phép phù hợp (T-309).
+- 🟡 Rừng Hoa Linh (Lv 16–25, T-201): đã chơi được với cảnh, 4 nhóm quái, nhiệm vụ Q9–Q13, nhiệm vụ phụ và hằng ngày, boss Hoa Tiên Tử, Bộ Hoa Linh và vũ khí cấp 3. Còn thiếu model nàng tiên có giấy phép phù hợp cho boss (T-309).
 - ⬜ Thung Lũng Thánh Quang (Lv 26–35): boss Độc Giác Thú (T-202). **Chưa có model kỳ lân CC0/CC-BY**; cần tìm nguồn hoặc tự dựng.
-- ⬜ Nhiệm vụ chính Q8 trở đi cho các khu mới; nhiệm vụ hằng ngày theo khu.
+- 🟡 Nhiệm vụ chính và hằng ngày theo khu: đã có cho Rừng Hoa Linh (Q9–Q13), còn các khu 3–6.
 - ⬜ Điều kiện triệu hồi bằng Long Ấn/emblem cho loài cấp cao (giống mô tả Album của game gốc, xem REFERENCE_RESEARCH A4) (T-102).
 
 ## Phase 3: Hoàn thiện 7 khu

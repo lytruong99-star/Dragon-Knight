@@ -25,4 +25,7 @@ export const NPCS: NpcDef[] = [
   // ---------- Bình Nguyên Orc ----------
   n({ id: 'npc_scout', name: 'Wren', title: 'Trinh Sát Bình Nguyên', zone: 'binh_nguyen_orc', modelId: 'char_rogue_hooded', pos: [5, 62], rot: -0.4, role: 'quest', greeting: 'Cẩn thận, bầy sói và goblin đang lảng vảng khắp bình nguyên.', loadout: ['2H_Crossbow', 'Rogue_Cape'] }),
   n({ id: 'npc_guard', name: 'Doran', title: 'Lính Gác Tiền Đồn', zone: 'binh_nguyen_orc', modelId: 'char_knight', pos: [14, -16], rot: -0.6, role: 'quest', greeting: 'Doanh trại Orc ở ngay phía đông bắc. Đại Tướng của chúng rất đáng sợ.', loadout: ['1H_Sword', 'Badge_Shield', 'Knight_Helmet'] }),
+  // ---------- Rừng Hoa Linh ----------
+  n({ id: 'npc_druid', name: 'Elowen', title: 'Tư Tế Rừng Hoa Linh', zone: 'rung_hoa_linh', modelId: 'char_mage', pos: [7, 52], rot: -0.5, role: 'quest', greeting: 'Khu rừng đang bệnh, hiệp sĩ. Ma lực của Bahamut đã thấm vào tận rễ cây.', loadout: ['1H_Wand', 'Mage_Cape'], idleAnim: 'Spellcasting', tint: '#7fe0a0' }),
+  n({ id: 'npc_ranger', name: 'Kael', title: 'Kiểm Lâm Rừng Hoa Linh', zone: 'rung_hoa_linh', modelId: 'char_rogue_hooded', pos: [-4, -6], rot: 0.4, role: 'quest', greeting: 'Đi theo đường đất về phía bắc là tới khoảng rừng thiêng. Đừng đi một mình.', loadout: ['2H_Crossbow', 'Rogue_Cape'], tint: '#9ad27a' }),
 ];

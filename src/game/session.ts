@@ -53,7 +53,7 @@ export const SERVICE_LABEL: Partial<Record<PanelId, string>> = {
 };
 
 const ACH_NAME = (id: string) => ACHIEVEMENTS.find((a) => a.id === id)?.name ?? id;
-const MUSIC: Record<string, MusicTheme> = { city: 'city', plains: 'plains' };
+const MUSIC: Record<string, MusicTheme> = { city: 'city', plains: 'plains', forest: 'forest' };
 
 export class GameSession {
   manager: SaveManager;

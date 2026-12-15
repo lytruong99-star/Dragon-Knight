@@ -233,4 +233,83 @@ export const PLAINS_LAYOUT: ZoneLayout = {
   keepClear: [[0, 74, 10], [-6, 42, 12], [12, -2, 11], [44, -54, 24], [5, 62, 6], [14, -16, 6], [-30, 48, 13], [0, 0, 6], [-44, 8, 9]],
 };
 
-export const LAYOUTS: Record<string, ZoneLayout> = { thanh_gio_bac: CITY_LAYOUT, binh_nguyen_orc: PLAINS_LAYOUT };
+// ============================================================ Rừng Hoa Linh (COMBAT)
+// Nam (z dương) là lối vào từ cổng; khoảng rừng thiêng của Hoa Tiên Tử ở phía bắc (z âm).
+const shrine: Placement[] = [];
+for (const [x, z] of ring(14, 14, 0, -62, 0)) {
+  if (z > -54 && Math.abs(x) < 7) continue; // lối vào phía nam
+  shrine.push({ asset: 'fence_stone', pos: [x, z], rot: Math.atan2(x, z + 62) + Math.PI / 2, scale: 6, collide: 1.2 });
+}
+
+export const FOREST_LAYOUT: ZoneLayout = {
+  walkRadius: 86,
+  terrain: {
+    size: 260, base: 'grass', playRadius: 88, hillHeight: 34, seed: 33,
+    paint: [
+      { kind: 'dirt', path: [[0, 86], [0, 62], [-6, 44], [2, 24], [0, 4], [-4, -10], [0, -30], [0, -48]], width: 5 },
+      { kind: 'dirt', path: [[-6, 44], [-18, 36], [-26, 30]], width: 4 },
+      { kind: 'dirt', path: [[2, 24], [16, 18], [28, 12]], width: 4 },
+      { kind: 'dirt', path: [[0, 4], [-14, -12], [-28, -22]], width: 4 },
+      { kind: 'dirt', path: [[0, -30], [12, -32], [24, -34]], width: 3 },
+      { kind: 'dirt', circle: [0, 68, 7] },
+      { kind: 'dirt', circle: [-26, 30, 8] },
+      { kind: 'dirt', circle: [28, 12, 7] },
+      { kind: 'dirt', circle: [-6, -7, 7] },
+      { kind: 'stone', circle: [-32, -26, 9] },
+      { kind: 'dirt', circle: [24, -34, 6] },
+      { kind: 'stone', circle: [0, -62, 11] },
+      { kind: 'stone', path: [[0, -48], [0, -54]], width: 4 },
+    ],
+  },
+  placements: [
+    // Lối vào: lều của Tư Tế Elowen
+    { asset: 'prop_tent', pos: [13, 55], rot: -0.6, scale: 6, collide: 1.8 },
+    { asset: 'prop_crate', pos: [10, 50], scale: 5, collide: 0.6 },
+    { asset: 'prop_sack', pos: [11.5, 49.5], scale: 6 },
+    { asset: 'prop_flag_blue', pos: [-5, 60], scale: 9 },
+    // Trại kiểm lâm Kael giữa rừng
+    { asset: 'prop_tent', pos: [-12, -2], rot: 0.7, scale: 6, collide: 1.8 },
+    { asset: 'prop_weaponrack', pos: [-1, -11], rot: -0.4, scale: 6, collide: 0.8 },
+    { asset: 'prop_barrel', pos: [-13, -8], scale: 5, collide: 0.6 },
+    { asset: 'prop_crate', pos: [-14, -9], scale: 5, collide: 0.6 },
+    { asset: 'prop_lumber', pos: [3, -2], rot: 0.9, scale: 5 },
+    // Hồ sen và cối xay nước phía đông
+    { asset: 'bld_watermill', pos: [53, 22], rot: -1.7, scale: 6, collide: [7, 7] },
+    { asset: 'bld_bridge', pos: [40, 13], rot: 0.2, scale: 4 },
+    // Phế tích cổ phía tây nam (Cây Gai Ăn Thịt)
+    { asset: 'bld_ruin', pos: [-40, -30], rot: 0.4, scale: 6, collide: [8, 7] },
+    { asset: 'bld_ruin', pos: [-24, -38], rot: -0.9, scale: 5, collide: [7, 6] },
+    { asset: 'prop_stone', pos: [-34, -16], scale: 5, collide: 0.8 },
+    { asset: 'prop_stone', pos: [-20, -26], scale: 4, collide: 0.7 },
+    { asset: 'prop_chest', pos: [-43, -24], rot: 1.2, scale: 0.6, collide: 0.6 },
+    // Khoảng rừng thiêng của Hoa Tiên Tử
+    { asset: 'prop_torch', pos: [-4, -50], scale: 5 },
+    { asset: 'prop_torch', pos: [4, -50], scale: 5 },
+    { asset: 'bld_ruin', pos: [0, -79], rot: Math.PI, scale: 5, collide: [7, 6] },
+    { asset: 'prop_chest_gold', pos: [6, -72], rot: -0.4, scale: 0.7, collide: 0.8 },
+    ...shrine,
+  ],
+  scatter: [
+    { assets: ['trees_a_large', 'trees_b_large'], count: 70, region: { rect: [0, 0, 170, 170] }, scale: [6, 8.5], collide: 2.2, minSpacing: 7 },
+    { assets: ['tree_a', 'tree_b'], count: 130, region: { rect: [0, 0, 170, 170] }, scale: [4.5, 7], collide: 1, minSpacing: 4.2 },
+    { assets: ['trees_a_medium', 'trees_b_small'], count: 40, region: { rect: [0, 0, 170, 170] }, scale: [5, 6.5], collide: 2, minSpacing: 6 },
+    { assets: ['rock_a', 'rock_c', 'rock_e'], count: 30, region: { rect: [0, 0, 170, 170] }, scale: [4, 8], collide: 1.1, minSpacing: 4 },
+    { assets: ['hills_b_trees', 'hill_a'], count: 18, region: { ring: [0, 0, 70, 92] }, scale: [10, 15], minSpacing: 13 },
+    { assets: ['mountain_a', 'mountain_c'], count: 20, region: { ring: [0, 0, 104, 128] }, scale: [16, 26], minSpacing: 20 },
+    { assets: ['trees_a_large', 'trees_b_large'], count: 46, region: { ring: [0, 0, 82, 100] }, scale: [6.5, 9], minSpacing: 7 },
+  ],
+  specials: [
+    { kind: 'portal', pos: [0, 76], id: 'gate_city', color: '#ffd36f' },
+    { kind: 'pond', pos: [42, 30], size: 11, collide: 10 },
+    { kind: 'pond', pos: [-44, 52], size: 8, collide: 7 },
+    { kind: 'campfire', pos: [-7, -6], collide: 0.8 },
+    { kind: 'campfire', pos: [-30, -26], collide: 0.8 },
+  ],
+  decor: [
+    { asset: 'amb_eagle', kind: 'bird', id: 'bird1', pos: [0, 10] },
+    { asset: 'amb_eagle', kind: 'bird', id: 'bird2', pos: [30, -30] },
+  ],
+  keepClear: [[0, 70, 12], [10, 53, 7], [-26, 30, 12], [28, 12, 12], [-28, -22, 11], [24, -34, 10], [-6, -6, 9], [0, -62, 16], [42, 30, 13], [-44, 52, 10], [0, 4, 6], [40, 13, 5]],
+};
+
+export const LAYOUTS: Record<string, ZoneLayout> = { thanh_gio_bac: CITY_LAYOUT, binh_nguyen_orc: PLAINS_LAYOUT, rung_hoa_linh: FOREST_LAYOUT };

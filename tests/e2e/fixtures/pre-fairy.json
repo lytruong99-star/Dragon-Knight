@@ -1,0 +1,676 @@
+{
+ "format": "tan-lua-long-vuc-save",
+ "exportedAt": "2026-12-15T03:57:50.435Z",
+ "data": {
+  "schemaVersion": 2,
+  "slot": 1,
+  "createdAt": 1700000000000,
+  "savedAt": 1700000000000,
+  "playTimeSec": 0,
+  "player": {
+   "name": "Tester",
+   "classId": "warrior",
+   "gender": "male",
+   "appearance": {
+    "capeColor": "#d9a441",
+    "armorColor": "#ffffff"
+   },
+   "level": 21,
+   "exp": 3840,
+   "gold": 17077,
+   "skillPoints": 19,
+   "skillLevels": {
+    "war_cleave": 2
+   },
+   "equipment": {
+    "weapon": "it_mxo6834py6jky8n",
+    "armor": "it_mxo6834y132iv0ms",
+    "helm": "it_mxo6834iv9hcbpu",
+    "ring": "it_mxo6833583y7ekp",
+    "boots": "it_mxo6834pxe74xg8",
+    "gloves": "it_mxo6833hgaotv5l",
+    "cloak": "it_mxo6833pl5jcdz6",
+    "legs": "it_mxo6834y1478j6h9"
+   },
+   "costumeVisible": true,
+   "titles": [
+    "Khế Ước Giả",
+    "Thợ Săn Bình Nguyên",
+    "Nhà Sưu Tầm",
+    "Kẻ Diệt Orc",
+    "Thống Lĩnh"
+   ],
+   "reputation": 135
+  },
+  "inventory": [
+   {
+    "uid": "it_mxo6832t117myrm",
+    "itemId": "eq_weapon_war_1",
+    "qty": 1,
+    "enhance": 0,
+    "gems": [],
+    "affixes": []
+   },
+   {
+    "uid": "it_mxo6832t26lig45",
+    "itemId": "eq_armor_1",
+    "qty": 1,
+    "enhance": 0,
+    "gems": [],
+    "affixes": []
+   },
+   {
+    "uid": "it_mxo6832t387khzd",
+    "itemId": "con_exp_book",
+    "qty": 8,
+    "enhance": 0,
+    "gems": [],
+    "affixes": []
+   },
+   {
+    "uid": "it_mxo6832t41im0qt",
+    "itemId": "mat_enhance_stone",
+    "qty": 39,
+    "enhance": 0,
+    "gems": [],
+    "affixes": []
+   },
+   {
+    "uid": "it_mxo6832x66k41xj",
+    "itemId": "eq_helm_1",
+    "qty": 1,
+    "enhance": 0,
+    "gems": [],
+    "affixes": []
+   },
+   {
+    "uid": "it_mxo68334794wx6z",
+    "itemId": "mat_slime_gel",
+    "qty": 8,
+    "enhance": 0,
+    "gems": [],
+    "affixes": []
+   },
+   {
+    "uid": "it_mxo6833583y7ekp",
+    "itemId": "eq_ring_1",
+    "qty": 1,
+    "enhance": 0,
+    "gems": [
+     null
+    ],
+    "affixes": [
+     {
+      "stat": "spd",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "uid": "it_mxo6833597ks3ip",
+    "itemId": "eq_armor_1",
+    "qty": 1,
+    "enhance": 0,
+    "gems": [],
+    "affixes": []
+   },
+   {
+    "uid": "it_mxo68339ag6nwli",
+    "itemId": "mat_wolf_fang",
+    "qty": 4,
+    "enhance": 0,
+    "gems": [],
+    "affixes": []
+   },
+   {
+    "uid": "it_mxo6833cc4x6vhm",
+    "itemId": "con_summon_charm",
+    "qty": 2,
+    "enhance": 0,
+    "gems": [],
+    "affixes": []
+   },
+   {
+    "uid": "it_mxo6833cd4088e8",
+    "itemId": "eq_boots_1",
+    "qty": 1,
+    "enhance": 0,
+    "gems": [],
+    "affixes": []
+   },
+   {
+    "uid": "it_mxo6833hf7ur0pv",
+    "itemId": "mat_goblin_mask",
+    "qty": 31,
+    "enhance": 0,
+    "gems": [],
+    "affixes": []
+   },
+   {
+    "uid": "it_mxo6833hgaotv5l",
+    "itemId": "eq_gloves_2",
+    "qty": 1,
+    "enhance": 0,
+    "gems": [
+     null
+    ],
+    "affixes": [
+     {
+      "stat": "hp",
+      "value": 48
+     }
+    ]
+   },
+   {
+    "uid": "it_mxo6833lh28dxcf",
+    "itemId": "eq_gloves_1",
+    "qty": 1,
+    "enhance": 0,
+    "gems": [],
+    "affixes": []
+   },
+   {
+    "uid": "it_mxo6833ni3gl1ry",
+    "itemId": "mat_orc_iron",
+    "qty": 33,
+    "enhance": 0,
+    "gems": [],
+    "affixes": []
+   },
+   {
+    "uid": "it_mxo6833ojxn4b0",
+    "itemId": "eq_armor_1",
+    "qty": 1,
+    "enhance": 0,
+    "gems": [],
+    "affixes": []
+   },
+   {
+    "uid": "it_mxo6833pkcau0ch",
+    "itemId": "eq_weapon_war_2",
+    "qty": 1,
+    "enhance": 0,
+    "gems": [
+     null,
+     null
+    ],
+    "affixes": [
+     {
+      "stat": "matk",
+      "value": 9
+     }
+    ]
+   },
+   {
+    "uid": "it_mxo6833pl5jcdz6",
+    "itemId": "eq_cloak_1",
+    "qty": 1,
+    "enhance": 0,
+    "gems": [
+     null,
+     null
+    ],
+    "affixes": [
+     {
+      "stat": "spd",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "uid": "it_mxo6833wm4i2yu4",
+    "itemId": "mat_warlord_horn",
+    "qty": 1,
+    "enhance": 0,
+    "gems": [],
+    "affixes": []
+   },
+   {
+    "uid": "it_mxo6833wndrvdgs",
+    "itemId": "eq_weapon_pri_2",
+    "qty": 1,
+    "enhance": 0,
+    "gems": [
+     null,
+     null
+    ],
+    "affixes": [
+     {
+      "stat": "hp",
+      "value": 52
+     }
+    ]
+   },
+   {
+    "uid": "it_mxo6833wo9pm0e8",
+    "itemId": "gem_ruby",
+    "qty": 1,
+    "enhance": 0,
+    "gems": [],
+    "affixes": []
+   },
+   {
+    "uid": "it_mxo6833xpgicj1c",
+    "itemId": "mat_dragon_essence",
+    "qty": 3,
+    "enhance": 0,
+    "gems": [],
+    "affixes": []
+   },
+   {
+    "uid": "it_mxo6833xqdrhft9",
+    "itemId": "gem_emerald",
+    "qty": 1,
+    "enhance": 0,
+    "gems": [],
+    "affixes": []
+   },
+   {
+    "uid": "it_mxo6833yr318p1k",
+    "itemId": "mat_enchant_scroll",
+    "qty": 4,
+    "enhance": 0,
+    "gems": [],
+    "affixes": []
+   },
+   {
+    "uid": "it_mxo68340sfffox2",
+    "itemId": "eq_armor_1",
+    "qty": 1,
+    "enhance": 0,
+    "gems": [],
+    "affixes": []
+   },
+   {
+    "uid": "it_mxo6834ctd25u8z",
+    "itemId": "eq_armor_1",
+    "qty": 1,
+    "enhance": 0,
+    "gems": [],
+    "affixes": []
+   },
+   {
+    "uid": "it_mxo6834hu9cnc8",
+    "itemId": "mat_spore_dust",
+    "qty": 16,
+    "enhance": 0,
+    "gems": [],
+    "affixes": []
+   },
+   {
+    "uid": "it_mxo6834iv9hcbpu",
+    "itemId": "eq_helm_3",
+    "qty": 1,
+    "enhance": 0,
+    "gems": [
+     null,
+     null
+    ],
+    "affixes": [
+     {
+      "stat": "pdef",
+      "value": 16
+     }
+    ]
+   },
+   {
+    "uid": "it_mxo6834ow3db9su",
+    "itemId": "mat_bee_stinger",
+    "qty": 12,
+    "enhance": 0,
+    "gems": [],
+    "affixes": []
+   },
+   {
+    "uid": "it_mxo6834pxe74xg8",
+    "itemId": "eq_boots_3",
+    "qty": 1,
+    "enhance": 0,
+    "gems": [
+     null,
+     null
+    ],
+    "affixes": [
+     {
+      "stat": "patk",
+      "value": 16
+     }
+    ]
+   },
+   {
+    "uid": "it_mxo6834py6jky8n",
+    "itemId": "eq_weapon_war_3",
+    "qty": 1,
+    "enhance": 0,
+    "gems": [
+     null,
+     null
+    ],
+    "affixes": [
+     {
+      "stat": "spd",
+      "value": 8
+     },
+     {
+      "stat": "dodge",
+      "value": 4
+     }
+    ]
+   },
+   {
+    "uid": "it_mxo6834pzet0baq",
+    "itemId": "eq_boots_3",
+    "qty": 1,
+    "enhance": 0,
+    "gems": [
+     null,
+     null
+    ],
+    "affixes": [
+     {
+      "stat": "dodge",
+      "value": 4
+     }
+    ]
+   },
+   {
+    "uid": "it_mxo6834v11ce29kh",
+    "itemId": "mat_thorn_vine",
+    "qty": 4,
+    "enhance": 0,
+    "gems": [],
+    "affixes": []
+   },
+   {
+    "uid": "it_mxo6834x123gjnji",
+    "itemId": "gem_topaz",
+    "qty": 1,
+    "enhance": 0,
+    "gems": [],
+    "affixes": []
+   },
+   {
+    "uid": "it_mxo6834y132iv0ms",
+    "itemId": "eq_armor_3",
+    "qty": 1,
+    "enhance": 0,
+    "gems": [
+     null,
+     null
+    ],
+    "affixes": [
+     {
+      "stat": "patk",
+      "value": 23
+     }
+    ]
+   },
+   {
+    "uid": "it_mxo6834y1478j6h9",
+    "itemId": "eq_legs_3",
+    "qty": 1,
+    "enhance": 0,
+    "gems": [
+     null,
+     null
+    ],
+    "affixes": [
+     {
+      "stat": "crit",
+      "value": 7
+     }
+    ]
+   }
+  ],
+  "storage": [],
+  "pets": [
+   {
+    "uid": "pet_mxo6832v56rada",
+    "speciesId": "fire_fox",
+    "level": 20,
+    "exp": 2258,
+    "aptitude": {
+     "hp": 0.95,
+     "patk": 1.06,
+     "matk": 1.01,
+     "pdef": 1.04,
+     "mdef": 0.9,
+     "spd": 1.06
+    },
+    "growth": 0.95,
+    "skillLevels": {
+     "fox_fireball": 1,
+     "fox_ult": 1
+    },
+    "obtainedAt": 1797307070359
+   },
+   {
+    "uid": "pet_mxo6833cbbdqb46",
+    "speciesId": "wolf_wild",
+    "level": 20,
+    "exp": 1395,
+    "aptitude": {
+     "hp": 1.04,
+     "patk": 0.95,
+     "matk": 0.9,
+     "pdef": 1.04,
+     "mdef": 0.89,
+     "spd": 0.94
+    },
+    "growth": 1.02,
+    "skillLevels": {
+     "wolf_rend": 1
+    },
+    "obtainedAt": 1797307070376
+   },
+   {
+    "uid": "pet_mxo6833de2m8k0e",
+    "speciesId": "slime_moss",
+    "level": 19,
+    "exp": 1414,
+    "aptitude": {
+     "hp": 0.99,
+     "patk": 1,
+     "matk": 0.91,
+     "pdef": 0.97,
+     "mdef": 1,
+     "spd": 0.94
+    },
+    "growth": 0.93,
+    "skillLevels": {
+     "slime_mend": 1
+    },
+    "obtainedAt": 1797307070377
+   },
+   {
+    "uid": "pet_mxo6834q107yg3fh",
+    "speciesId": "shroom_sprite",
+    "level": 12,
+    "exp": 1354,
+    "aptitude": {
+     "hp": 0.85,
+     "patk": 0.96,
+     "matk": 0.91,
+     "pdef": 0.94,
+     "mdef": 0.92,
+     "spd": 0.88
+    },
+    "growth": 1.1,
+    "skillLevels": {
+     "shroom_heal": 1
+    },
+    "obtainedAt": 1797307070426
+   }
+  ],
+  "formation": {
+   "id": "iron_wall",
+   "slots": [
+    "pet_mxo6832v56rada",
+    "pet_mxo6833de2m8k0e",
+    null,
+    "hero",
+    null,
+    null,
+    "pet_mxo6833cbbdqb46",
+    "pet_mxo6834q107yg3fh",
+    null
+   ],
+   "levels": {}
+  },
+  "album": {
+   "fire_fox": {
+    "seen": true,
+    "defeated": 0,
+    "challengeWon": false,
+    "summons": 0
+   },
+   "slime_moss": {
+    "seen": true,
+    "defeated": 22,
+    "challengeWon": true,
+    "summons": 1
+   },
+   "wolf_wild": {
+    "seen": true,
+    "defeated": 18,
+    "challengeWon": true,
+    "summons": 1
+   },
+   "goblin_tribal": {
+    "seen": true,
+    "defeated": 65,
+    "challengeWon": false,
+    "summons": 0
+   },
+   "orc_warrior": {
+    "seen": true,
+    "defeated": 79,
+    "challengeWon": false,
+    "summons": 0
+   },
+   "orc_warlord": {
+    "seen": true,
+    "defeated": 1,
+    "challengeWon": false,
+    "summons": 0
+   },
+   "shroom_sprite": {
+    "seen": true,
+    "defeated": 36,
+    "challengeWon": true,
+    "summons": 1
+   },
+   "arcane_bee": {
+    "seen": true,
+    "defeated": 24,
+    "challengeWon": false,
+    "summons": 0
+   },
+   "man_eater": {
+    "seen": true,
+    "defeated": 11,
+    "challengeWon": false,
+    "summons": 0
+   }
+  },
+  "quests": {
+   "active": [
+    {
+     "id": "q_main_13",
+     "progress": [
+      0
+     ],
+     "acceptedAt": 1797307070435
+    }
+   ],
+   "completed": [
+    "q_main_01",
+    "q_main_02",
+    "q_main_03",
+    "q_main_04",
+    "q_main_05",
+    "q_main_06",
+    "q_main_07",
+    "q_main_08",
+    "q_main_09",
+    "q_main_10",
+    "q_main_11",
+    "q_main_12"
+   ],
+   "daily": {
+    "date": "2023-11-14",
+    "done": []
+   }
+  },
+  "emblems": {
+   "unlocked": [
+    "emblem_fire"
+   ],
+   "levels": {
+    "emblem_fire": 1
+   },
+   "active": "emblem_fire"
+  },
+  "mounts": {
+   "owned": [],
+   "active": null,
+   "mounted": false
+  },
+  "world": {
+   "zoneId": "rung_hoa_linh",
+   "pos": [
+    0,
+    62
+   ],
+   "unlockedZones": [
+    "thanh_gio_bac",
+    "binh_nguyen_orc",
+    "rung_hoa_linh"
+   ],
+   "bossCooldowns": {
+    "orc_warlord": 1700000045000
+   }
+  },
+  "stats": {
+   "battles": 89,
+   "wins": 89,
+   "losses": 0,
+   "kills": {
+    "slime_moss": 22,
+    "wolf_wild": 18,
+    "goblin_tribal": 65,
+    "orc_warrior": 79,
+    "orc_warlord": 1,
+    "shroom_sprite": 36,
+    "arcane_bee": 24,
+    "man_eater": 11
+   },
+   "totalKills": 256,
+   "bossKills": 1,
+   "summons": 3,
+   "enhances": 0,
+   "dmgDealt": 172315
+  },
+  "achievements": [
+   "ach_first_win",
+   "ach_first_summon",
+   "ach_hunter_50",
+   "ach_level_10",
+   "ach_album_5",
+   "ach_warlord",
+   "ach_full_team"
+  ],
+  "flags": {},
+  "settings": {
+   "graphics": "medium",
+   "musicVol": 0.5,
+   "sfxVol": 0.7,
+   "battleSpeed": 1,
+   "autoBattle": true,
+   "showDamage": true,
+   "cameraSens": 1,
+   "devFastTimers": true
+  },
+  "rngSeed": 1234
+ }
+}

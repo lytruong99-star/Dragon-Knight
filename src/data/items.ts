@@ -19,6 +19,9 @@ export const ITEMS: ItemDef[] = [
   eq('eq_weapon_pri_1', 'Quyền Trượng Thánh', 'weapon', 1, 'white', { matk: 12, mdef: 4 }, 'asset:wpn_wand', { classReq: ['priest'] }),
   eq('eq_weapon_pri_2', 'Quyền Trượng Bình Minh', 'weapon', 8, 'blue', { matk: 36, mdef: 10 }, 'asset:wpn_wand', { classReq: ['priest'], setId: 'set_northwind' }),
   eq('eq_weapon_war_3', 'Đại Kiếm Phá Quân', 'weapon', 14, 'purple', { patk: 70, crit: 4, hp: 80 }, 'asset:wpn_sword_2handed', { classReq: ['warrior'] }),
+  eq('eq_weapon_mage_3', 'Trượng Hoa Linh', 'weapon', 14, 'purple', { matk: 76, crit: 4, hp: 60 }, 'asset:wpn_staff', { classReq: ['mage'] }),
+  eq('eq_weapon_rng_3', 'Nỏ Gai Rừng', 'weapon', 14, 'purple', { patk: 72, crit: 6, hp: 60 }, 'asset:wpn_crossbow_2handed', { classReq: ['ranger'] }),
+  eq('eq_weapon_pri_3', 'Quyền Trượng Hoa Tiên', 'weapon', 14, 'purple', { matk: 66, mdef: 18, hp: 80 }, 'asset:wpn_wand', { classReq: ['priest'] }),
   // ---------- Giáp ----------
   eq('eq_helm_1', 'Mũ Da', 'helm', 1, 'white', { hp: 40, pdef: 4 }, 'svg:helm'),
   eq('eq_helm_2', 'Mũ Sắt Gió Bắc', 'helm', 6, 'green', { hp: 90, pdef: 9, mdef: 4 }, 'svg:helm', { setId: 'set_northwind' }),
@@ -30,6 +33,11 @@ export const ITEMS: ItemDef[] = [
   eq('eq_boots_2', 'Ủng Phong Hành', 'boots', 6, 'green', { spd: 7, dodge: 2 }, 'svg:boots', { setId: 'set_northwind' }),
   eq('eq_legs_1', 'Quần Da', 'legs', 1, 'white', { hp: 40, pdef: 4 }, 'svg:legs'),
   eq('eq_legs_2', 'Giáp Chân Sắt', 'legs', 6, 'green', { hp: 90, pdef: 8, mdef: 6 }, 'svg:legs'),
+  // Bộ Hoa Linh (Rừng Hoa Linh, cấp 16)
+  eq('eq_helm_3', 'Vòng Hoa Linh', 'helm', 16, 'blue', { hp: 170, pdef: 15, mdef: 12 }, 'svg:helm', { setId: 'set_flower' }),
+  eq('eq_armor_3', 'Giáp Vỏ Cây Linh', 'armor', 16, 'blue', { hp: 260, pdef: 28, mdef: 18 }, 'svg:armor', { setId: 'set_flower' }),
+  eq('eq_legs_3', 'Giáp Chân Rễ Cổ', 'legs', 16, 'blue', { hp: 170, pdef: 15, mdef: 12 }, 'svg:legs', { setId: 'set_flower' }),
+  eq('eq_boots_3', 'Ủng Lá Gió', 'boots', 16, 'blue', { spd: 11, dodge: 3 }, 'svg:boots', { setId: 'set_flower' }),
   eq('eq_necklace_1', 'Dây Chuyền Ngà', 'necklace', 3, 'green', { hp: 60, mdef: 6 }, 'svg:necklace'),
   eq('eq_ring_1', 'Nhẫn Đồng', 'ring', 2, 'green', { crit: 2, patk: 4, matk: 4 }, 'svg:ring'),
   eq('eq_accessory_1', 'Bùa Hộ Mệnh', 'accessory', 4, 'green', { hp: 50, dodge: 1 }, 'svg:charm'),
@@ -45,6 +53,10 @@ export const ITEMS: ItemDef[] = [
   it({ id: 'mat_goblin_mask', name: 'Mặt Nạ Goblin', type: 'material', icon: 'svg:mask', price: 6, stackable: true, desc: 'Nguyên liệu triệu hồi Goblin.' }),
   it({ id: 'mat_orc_iron', name: 'Quặng Sắt Orc', type: 'material', icon: 'svg:ore', price: 8, stackable: true, desc: 'Sắt thô từ doanh trại Orc. Dùng cho rèn và triệu hồi.' }),
   it({ id: 'mat_fox_fur', name: 'Lông Hồ Ly', type: 'material', icon: 'svg:feather', price: 10, stackable: true, quality: 'blue', desc: 'Lông cáo lửa còn ấm.' }),
+  it({ id: 'mat_spore_dust', name: 'Bột Bào Tử', type: 'material', icon: 'svg:gel', price: 10, stackable: true, desc: 'Bào tử phát sáng của Nấm Tinh. Nguyên liệu triệu hồi Nấm Tinh và Hoa Tiên Tử.' }),
+  it({ id: 'mat_bee_stinger', name: 'Ngòi Ong Phép', type: 'material', icon: 'svg:fang', price: 12, stackable: true, desc: 'Ngòi châm còn tích ma lực. Nguyên liệu triệu hồi Ong Phép.' }),
+  it({ id: 'mat_thorn_vine', name: 'Dây Gai Linh', type: 'material', icon: 'svg:horn', price: 14, stackable: true, desc: 'Dây gai dẻo như thép. Nguyên liệu triệu hồi Cây Gai Ăn Thịt.' }),
+  it({ id: 'mat_fairy_petal', name: 'Cánh Hoa Tiên', type: 'material', icon: 'svg:feather', price: 150, stackable: true, quality: 'purple', desc: 'Chiến lợi phẩm từ Hoa Tiên Tử — cần để triệu hồi nàng.' }),
   it({ id: 'mat_warlord_horn', name: 'Sừng Đại Tướng', type: 'material', icon: 'svg:horn', price: 100, stackable: true, quality: 'purple', desc: 'Chiến lợi phẩm từ Orc Đại Tướng — cần để triệu hồi hắn.' }),
   it({ id: 'mat_enhance_stone', name: 'Đá Cường Hóa', type: 'material', icon: 'svg:stone', price: 15, stackable: true, quality: 'green', desc: 'Dùng để cường hóa trang bị tại Lò Rèn.' }),
   it({ id: 'mat_dragon_essence', name: 'Long Tinh', type: 'material', icon: 'svg:crystal', price: 40, stackable: true, quality: 'purple', desc: 'Tinh hoa Long Ấn — nâng cấp Long Ấn.' }),
@@ -68,4 +80,5 @@ export const ITEMS: ItemDef[] = [
 
 export const SETS = [
   { id: 'set_northwind', name: 'Bộ Gió Bắc', bonuses: [{ pieces: 2, stats: { hp: 120 } }, { pieces: 4, stats: { patk: 15, matk: 15, spd: 4 } }] },
+  { id: 'set_flower', name: 'Bộ Hoa Linh', bonuses: [{ pieces: 2, stats: { hp: 220, mdef: 10 } }, { pieces: 4, stats: { patk: 24, matk: 24, spd: 5 } }] },
 ];

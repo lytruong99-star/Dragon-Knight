@@ -199,7 +199,7 @@ export function questNavTarget(save: SaveData, id: string): { zoneId: string; po
     }
   }
   if (o.type === 'kill' && o.target === '*') {
-    const z = DB.zones.get(save.world.zoneId === 'thanh_gio_bac' ? 'binh_nguyen_orc' : save.world.zoneId);
+    const z = DB.zones.get(o.zone ?? (save.world.zoneId === 'thanh_gio_bac' ? 'binh_nguyen_orc' : save.world.zoneId));
     if (z.encounters[0]) return { zoneId: z.id, pos: z.encounters[0].center, label: o.label };
   }
   if (o.type === 'defeatBoss' && o.target) {
