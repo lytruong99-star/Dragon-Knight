@@ -21,14 +21,14 @@ Agent nào kết thúc phiên thì sửa mục **Phiên gần nhất** và **Vi�
 
 ## Phiên gần nhất
 
-**Claude Code: T-001 (DONE) và T-201 (REVIEW).**
+**Claude Code: T-001 (DONE) và T-201 (DONE).**
 
 - **T-001**, nhánh `feature/claude-t001-dual-agent-setup`, đã merge vào `main` ở `f44a7b7`:
   - AGENTS.md là nguồn quy tắc chung;
   - CLAUDE.md và `.agents/rules/dragon-knight.md` trỏ về AGENTS.md;
   - tài liệu `docs/`: AI_TASK_BOARD, DECISIONS, KNOWN_ISSUES, ART_DIRECTION, ASSET_PIPELINE;
   - ảnh concept trong `docs/concept/`.
-- **T-201**, nhánh `feature/claude-t201-rung-hoa-linh`: khu Rừng Hoa Linh chơi được. Chi tiết trong CHANGELOG mục T-201.
+- **T-201**, nhánh `feature/claude-t201-rung-hoa-linh` (`2b6ed2f`), đã merge vào `main`: khu Rừng Hoa Linh chơi được. Chi tiết trong CHANGELOG mục T-201.
   - **Dữ liệu:** zones, layouts, quests, npcs, species, items, skills, nhạc `forest`, VFX `pollen`.
   - **Test logic:** `tests/integration/rung-hoa-linh.test.ts` chơi Q8→Q13 cho cả 4 nghề.
   - **Test giao diện:** `tests/e2e/forest.spec.ts` (ảnh `screenshots/20`, `22`, `23`, `24`; ảnh 21 chỉ có khi gặp quái dọc đường).
@@ -87,7 +87,7 @@ Trong game:
   | `release/v0.1.0` | trỏ tới `9838c65` |
   | `feature/3d-character-overhaul` | báo cáo khảo sát asset, đã gộp vào T-001 |
   | `feature/claude-t001-dual-agent-setup` | T-001, đã merge vào `main` |
-  | `feature/claude-t201-rung-hoa-linh` | T-201, khu Rừng Hoa Linh |
+  | `feature/claude-t201-rung-hoa-linh` | T-201, đã merge vào `main` |
 
 - **Tag `v0.1.0` chưa có trên GitHub (T-002).** Proxy của phiên cloud chặn đẩy tag. Chủ dự án tự chạy trên máy mình:
 
