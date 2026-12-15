@@ -27,7 +27,7 @@ Kiểm thử đã chạy:
   - dán JSON khôi phục bản lưu;
   - không có lỗi trang.
 
-`npm run e2e` (Chromium + SwiftShader) đang chạy lại trên mã này; kết quả sẽ được ghi vào đây khi xong.
+`npm run e2e` trên commit `cf58214` (Chromium headless + SwiftShader, 1180×820): **2/2 qua**, tổng 23,4 phút (vòng chơi 15,3 phút, boss 8,1 phút). Ảnh trong `screenshots/` được chụp từ lần chạy này và nén thành PNG bảng màu.
 
 **Chưa kiểm chứng:** artifact trên Safari hay iPad thật.
 
