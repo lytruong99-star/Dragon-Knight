@@ -556,3 +556,6 @@ p { margin: .35em 0; }
   .slots { grid-template-columns: 1fr; }
   .arena-tiers { grid-template-columns: 1fr; }
 }
+
+/* Hộp dán JSON */
+.paste-json textarea { width: 100%; min-height: 160px; margin: 6px 0 12px; padding: 10px; font: 13px/1.4 ui-monospace, Menlo, monospace; color: var(--ink); background: rgba(0,0,0,.35); border: 1px solid rgba(232,193,112,.4); border-radius: 6px; resize: vertical; -webkit-user-select: text; user-select: text; touch-action: auto; }

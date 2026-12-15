@@ -13,3 +13,4 @@ tools/_shot2.mjs
 tools/_shot3.mjs
 tools/_tour*.mjs
 *.tsbuildinfo
+.artifact-out/

@@ -34,7 +34,7 @@ export function WorldHud() {
   // Phím tắt menu
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement)?.tagName === 'INPUT' || e.repeat) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target as HTMLElement)?.tagName) || e.repeat) return;
       if (e.key === 'Escape') { if (session.ui.dialog) session.closeDialog(); else if (session.ui.panel) session.openPanel(null); else session.openPanel('settings'); return; }
       const m = MENU.find((x) => x.key && e.key.toUpperCase() === x.key);
       if (m) session.openPanel(m.id);

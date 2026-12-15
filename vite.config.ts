@@ -29,6 +29,8 @@ function gameAssets(): Plugin {
 }
 
 export default defineConfig({
+  // Đường dẫn tương đối: bản build chạy được ở gốc tên miền, thư mục con (GitHub Pages) hay trang nhúng.
+  base: './',
   plugins: [react(), gameAssets()],
   resolve: { alias: { '@': path.resolve(__dirname, 'src') } },
   build: {

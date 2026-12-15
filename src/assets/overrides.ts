@@ -2,6 +2,8 @@
  * Điều chỉnh asset do Developer Asset Manager tạo ra — lưu cục bộ (localStorage + IndexedDB cho file GLB tải lên).
  * Renderer đọc các giá trị này khi dựng model; combat engine không bị ảnh hưởng.
  */
+import { idbFactory, safeLocalStorage } from '../platform/env';
+
 export interface AssetOverride {
   /** Hệ số nhân chiều cao chuẩn. */
   scale?: number;
@@ -19,7 +21,7 @@ const listeners = new Set<Listener>();
 
 function read(): Record<string, AssetOverride> {
   try {
-    return JSON.parse(globalThis.localStorage?.getItem(KEY) ?? '{}');
+    return JSON.parse(safeLocalStorage()?.getItem(KEY) ?? '{}');
   } catch {
     return {};
   }
@@ -38,13 +40,13 @@ export function allOverrides() {
 export function setOverride(id: string, o: AssetOverride | null) {
   if (o === null) delete cache[id];
   else cache[id] = o;
-  globalThis.localStorage?.setItem(KEY, JSON.stringify(cache));
+  safeLocalStorage()?.setItem(KEY, JSON.stringify(cache));
   listeners.forEach((l) => l());
 }
 
 export function replaceAllOverrides(all: Record<string, AssetOverride>) {
   cache = { ...all };
-  globalThis.localStorage?.setItem(KEY, JSON.stringify(cache));
+  safeLocalStorage()?.setItem(KEY, JSON.stringify(cache));
   listeners.forEach((l) => l());
 }
 
@@ -57,7 +59,9 @@ export function onOverridesChange(l: Listener) {
 const DB_NAME = 'tllv-assets';
 function idb(): Promise<IDBDatabase> {
   return new Promise((res, rej) => {
-    const r = indexedDB.open(DB_NAME, 1);
+    const f = idbFactory();
+    if (!f) return rej(new Error('IndexedDB không dùng được trong môi trường này'));
+    const r = f.open(DB_NAME, 1);
     r.onupgradeneeded = () => r.result.createObjectStore('files');
     r.onsuccess = () => res(r.result);
     r.onerror = () => rej(r.error);

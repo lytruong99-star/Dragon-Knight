@@ -1,11 +1,12 @@
 /** Lưu/tải ghi đè dữ liệu của Game Data Editor (localStorage). Áp dụng khi khởi động. */
 import { applyDataOverrides, buildDb, type DataOverrides, type ValidationIssue } from './index';
+import { safeLocalStorage } from '../platform/env';
 
 const KEY = 'tllv.dataOverrides.v1';
 
 export function loadDataOverrides(): DataOverrides {
   try {
-    return JSON.parse(globalThis.localStorage?.getItem(KEY) ?? '{}');
+    return JSON.parse(safeLocalStorage()?.getItem(KEY) ?? '{}');
   } catch {
     return {};
   }
@@ -16,12 +17,12 @@ export function saveDataOverrides(o: DataOverrides): ValidationIssue[] {
   const test = buildDb(o);
   if (test.issues.length) return test.issues;
   applyDataOverrides(o);
-  globalThis.localStorage?.setItem(KEY, JSON.stringify(o));
+  safeLocalStorage()?.setItem(KEY, JSON.stringify(o));
   return [];
 }
 
 export function clearDataOverrides() {
-  globalThis.localStorage?.removeItem(KEY);
+  safeLocalStorage()?.removeItem(KEY);
   applyDataOverrides({});
 }
 

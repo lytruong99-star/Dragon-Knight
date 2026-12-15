@@ -2,9 +2,10 @@ import { useRef, useState } from 'react';
 import { DB } from '../../data';
 import { zoneAccess } from '../../world/zones';
 import { SLOT_COUNT } from '../../persistence/save';
-import { Btn, Confirm, Panel, useGame, useNow } from '../common';
+import { Btn, Confirm, Panel, PasteJson, ShowText, useGame, useNow } from '../common';
 import { Credits } from '../screens/Credits';
 import { offlineSupported, precacheAllAssets, type PrecacheProgress } from '../../platform/pwa';
+import { exportText, inEmbeddedFrame } from '../../platform/env';
 
 const MAP_POS: Record<string, [number, number]> = {
   thanh_gio_bac: [500, 250], binh_nguyen_orc: [470, 430], rung_hoa_linh: [230, 370], thung_lung_thanh_quang: [250, 150],
@@ -93,7 +94,7 @@ function OfflineSection() {
             {p && <span className="small">{p.finished ? `Xong: ${p.done}/${p.total} file${p.failed ? `, lỗi ${p.failed}` : ''}` : `Đang tải ${p.done + p.failed}/${p.total}…`}</span>}
           </div>
         </>
-      ) : <p className="muted small">Chế độ offline (service worker) chỉ hoạt động ở bản build production, không có ở chế độ dev.</p>}
+      ) : <p className="muted small">{inEmbeddedFrame() ? 'Trang đang chạy trong khung nhúng (vd. artifact trên claude.ai), nơi trình duyệt không cho dùng service worker nên không tải sẵn để chơi offline được. Mở bản build trên trang web riêng để dùng tính năng này.' : 'Chế độ offline (service worker) chỉ hoạt động ở bản build production, không có ở chế độ dev.'}</p>}
       {err && <p className="bad small">{err}</p>}
     </section>
   );
@@ -109,16 +110,14 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
   const [importAsk, setImportAsk] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const stats = s.engine?.stats;
+  const [paste, setPaste] = useState(false);
+  const [shown, setShown] = useState<string | null>(null);
   const download = () => {
     const json = s.exportSave();
     if (!json) return;
-    const blob = new Blob([json], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `tan-lua-long-vuc_${save.player.name}_lv${save.player.level}_${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    s.toast('Đã xuất bản lưu JSON', 'good');
+    exportText(`tan-lua-long-vuc_${save.player.name}_lv${save.player.level}_${new Date().toISOString().slice(0, 10)}.json`, json)
+      .then((how) => (how === 'declined' ? s.toast('Đã huỷ lưu file', 'info') : s.toast(how === 'copied' ? 'Đã sao chép bản lưu JSON vào bộ nhớ tạm (trang nhúng không cho tải file). Hãy dán vào Ghi chú hoặc tệp để giữ lại.' : 'Đã xuất bản lưu JSON', 'good', 6000)))
+      .catch(() => setShown(json)); // không tải file, không ghi clipboard được ⇒ hiện để tự sao chép
   };
   return (
     <Panel title="Cài Đặt" icon="settings" onClose={onClose} wide>
@@ -153,6 +152,7 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
             <Btn onClick={() => void s.saveNow().then(() => s.toast('Đã lưu', 'good'))}>Lưu ngay</Btn>
             <Btn onClick={download}>Xuất JSON</Btn>
             <Btn kind="ghost" onClick={() => fileRef.current?.click()}>Nhập JSON…</Btn>
+            <Btn kind="ghost" onClick={() => setPaste(true)}>Dán JSON…</Btn>
             <Btn kind="ghost" onClick={() => setToTitle(true)}>Về màn hình chính</Btn>
           </div>
           <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (f) setImportAsk(await f.text()); e.target.value = ''; }} />
@@ -168,6 +168,8 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
         </section>
       </div>
       {credits && <Credits onClose={() => setCredits(false)} />}
+      {shown && <ShowText title="Trình duyệt chặn tải file và sao chép tự động ở trang này. Hãy chọn toàn bộ nội dung dưới đây, sao chép và lưu lại (Ghi chú, tệp…). Dùng Dán JSON để khôi phục." text={shown} onClose={() => setShown(null)} />}
+      {paste && <PasteJson title="Dán bản lưu JSON (đã sao chép bằng Xuất JSON)" onClose={() => setPaste(false)} onSubmit={(t) => { setPaste(false); setImportAsk(t); }} />}
       {toTitle && <Confirm text="Lưu và trở về màn hình chính?" onNo={() => setToTitle(false)} onYes={() => { setToTitle(false); void s.toTitle(); }} />}
       {importAsk && (
         <div className="modal-wrap"><div className="modal ornate">

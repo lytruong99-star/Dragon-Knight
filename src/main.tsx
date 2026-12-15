@@ -8,8 +8,10 @@ import '@fontsource/cormorant-garamond/vietnamese-700.css';
 import '@fontsource/cormorant-garamond/latin-700.css';
 import './ui/styles.css';
 import { registerServiceWorker } from './platform/pwa';
+import { initHostCapabilities } from './platform/env';
 
 registerServiceWorker();
+initHostCapabilities();
 
 const params = new URLSearchParams(location.search);
 const root = document.getElementById('root')!;

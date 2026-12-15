@@ -11,6 +11,7 @@ import { loadDataOverrides, saveDataOverrides, clearDataOverrides } from '../../
 import { getManifest, loadManifest, type AssetEntry } from '../../assets/manifest';
 import { allOverrides, getOverride, putUpload, replaceAllOverrides, setOverride, type AssetOverride } from '../../assets/overrides';
 import { instantiate, invalidateAsset } from '../../assets/loader';
+import { exportText } from '../../platform/env';
 import { FollowCamera } from '../../rendering/camera';
 import { Btn, Empty, Panel, Tabs, useGame } from '../common';
 
@@ -117,11 +118,9 @@ function AssetManager() {
     s.toast('Đã lưu điều chỉnh — áp dụng khi cảnh được tải lại (đổi khu vực)', 'good');
   };
   const exportCfg = () => {
-    const blob = new Blob([JSON.stringify({ format: 'tllv-asset-overrides', overrides: allOverrides() }, null, 1)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'asset-overrides.json';
-    a.click();
+    exportText('asset-overrides.json', JSON.stringify({ format: 'tllv-asset-overrides', overrides: allOverrides() }, null, 1))
+      .then((how) => s.toast(how === 'declined' ? 'Đã huỷ lưu file' : how === 'copied' ? 'Đã sao chép cấu hình asset vào bộ nhớ tạm' : 'Đã xuất asset-overrides.json', how === 'declined' ? 'info' : 'good'))
+      .catch((e: Error) => s.toast(`Không xuất được: ${e.message}`, 'bad'));
   };
   return (
     <div className="split dev-split">
@@ -252,11 +251,9 @@ function DataEditor() {
     s.afterChange();
   };
   const exportAll = () => {
-    const blob = new Blob([JSON.stringify({ format: 'tllv-data-overrides', overrides }, null, 1)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'data-overrides.json';
-    a.click();
+    exportText('data-overrides.json', JSON.stringify({ format: 'tllv-data-overrides', overrides }, null, 1))
+      .then((how) => s.toast(how === 'declined' ? 'Đã huỷ lưu file' : how === 'copied' ? 'Đã sao chép dữ liệu ghi đè vào bộ nhớ tạm' : 'Đã xuất data-overrides.json', how === 'declined' ? 'info' : 'good'))
+      .catch((e: Error) => s.toast(`Không xuất được: ${e.message}`, 'bad'));
   };
   return (
     <div className="split dev-split">

@@ -19,7 +19,8 @@ import type { EquipSlot } from '../data/schema';
 import { activeEmblem, canActivate, upgradeEmblem } from '../emblems/emblems';
 import { autoArrange, setFormation } from '../formation/formation';
 import { accept, abandon, npcQuests, onQuestEvent, questNavTarget, questState, resetDailyIfNeeded, talkTo, turnIn, type QuestRewardResult } from '../quests/quests';
-import { exportJson, IdbBackend, importJson, MemoryBackend, newGame, SaveManager, type NewGameOptions, type SlotMeta } from '../persistence/save';
+import { exportJson, IdbBackend, importJson, MemoryBackend, newGame, ProbedBackend, SaveManager, type NewGameOptions, type SlotMeta } from '../persistence/save';
+import { idbFactory } from '../platform/env';
 import type { SaveData, Settings } from '../persistence/schema';
 import { bossReady, canStartBattle, CITY_ZONE, travel, zoneAccess } from '../world/zones';
 import { Engine } from '../rendering/engine';
@@ -93,8 +94,18 @@ export class GameSession {
   private pendingTravel: string | null = null;
 
   constructor(memoryOnly = false) {
-    this.manager = new SaveManager(memoryOnly || typeof indexedDB === 'undefined' ? new MemoryBackend() : new IdbBackend());
-    if (memoryOnly || typeof indexedDB === 'undefined') this.ui.storageWarning = 'Trình duyệt không hỗ trợ IndexedDB — tiến trình chỉ lưu tạm trong phiên này. Hãy dùng Xuất JSON để sao lưu.';
+    const factory = memoryOnly ? null : idbFactory();
+    const warn = 'Trình duyệt không cho lưu dữ liệu ở đây (không có IndexedDB) — tiến trình chỉ giữ trong phiên này và mất khi tải lại trang. Hãy dùng Cài đặt → Xuất JSON để sao lưu, rồi Nhập/Dán JSON để chơi tiếp.';
+    if (!factory) {
+      this.manager = new SaveManager(new MemoryBackend());
+      this.ui.storageWarning = warn;
+    } else {
+      this.manager = new SaveManager(new ProbedBackend(new IdbBackend(factory), (e) => {
+        console.warn('[save] IndexedDB không dùng được, chuyển sang bộ nhớ tạm', e);
+        this.ui.storageWarning = warn;
+        this.bump();
+      }));
+    }
   }
 
   // ------------------------------------------------------------------ Kho trạng thái cho React

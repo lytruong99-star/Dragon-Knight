@@ -182,6 +182,36 @@ export function Empty({ children }: { children: ReactNode }) {
   return <div className="empty">{children}</div>;
 }
 
+/** Hộp dán nội dung JSON (dùng khi không tiện chọn file, vd. sau khi "Xuất JSON" đã sao chép vào bộ nhớ tạm). */
+export function PasteJson({ title, onSubmit, onClose }: { title: string; onSubmit: (text: string) => void; onClose: () => void }) {
+  const [text, setText] = useState('');
+  return (
+    <div className="modal-wrap">
+      <div className="modal ornate paste-json">
+        <p>{title}</p>
+        <textarea value={text} onChange={(e) => setText(e.target.value)} placeholder="Dán nội dung JSON vào đây" spellCheck={false} autoFocus />
+        <div className="row gap end">
+          <Btn kind="ghost" onClick={onClose}>Huỷ</Btn>
+          <Btn kind="primary" disabled={!text.trim()} onClick={() => onSubmit(text)}>Nhập</Btn>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Hiện văn bản để người chơi tự chọn và sao chép (phương án cuối khi không tải file và không ghi clipboard được). */
+export function ShowText({ title, text, onClose }: { title: string; text: string; onClose: () => void }) {
+  return (
+    <div className="modal-wrap">
+      <div className="modal ornate paste-json">
+        <p>{title}</p>
+        <textarea readOnly value={text} onFocus={(e) => e.currentTarget.select()} autoFocus spellCheck={false} />
+        <div className="row gap end"><Btn kind="primary" onClick={onClose}>Đóng</Btn></div>
+      </div>
+    </div>
+  );
+}
+
 export function Confirm({ text, onYes, onNo, yes = 'Đồng ý', no = 'Huỷ' }: { text: ReactNode; onYes: () => void; onNo: () => void; yes?: string; no?: string }) {
   return (
     <div className="modal-wrap">

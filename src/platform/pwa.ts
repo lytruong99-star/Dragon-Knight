@@ -1,16 +1,28 @@
+import { inEmbeddedFrame } from './env';
+
 /**
  * Đăng ký service worker (chỉ bản build production) và tải sẵn tài nguyên cho chơi offline.
  * Ở chế độ dev không đăng ký để tránh bộ nhớ đệm che mất thay đổi mã.
  */
 export function registerServiceWorker(): void {
-  if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return;
+  if (!offlineSupported()) return;
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch((e) => console.warn('[pwa] không đăng ký được service worker', e));
+    try {
+      navigator.serviceWorker.register('./sw.js').catch((e) => console.warn('[pwa] không đăng ký được service worker', e));
+    } catch (e) {
+      console.warn('[pwa] service worker bị chặn trong môi trường này', e);
+    }
   });
 }
 
+/** Chỉ bản build production, ngoài khung nhúng (sandbox cấm service worker), và trình duyệt cho phép. */
 export function offlineSupported(): boolean {
-  return import.meta.env.PROD && 'serviceWorker' in navigator && 'caches' in window;
+  if (!import.meta.env.PROD || inEmbeddedFrame()) return false;
+  try {
+    return 'serviceWorker' in navigator && !!navigator.serviceWorker && 'caches' in window;
+  } catch {
+    return false;
+  }
 }
 
 export interface PrecacheProgress { done: number; failed: number; total: number; finished: boolean }

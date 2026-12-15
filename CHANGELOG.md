@@ -1,5 +1,36 @@
 # Changelog
 
+## Chưa phát hành — chạy được trong khung nhúng (artifact claude.ai)
+
+Mục tiêu: game chạy được khi bị nhúng trong iframe sandbox (origin `null`), nơi IndexedDB, localStorage, service worker và tải file có thể bị chặn. Không thêm tính năng gameplay.
+
+- `vite.config.ts`: `base: './'`, để bản build chạy được dưới bất kỳ đường dẫn nào.
+- `src/platform/env.ts` (mới):
+  - phát hiện khung nhúng;
+  - truy cập localStorage và IndexedDB an toàn: trả `null` thay vì ném lỗi;
+  - `exportText()` lưu file theo thứ tự ưu tiên: thẻ `<a download>` khi chạy độc lập → API `downloads` của trang chứa (nếu có) → clipboard.
+- **Lưu game:** `ProbedBackend` thử IndexedDB một lần. Nếu bị từ chối, game chuyển sang bộ nhớ tạm và hiện cảnh báo rõ ràng ở màn hình tiêu đề: tiến trình mất khi tải lại trang, hãy dùng Xuất JSON.
+- **Nhập bản lưu bằng cách dán JSON:** có ở màn hình tiêu đề ("Dán bản lưu") và trong Cài đặt ("Dán JSON…"). Khi không lưu file hay chép vào clipboard được, game hiện hộp văn bản để người chơi tự chép.
+- **PWA:** không đăng ký service worker khi chạy trong khung nhúng. Cài đặt ghi rõ chế độ offline không khả dụng ở đó.
+- **Loader:** chấp nhận `file` là URL tuyệt đối (`/_blob/…`, `https:`…), dùng cho kho asset của artifact.
+- **HUD:** phím tắt bỏ qua khi đang gõ trong ô nhập liệu.
+- `scripts/artifact-bundle.mjs` (mới): đóng gói bản build để đăng artifact. Script bỏ các file `.glb` và trỏ manifest tới URL `/_blob/` đã tải lên, ghép theo sha256.
+
+Kiểm thử đã chạy:
+- `tsc -b` sạch.
+- `npm test` 36/36.
+- `npm run assets:validate` 0 lỗi.
+- Bản build lại trùng từng byte với bản đã đăng.
+- Script thủ công trong iframe `sandbox="allow-scripts"` (Chromium + SwiftShader):
+  - IndexedDB bị từ chối → hiện cảnh báo, chơi tiếp bằng bộ nhớ tạm;
+  - vào được Thành Gió Bắc với model tải qua URL `/_blob/`: 48 lượt tải, không thiếu file;
+  - dán JSON khôi phục bản lưu;
+  - không có lỗi trang.
+
+`npm run e2e` (Chromium + SwiftShader) đang chạy lại trên mã này; kết quả sẽ được ghi vào đây khi xong.
+
+**Chưa kiểm chứng:** artifact trên Safari hay iPad thật.
+
 ## v0.1.0 — Vertical Slice (2026-12-15)
 
 ### Có gì

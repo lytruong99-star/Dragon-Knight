@@ -157,6 +157,25 @@ export class MemoryBackend implements SaveBackend {
   async keys() { return [...this.m.keys()]; }
 }
 
+/**
+ * Dùng `primary` (IndexedDB) nếu mở được. Lần truy cập đầu tiên thăm dò bằng keys(): nếu thất bại
+ * (vd. khung nhúng sandbox cấm IndexedDB) thì chuyển hẳn sang bộ nhớ tạm và gọi `onFallback` để báo
+ * người chơi. Lỗi xảy ra SAU khi thăm dò thành công vẫn được ném ra bình thường, không âm thầm đổi kho.
+ */
+export class ProbedBackend implements SaveBackend {
+  private chosen: Promise<SaveBackend>;
+  constructor(primary: SaveBackend, onFallback: (err: unknown) => void) {
+    this.chosen = primary.keys().then(
+      () => primary,
+      (err) => { onFallback(err); return new MemoryBackend(); },
+    );
+  }
+  async get(k: string) { return (await this.chosen).get(k); }
+  async put(k: string, v: unknown) { return (await this.chosen).put(k, v); }
+  async del(k: string) { return (await this.chosen).del(k); }
+  async keys() { return (await this.chosen).keys(); }
+}
+
 export const SLOT_COUNT = 3;
 
 /**

@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { DB } from '../../data';
-import { Btn, Confirm, fmtTime, useGame } from '../common';
+import { Btn, Confirm, fmtTime, PasteJson, useGame } from '../common';
 import { SLOT_COUNT } from '../../persistence/save';
 import { Credits } from './Credits';
 
@@ -10,6 +10,7 @@ export function TitleScreen() {
   const [credits, setCredits] = useState(false);
   const importSlot = useRef(1);
   const fileRef = useRef<HTMLInputElement>(null);
+  const [paste, setPaste] = useState(false);
   const firstFree = s.slots.findIndex((x) => !x) + 1;
   return (
     <div className="title-screen">
@@ -54,6 +55,7 @@ export function TitleScreen() {
         <div className="row gap center">
           {firstFree > 0 && <Btn kind="primary" onClick={() => { s.ui.panelArg = firstFree; s.openCreate(); }}>Hành Trình Mới</Btn>}
           <Btn kind="ghost" onClick={() => { importSlot.current = firstFree > 0 ? firstFree : 1; fileRef.current?.click(); }}>Nhập bản lưu (JSON)</Btn>
+          <Btn kind="ghost" onClick={() => { importSlot.current = firstFree > 0 ? firstFree : 1; setPaste(true); }}>Dán bản lưu</Btn>
           <Btn kind="ghost" onClick={() => setCredits(true)}>Giấy phép & Ghi công</Btn>
         </div>
         {s.ui.storageWarning && <p className="warn">{s.ui.storageWarning}</p>}
@@ -66,6 +68,7 @@ export function TitleScreen() {
       </div>
       {confirmDel && <Confirm text={`Xoá slot ${confirmDel}? Bản sao lưu cuối cùng vẫn được giữ để khôi phục.`} yes="Xoá" onYes={() => { void s.deleteSlot(confirmDel); setConfirmDel(null); }} onNo={() => setConfirmDel(null)} />}
       {credits && <Credits onClose={() => setCredits(false)} />}
+      {paste && <PasteJson title={`Dán bản lưu JSON vào slot ${importSlot.current}`} onClose={() => setPaste(false)} onSubmit={(t) => { setPaste(false); void s.importSave(t, importSlot.current); }} />}
     </div>
   );
 }

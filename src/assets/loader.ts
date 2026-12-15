@@ -31,6 +31,8 @@ async function resolveUrl(id: string): Promise<string> {
   } else if (ov.replace) return assetBase() + ov.replace;
   const e = assetEntry(id);
   if (!e) throw new Error(`Asset "${id}" không có trong manifest`);
+  // Đường dẫn tuyệt đối (vd. "/_blob/<id>" khi chạy dưới dạng artifact) dùng nguyên; đường dẫn tương đối nối với base.
+  if (/^([a-z][a-z0-9+.-]*:|\/)/i.test(e.file)) return e.file;
   return assetBase() + e.file + `?v=${e.version}`;
 }
 
