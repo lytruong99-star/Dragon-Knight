@@ -33,6 +33,6 @@ Phạm vi file chỉ là dự kiến. Muốn sửa ngoài phạm vi thì ghi th�
 | T-309 | Thay model tạm của boss và loài: flower_fairy, crystal_golem, desert_spider, mummy_king, medusa | Antigravity | — | — | `assets/`, `src/data/species.ts` | TODO | |
 | T-310 | Model cho 3 thú cưỡi chưa mở bán: tiger, snowbear, holy_dragon | Antigravity | — | — | `assets/mounts/`, `src/data/mounts.ts` | TODO | |
 | T-401 | Màn hình báo lỗi khi không có WebGL (thay cho màn hình tối) | Antigravity | — | — | `src/main.tsx`, `src/ui/App.tsx`, `src/rendering/engine.ts` | TODO | |
-| T-402 | Làm mờ vật che giữa camera và nhân vật | Antigravity | — | — | `src/rendering/camera.ts`, `world-view.ts` | TODO | |
+| T-402 | Làm mờ vật che giữa camera và nhân vật | Antigravity | Antigravity | `feature/antigravity-t402-camera-occlusion` | `src/rendering/camera.ts`, `src/rendering/world-view.ts`, `tests/unit/camera-occlusion.test.ts` | DOING | |
 | T-501 | Đo trên iPad Air M3 Safari thật: FPS, bộ nhớ, thời gian tải, cảm ứng, PWA | Chủ dự án hoặc agent có thiết bị | — | — | `CHANGELOG.md`, `docs/KNOWN_ISSUES.md` | TODO | Không công bố số đo khi chưa đo |
 | T-502 | LOD, gộp draw call, nén texture KTX2 | Antigravity | — | — | `src/rendering/`, `scripts/import-assets.mjs` | TODO | |
