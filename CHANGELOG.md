@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.1.0 — Vertical Slice (2026-12-14)
+## v0.1.0 — Vertical Slice (2026-12-15)
 
 ### Có gì
 
@@ -44,7 +44,7 @@
 | `npm test` | **36/36 xanh**, gồm Vertical Slice cho 4 nghề | Vitest 2.1.9, Node |
 | `npm run assets:validate` | 113 tài nguyên, 15,6 MB, 0 lỗi | Node |
 | `npx vite build` | thành công | Vite 5 |
-| E2E `full-loop.spec.ts` + `boss.spec.ts` (chạy chung) | **2/2 qua** (28,3 phút: vòng chơi 18,6 phút, boss 9,6 phút) | Chromium headless + SwiftShader, 1180×820 |
+| `npm run e2e` (`full-loop.spec.ts` + `boss.spec.ts`) | **2/2 qua** (26,7 phút: vòng chơi 17,5 phút, boss 9,1 phút) trên mã của bản phát hành | Chromium headless + SwiftShader, 1180×820 |
 | PWA (script thủ công `tools/_tour_pwa*.mjs`, không commit) | service worker đăng ký được; tải lại khi offline vẫn vào màn hình tiêu đề; nút "Tải toàn bộ tài nguyên" lưu 114/114 file | `vite preview` + Chromium |
 
 Bài E2E vòng chơi thao tác hoàn toàn qua UI và đã kiểm:

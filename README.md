@@ -62,7 +62,7 @@ Kết quả đã chạy thật ở phiên bản này nằm trong [CHANGELOG.md](
 
 **Giới hạn của kiểm thử:**
 - E2E chạy trên Chromium headless với WebGL giả lập bằng phần mềm (SwiftShader), không phải Safari và không phải iPad.
-- Số FPS hiển thị trong Cài đặt là số đo thực trên thiết bị đang chạy. Trong môi trường SwiftShader đo được khoảng 20 FPS, nhưng con số này **không đại diện** cho iPad.
+- Số FPS hiển thị trong Cài đặt là số đo thực trên thiết bị đang chạy. Trong môi trường SwiftShader, một số cảnh đo được khoảng 20 FPS. Ở Bình Nguyên Orc chậm hơn nhiều, khoảng 2 FPS (ước tính từ tốc độ di chuyển, xem CHANGELOG). Các con số này **không đại diện** cho iPad.
 - Chưa có số đo nào trên iPad Air M3.
 
 Ảnh chụp màn hình của lần chạy E2E nằm trong [`screenshots/`](screenshots).
