@@ -14,10 +14,12 @@ Danh sách chi tiết từng file (nguồn, tác giả, giấy phép, sha256) n�
 | Quaternius Animal Pack Vol.2 / Animals Pack | Quaternius | CC0-1.0 | https://github.com/beep2bleep/FreeAssetsByKenneyNLandQuaternius | 4 |
 | Quaternius Monster Pack (bản miễn phí trên Patreon, 2018–2019) | Quaternius | CC0-1.0 | https://github.com/beep2bleep/FreeAssetsByKenneyNLandQuaternius | 2 |
 | Free Animated Dragons | vinish.dev | **CC-BY-4.0** | https://vinish.dev/free-3d-models/dragons | 4 |
+| Dragon Knight T-311 HF Asset Factory (Trial — `hero_warrior_m`) | Dragon Knight project / `microsoft/TRELLIS.2-4B` via `suvadityamuk/trellis2-cuda` | **MIT** | https://huggingface.co/microsoft/TRELLIS.2-4B | 1 |
 
-**Ghi công bắt buộc (CC BY 4.0):**
+**Ghi công bắt buộc (CC BY 4.0 & MIT):**
 
 > Dragon models by vinish.dev (https://vinish.dev/free-3d-models/dragons), licensed under CC BY 4.0.
+> `hero_warrior_m` generated with microsoft/TRELLIS.2-4B (MIT License, https://huggingface.co/microsoft/TRELLIS.2-4B) via suvadityamuk/trellis2-cuda (Apache-2.0, https://github.com/suvadityamuk/trellis2-cuda); rigged and retargeted from KayKit Rig_Medium (CC0-1.0).
 
 Ghi công này cũng hiển thị trong game, ở màn hình tiêu đề và trong Cài đặt → "Giấy phép & Ghi công".
 

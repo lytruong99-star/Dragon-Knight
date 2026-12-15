@@ -9,6 +9,11 @@ from urllib.error import HTTPError, URLError
 
 SPACES = {
     "trellis2": "https://microsoft-trellis-2.hf.space",
+    "trellis2_cpuai": "https://cpuai-trellis-2.hf.space",
+    "trellis2_cuda": "https://suvadityamuk-trellis2-cuda.hf.space",
+    "trellis_community": "https://trellis-community-trellis.hf.space",
+    "trellis_flux": "https://gokaygokay-flux-trellis.hf.space",
+    "trellis_yonnel": "https://yonnel-text-to-3d-flux-trellis.hf.space",
     "sf3d": "https://stabilityai-stable-fast-3d.hf.space",
     "triposr": "https://stabilityai-triposr.hf.space",
 }

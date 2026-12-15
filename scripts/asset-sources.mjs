@@ -11,6 +11,7 @@ const MIRROR = '_vendor/a2315758011_game-assets/packs';
 export const LICENSES = {
   CC0: { license: 'CC0-1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/' },
   CCBY4: { license: 'CC-BY-4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/' },
+  MIT: { license: 'MIT', licenseUrl: 'https://opensource.org/license/mit' },
 };
 
 const kaykitAdv = {
@@ -80,6 +81,19 @@ export const SOURCES = [
   { id: 'char_rogue_hooded', category: 'characters', src: `${KAYKIT_ADV}/Characters/gltf/Rogue_Hooded.glb`, ...kaykitAdv, tags: ['ranger', 'male'], stripAnimations: true, animLibrary: 'anim_kaykit_rig_medium' },
   { id: 'char_rogue', category: 'characters', src: `${KAYKIT_ADV}/Characters/gltf/Rogue.glb`, ...kaykitAdv, tags: ['ranger', 'female'], stripAnimations: true, animLibrary: 'anim_kaykit_rig_medium' },
   { id: 'char_barbarian', category: 'npc', src: `${KAYKIT_ADV}/Characters/gltf/Barbarian.glb`, ...kaykitAdv, tags: ['npc', 'blacksmith'], stripAnimations: true, animLibrary: 'anim_kaykit_rig_medium' },
+  // Model thử nghiệm T-311 (chưa thay thế char_knight mặc định khi chưa duyệt đồ họa)
+  {
+    id: 'hero_warrior_m',
+    category: 'characters',
+    src: 'hero_warrior_m_processed.glb',
+    author: 'Dragon Knight project (generated with microsoft/TRELLIS.2-4B via suvadityamuk/trellis2-cuda; processed & rigged in Blender)',
+    pack: 'Dragon Knight T-311 HF Asset Factory (Trial)',
+    sourceUrl: 'https://huggingface.co/microsoft/TRELLIS.2-4B',
+    mirror: 'https://huggingface.co/spaces/suvadityamuk/trellis2-cuda (CUDA C++ port Apache-2.0: https://github.com/suvadityamuk/trellis2-cuda; raw sha256: 6929639fbf8a8dfbe6b5f33076108cedd186223205a9d45292b794a59beed4d4)',
+    attribution: 'Generated with microsoft/TRELLIS.2-4B (MIT License, https://huggingface.co/microsoft/TRELLIS.2-4B) via suvadityamuk/trellis2-cuda (Apache-2.0, https://github.com/suvadityamuk/trellis2-cuda); rigged and retargeted from KayKit Rig_Medium (CC0-1.0).',
+    ...LICENSES.MIT,
+    tags: ['warrior', 'male', 't311', 'trial'],
+  },
   // Thư viện animation dùng chung cho mọi nhân vật KayKit (cùng bộ xương Rig_Medium, 95 clip)
   { id: 'anim_kaykit_rig_medium', category: 'animations', src: `${KAYKIT_SKEL}/Characters/gltf/Skeleton_Warrior.glb`, ...kaykitSkel, tags: ['animation-library', 'rig_medium'], stripMeshes: true },
   // ---------- Vũ khí (mô hình rời để làm icon / gắn tay) ----------

@@ -26,6 +26,8 @@ if (params.get('harness') === 'battle') {
   import('./dev/harness').then((m) => m.runBattleHarness(root)).catch(showFatalFallback);
 } else if (params.get('harness') === 'world') {
   import('./dev/harness').then((m) => m.runWorldHarness(root, params.get('zone') ?? 'thanh_gio_bac')).catch(showFatalFallback);
+} else if (params.get('harness') === 'preview') {
+  import('./dev/harness').then((m) => m.runPreviewHarness(root)).catch(showFatalFallback);
 } else {
   Promise.all([import('./data/overrides-store'), import('./ui/boot')]).then(([o, m]) => {
     o.applyStoredDataOverrides();

@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const MANIFEST = path.join(ROOT, 'assets', 'manifest.json');
-const ALLOWED = new Set(['CC0-1.0', 'CC-BY-4.0']);
+const ALLOWED = new Set(['CC0-1.0', 'CC-BY-4.0', 'MIT']);
 const errors = [];
 const warns = [];
 const m = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
@@ -22,7 +22,7 @@ for (const a of m.assets) {
   if (ids.has(a.id)) errors.push(`${tag}: id trùng`);
   ids.add(a.id);
   if (!ALLOWED.has(a.license)) errors.push(`${tag}: giấy phép "${a.license}" không nằm trong danh sách cho phép`);
-  if (a.license === 'CC-BY-4.0' && !a.attribution) errors.push(`${tag}: CC-BY-4.0 nhưng thiếu dòng ghi công (attribution)`);
+  if ((a.license === 'CC-BY-4.0' || a.license === 'MIT') && !a.attribution) errors.push(`${tag}: ${a.license} nhưng thiếu dòng ghi công (attribution)`);
   const f = path.join(ROOT, a.file);
   files.add(path.normalize(f));
   if (!fs.existsSync(f)) { errors.push(`${tag}: không tìm thấy ${a.file}`); continue; }

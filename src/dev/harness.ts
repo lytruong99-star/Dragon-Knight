@@ -29,12 +29,67 @@ export async function runWorldHarness(root: HTMLElement, zoneId: string) {
   });
   engine.setView(view);
   engine.start();
-  const cls = new URLSearchParams(location.search).get('class') ?? 'warrior';
+  const q = new URLSearchParams(location.search);
+  const cls = q.get('class') ?? 'warrior';
   const c = DB.classes.get(cls as 'warrior');
-  await view.load({ modelId: c.models.male, classId: c.id, loadout: c.loadout, capeColor: c.color, armorColor: '#ffffff', costume: new URLSearchParams(location.search).get('costume') ?? undefined }, zone.spawn, 'high');
+  await view.load({ modelId: q.get('model') ?? c.models.male, classId: c.id, loadout: c.loadout, capeColor: c.color, armorColor: '#ffffff', costume: q.get('costume') ?? undefined }, zone.spawn, 'high');
+  if (q.has('yaw')) view.cam.yaw = Number(q.get('yaw'));
+  if (q.has('pitch')) view.cam.pitch = Number(q.get('pitch'));
+  if (q.has('dist')) view.cam.distance = Number(q.get('dist'));
+  view.cam.snap();
   (window as unknown as Record<string, unknown>).__view = view;
   (window as unknown as Record<string, unknown>).__engine = engine;
   setInterval(() => ((root.querySelector('#hx') as HTMLElement).textContent = JSON.stringify(engine.stats)), 1000);
+}
+
+/** Kiểm thử bàn xoay model: /?harness=preview&model=hero_warrior_m&class=warrior&yaw=0&anim=idle */
+export async function runPreviewHarness(root: HTMLElement) {
+  const [{ PreviewView }, { heroAppearance }, { newGame }] = await Promise.all([
+    import('../rendering/preview-view'), import('../characters/hero'), import('../persistence/save'),
+  ]);
+  const q = new URLSearchParams(location.search);
+  const cls = (q.get('class') ?? 'warrior') as 'warrior';
+  const c = DB.classes.get(cls);
+  const save = newGame({ name: 'Kiểm thử', classId: c.id, gender: 'male', seed: 1 });
+  const look = { ...heroAppearance(save), modelId: q.get('model') ?? c.models.male };
+  root.innerHTML = '<div class="stage"><canvas></canvas></div><div id="hx" style="position:fixed;left:8px;bottom:8px;color:#fff;font:12px monospace;z-index:9"></div>';
+  const canvas = root.querySelector('canvas')!;
+  let engine: Engine;
+  try {
+    engine = new Engine(canvas);
+  } catch (e) {
+    renderHarnessWebglError(root, e);
+    return;
+  }
+  const view = new PreviewView(canvas);
+  engine.setView(view);
+  await view.setHero(look);
+  if (q.has('yaw')) {
+    view.spin = 0;
+    view.cam.yaw = Number(q.get('yaw'));
+  }
+  if (q.has('pitch')) view.cam.pitch = Number(q.get('pitch'));
+  if (q.has('dist')) view.cam.distance = Number(q.get('dist'));
+  view.cam.snap();
+
+  const anim = q.get('anim') as import('../rendering/actor').AnimRole | null;
+  if (anim && anim !== 'idle') view.play(anim);
+
+  const freezeAt = q.get('t');
+  if (freezeAt !== null) {
+    const t = Math.max(0, Number(freezeAt) || 0);
+    view.fx.update(1.5);
+    // Tách bước nhỏ để crossfade & mixer cập nhật mượt, sau đó giữ khung hình tĩnh để chụp
+    for (let i = 0; i < 10; i++) view.update(t / 10, 1.5 + (t * i) / 10);
+    view.cam.snap();
+    engine.resize();
+    engine.renderer.render(view.scene, view.camera);
+  } else {
+    engine.start();
+  }
+  (window as unknown as Record<string, unknown>).__view = view;
+  (window as unknown as Record<string, unknown>).__engine = engine;
+  (root.querySelector('#hx') as HTMLElement).textContent = `preview:${look.modelId}:${anim ?? 'idle'}`;
 }
 
 /** /?harness=battle&boss=1 — trận đấu mẫu để kiểm tra dựng hình. */

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "Tàn Lửa Long Vực",
-  "generatedAt": "2026-12-14T15:14:23.098Z",
+  "generatedAt": "2026-12-15T10:49:15.563Z",
   "notes": [
     "Mọi model 3D lấy từ nguồn có giấy phép CC0 hoặc CC-BY-4.0, được tối ưu bằng gltf-transform (dedup, prune, resample, weld, meshopt).",
     "Âm thanh và nhạc nền được tổng hợp thủ tục bằng Web Audio API (src/audio) — không có file âm thanh bên thứ ba.",
@@ -526,6 +526,66 @@
       ],
       "compression": "EXT_meshopt_compression",
       "animLibrary": "anim_kaykit_rig_medium"
+    },
+    {
+      "id": "hero_warrior_m",
+      "category": "characters",
+      "file": "assets/characters/hero_warrior_m.glb",
+      "version": 3,
+      "sourceFile": "hero_warrior_m_processed.glb",
+      "pack": "Dragon Knight T-311 HF Asset Factory (Trial)",
+      "author": "Dragon Knight project (generated with microsoft/TRELLIS.2-4B via suvadityamuk/trellis2-cuda; processed & rigged in Blender)",
+      "license": "MIT",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "https://huggingface.co/microsoft/TRELLIS.2-4B",
+      "mirror": "https://huggingface.co/spaces/suvadityamuk/trellis2-cuda (CUDA C++ port Apache-2.0: https://github.com/suvadityamuk/trellis2-cuda; raw sha256: 6929639fbf8a8dfbe6b5f33076108cedd186223205a9d45292b794a59beed4d4)",
+      "attribution": "Generated with microsoft/TRELLIS.2-4B (MIT License, https://huggingface.co/microsoft/TRELLIS.2-4B) via suvadityamuk/trellis2-cuda (Apache-2.0, https://github.com/suvadityamuk/trellis2-cuda); rigged and retargeted from KayKit Rig_Medium (CC0-1.0).",
+      "tags": [
+        "warrior",
+        "male",
+        "t311",
+        "trial"
+      ],
+      "bytes": 850572,
+      "sourceBytes": 1661848,
+      "sha256": "3509354a3ab22da42f329204fa819b175d46bb48bbb96a1fcef9d66d442bfa9e",
+      "triangles": 15989,
+      "skinned": true,
+      "animations": [
+        "Idle",
+        "Walking_A",
+        "Running_A",
+        "1H_Melee_Attack_Slice_Diagonal",
+        "1H_Melee_Attack_Chop",
+        "Hit_A",
+        "Death_A",
+        "Cheer",
+        "Sit_Chair_Idle",
+        "Block",
+        "Interact"
+      ],
+      "textures": [
+        {
+          "name": "Image_0",
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "name": "Image_1",
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "materials": [
+        "Material_0"
+      ],
+      "compression": "EXT_meshopt_compression"
     },
     {
       "id": "amb_eagle",
