@@ -559,3 +559,17 @@ p { margin: .35em 0; }
 
 /* Hộp dán JSON */
 .paste-json textarea { width: 100%; min-height: 160px; margin: 6px 0 12px; padding: 10px; font: 13px/1.4 ui-monospace, Menlo, monospace; color: var(--ink); background: rgba(0,0,0,.35); border: 1px solid rgba(232,193,112,.4); border-radius: 6px; resize: vertical; -webkit-user-select: text; user-select: text; touch-action: auto; }
+
+/* Màn hình báo lỗi khi không có WebGL */
+.webgl-fallback { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; background: radial-gradient(circle at 50% 25%, #2b1d34 0%, #160f1d 60%, #0d0811 100%); z-index: 40; overflow-y: auto; }
+.webgl-card { width: min(560px, 100%); padding: 28px 30px; text-align: center; }
+.webgl-card .logo { font-size: clamp(26px, 4vw, 36px); color: var(--gold-hi); margin-bottom: 6px; text-shadow: 0 2px 12px rgba(232,193,112,.35); }
+.webgl-card h2 { font-size: 20px; color: #ff9a7a; margin: 4px 0 10px; }
+.webgl-badge { display: inline-block; padding: 3px 10px; margin-bottom: 10px; border-radius: 999px; border: 1px solid rgba(255,154,122,.55); background: rgba(168,56,42,.28); color: #ffc6b5; font-size: 12px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; }
+.webgl-msg { font-size: 15px; line-height: 1.55; color: var(--ink); margin-bottom: 14px; }
+.webgl-tips { text-align: left; background: rgba(0,0,0,.32); border: 1px solid rgba(232,193,112,.25); border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
+.webgl-tips h4 { margin-top: 0; margin-bottom: 6px; }
+.webgl-tips ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; line-height: 1.45; color: var(--ink-dim); }
+.webgl-tips b { color: var(--ink); }
+.webgl-detail { font-family: ui-monospace, Menlo, monospace; background: rgba(0,0,0,.35); border-radius: 6px; padding: 8px 10px; word-break: break-word; margin-top: 10px; }
+.webgl-actions { margin-top: 18px; }
