@@ -189,6 +189,57 @@ const ITEM_GLYPHS: Record<string, { defs: (g: (n: string) => string) => ReactNod
       <path d="M31 20l3 6 7 1-5 4 1 7-6-3-6 3 1-7-5-4 7-1z" fill="#ffd860" />
     </>,
   },
+  spore_dust: {
+    defs: (g) => <>
+      <radialGradient id={g('a')} cx=".5" cy=".5"><stop offset="0" stopColor="#b8ffea" stopOpacity=".85" /><stop offset="1" stopColor="#2ad49c" stopOpacity="0" /></radialGradient>
+      <linearGradient id={g('c')} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#8cffdf" /><stop offset=".55" stopColor="#26b888" /><stop offset="1" stopColor="#0f5c4a" /></linearGradient>
+      <linearGradient id={g('s')} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#eef7e8" /><stop offset="1" stopColor="#a9c7a8" /></linearGradient>
+    </>,
+    draw: (g) => <>
+      <circle cx="32" cy="30" r="24" fill={`url(#${g('a')})`} />
+      <path d="M26 36h12l2 17c-4 3-12 3-16 0z" fill={`url(#${g('s')})`} stroke="#143a2e" strokeWidth="2.2" strokeLinejoin="round" />
+      <path d="M12 36c0-13 9-22 20-22s20 9 20 22c-6 4-34 4-40 0z" fill={`url(#${g('c')})`} stroke="#0e362c" strokeWidth="2.4" strokeLinejoin="round" />
+      <circle cx="24" cy="24" r="3" fill="#e6fff7" /><circle cx="37" cy="21" r="2.5" fill="#e6fff7" /><circle cx="42" cy="30" r="2.2" fill="#c8fff0" />
+      <circle cx="14" cy="18" r="2.2" fill="#b4ffea" /><circle cx="50" cy="16" r="2.6" fill="#d8fff6" /><circle cx="52" cy="44" r="2" fill="#8cffdf" /><circle cx="13" cy="45" r="1.8" fill="#a8ffe6" />
+    </>,
+  },
+  bee_stinger: {
+    defs: (g) => <>
+      <linearGradient id={g('b')} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff09c" /><stop offset=".5" stopColor="#e59b24" /><stop offset="1" stopColor="#5a2e08" /></linearGradient>
+      <linearGradient id={g('t')} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f3d8ff" /><stop offset=".55" stopColor="#9b54e8" /><stop offset="1" stopColor="#3c146e" /></linearGradient>
+    </>,
+    draw: (g) => <>
+      <path d="M48 10c6 6 4 16-4 24L20 52c-2 2-6 4-10 4 0-4 2-8 4-10L32 22c8-8 10-18 16-12z" fill={`url(#${g('b')})`} stroke="#2d1706" strokeWidth="2.4" strokeLinejoin="round" />
+      <path d="M35 19l9 9M29 25l9 9M23 32l7 7" stroke="#2d1706" strokeWidth="3.2" strokeLinecap="round" />
+      <path d="M22 41l-12 15 15-12z" fill={`url(#${g('t')})`} stroke="#2b0c4d" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M12 40l4-4 1-5M24 52l4-1 4-4" stroke="#e4b8ff" strokeWidth="2" fill="none" strokeLinecap="round" />
+      <circle cx="16" cy="24" r="2.2" fill="#ffe680" /><circle cx="46" cy="44" r="2" fill="#d89eff" />
+    </>,
+  },
+  thorn_vine: {
+    defs: (g) => <>
+      <linearGradient id={g('v')} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#8ce868" /><stop offset=".55" stopColor="#2f8a3c" /><stop offset="1" stopColor="#123d1b" /></linearGradient>
+      <linearGradient id={g('l')} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#d8ff9e" /><stop offset="1" stopColor="#3ca84a" /></linearGradient>
+    </>,
+    draw: (g) => <>
+      <path d="M16 48c-8-10-6-26 6-33 11-6 25-2 28 9 3 10-4 21-15 23-8 1-15-4-15-11 0-6 5-10 11-10 5 0 8 3 8 7" fill="none" stroke="#102e15" strokeWidth="10" strokeLinecap="round" />
+      <path d="M16 48c-8-10-6-26 6-33 11-6 25-2 28 9 3 10-4 21-15 23-8 1-15-4-15-11 0-6 5-10 11-10 5 0 8 3 8 7" fill="none" stroke={`url(#${g('v')})`} strokeWidth="5.5" strokeLinecap="round" />
+      <path d="M14 23l-7-3 5 8zM33 11l3-7 4 7zM52 24l7-2-5 7zM42 46l5 6-8-2zM20 49l-6 5 2-8z" fill="#c94a5a" stroke="#3b0e16" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M40 31c4-5 10-6 13-3-1 5-6 9-12 8z" fill={`url(#${g('l')})`} stroke="#143a1a" strokeWidth="1.8" strokeLinejoin="round" />
+    </>,
+  },
+  fairy_petal: {
+    defs: (g) => <>
+      <radialGradient id={g('a')} cx=".5" cy=".45"><stop offset="0" stopColor="#ffd6f4" stopOpacity=".85" /><stop offset="1" stopColor="#e86ad0" stopOpacity="0" /></radialGradient>
+      <linearGradient id={g('p')} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff0fb" /><stop offset=".45" stopColor="#ff94dc" /><stop offset="1" stopColor="#9e3cc4" /></linearGradient>
+    </>,
+    draw: (g) => <>
+      <circle cx="32" cy="32" r="25" fill={`url(#${g('a')})`} />
+      <path d="M32 8c14 6 22 20 18 34-3 10-10 14-18 14s-15-4-18-14C10 28 18 14 32 8z" fill={`url(#${g('p')})`} stroke="#57196e" strokeWidth="2.3" strokeLinejoin="round" />
+      <path d="M32 14v40M32 28c-6-4-10-4-13-2M32 28c6-4 10-4 13-2M32 39c-5-3-8-2-11 0M32 39c5-3 8-2 11 0" stroke="#ffe79e" strokeWidth="1.8" fill="none" strokeLinecap="round" opacity=".9" />
+      <path d="M15 16l2 4 4 2-4 2-2 4-2-4-4-2 4-2zM50 42l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5z" fill="#fff4b8" />
+    </>,
+  },
 };
 
 const GEM_COLORS: Record<string, [string, string, string]> = {
@@ -197,6 +248,9 @@ const GEM_COLORS: Record<string, [string, string, string]> = {
   gem_blue: ['#d0e8ff', '#2878e8', '#06205a'],
   gem_yellow: ['#fff8d0', '#f0c020', '#6a4a04'],
 };
+
+/** Tập tên biểu tượng SVG hợp lệ cho `icon: "svg:<tên>"` trong dữ liệu vật phẩm. */
+export const ITEM_GLYPH_NAMES = new Set([...Object.keys(ITEM_GLYPHS), ...Object.keys(GEM_COLORS)]);
 
 export function ItemGlyph({ name, size = 48 }: { name: string; size?: number }) {
   const uid = useId().replace(/:/g, '');

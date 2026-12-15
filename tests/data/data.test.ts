@@ -30,4 +30,17 @@ describe('Dữ liệu game', () => {
     const { issues } = buildDb({ skills: { war_basic: { id: 'war_basic', name: 1 } as unknown as Record<string, unknown> } });
     expect(issues.length).toBeGreaterThan(0);
   });
+  it('mọi icon svg: của vật phẩm đều được định nghĩa trong icons.tsx và 4 nguyên liệu Rừng Hoa Linh có icon riêng', () => {
+    const src = readFileSync('src/ui/icons.tsx', 'utf8');
+    const defined = new Set<string>();
+    for (const m of src.matchAll(/^\s{2}([a-z0-9_]+):\s*(?:\{|\[)/gm)) defined.add(m[1]);
+    const missing = DB.items
+      .all()
+      .filter((it) => it.icon.startsWith('svg:'))
+      .map((it) => it.icon.slice(4))
+      .filter((name) => !defined.has(name));
+    expect(missing).toEqual([]);
+    const forestIcons = ['mat_spore_dust', 'mat_bee_stinger', 'mat_thorn_vine', 'mat_fairy_petal'].map((id) => DB.items.get(id).icon);
+    expect(forestIcons).toEqual(['svg:spore_dust', 'svg:bee_stinger', 'svg:thorn_vine', 'svg:fairy_petal']);
+  });
 });
