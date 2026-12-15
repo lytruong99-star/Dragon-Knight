@@ -1,13 +1,27 @@
 import { DB } from '../data';
-import { Engine } from '../rendering/engine';
+import { Engine, WebGLUnavailableError } from '../rendering/engine';
 import { WorldView } from '../rendering/world-view';
+
+function renderHarnessWebglError(root: HTMLElement, err: unknown) {
+  const detail = err instanceof WebGLUnavailableError ? err.detail : err instanceof Error ? err.message : String(err);
+  const msg = err instanceof WebGLUnavailableError ? err.message : 'Thiết bị hoặc trình duyệt hiện không bật WebGL để hiển thị đồ họa 3D.';
+  root.innerHTML = `<div class="webgl-fallback" role="alert"><div class="webgl-card ornate"><div class="webgl-badge">WebGL</div><h1 class="logo">Tàn Lửa Long Vực</h1><h2>Không thể khởi tạo đồ họa 3D (WebGL)</h2><p class="webgl-msg"></p><p class="webgl-detail small muted"></p><div class="row gap center webgl-actions"><button class="btn btn-primary" onclick="location.reload()">Tải lại trang</button></div></div></div>`;
+  root.querySelector('.webgl-msg')!.textContent = msg;
+  root.querySelector('.webgl-detail')!.textContent = detail ? `Chi tiết kỹ thuật: ${detail}` : '';
+}
 
 /** Khung kiểm thử nhanh một khu vực: /?harness=world&zone=thanh_gio_bac */
 export async function runWorldHarness(root: HTMLElement, zoneId: string) {
   root.innerHTML = '<div class="stage"><canvas></canvas></div><div id="hx" style="position:fixed;left:8px;bottom:8px;color:#fff;font:12px monospace;z-index:9"></div>';
   const stage = root.querySelector('.stage') as HTMLElement;
   const canvas = root.querySelector('canvas')!;
-  const engine = new Engine(canvas);
+  let engine: Engine;
+  try {
+    engine = new Engine(canvas);
+  } catch (e) {
+    renderHarnessWebglError(root, e);
+    return;
+  }
   const zone = DB.zones.get(zoneId);
   const view = new WorldView(stage, canvas, zone, {
     onNpc: (id) => console.log('npc', id), onMonster: (g) => console.log('monster', g), onBoss: () => console.log('boss'), onGate: (g) => console.log('gate', g),
@@ -41,7 +55,13 @@ export async function runBattleHarness(root: HTMLElement) {
   root.innerHTML = '<div class="stage"><canvas></canvas></div><div id="hx" style="position:fixed;left:8px;bottom:8px;color:#fff;font:12px monospace;z-index:9;max-width:60vw"></div>';
   const stage = root.querySelector('.stage') as HTMLElement;
   const canvas = root.querySelector('canvas')!;
-  const engine = new Engine(canvas);
+  let engine: Engine;
+  try {
+    engine = new Engine(canvas);
+  } catch (e) {
+    renderHarnessWebglError(root, e);
+    return;
+  }
   const hx = root.querySelector('#hx') as HTMLElement;
   const view = new BattleView(stage, canvas, battle, {
     onLog: (t) => (hx.textContent = t), onBanner: (t) => console.log('banner', t), onUltimate: (n, s) => console.log('ULT', n, s), onEnd: (w) => console.log('END', w),

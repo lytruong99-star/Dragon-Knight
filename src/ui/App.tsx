@@ -28,6 +28,36 @@ export function App() {
   }, []);
 
   const ui = s.ui;
+  if (ui.webglError) {
+    const err = ui.webglError;
+    return (
+      <>
+        <div className="stage" ref={stageRef}><canvas ref={canvasRef} /></div>
+        <div className="ui-root screen-error">
+          <div className="webgl-fallback" role="alert" aria-live="assertive">
+            <div className="webgl-card ornate">
+              <div className="webgl-badge">WebGL</div>
+              <h1 className="logo">Tàn Lửa Long Vực</h1>
+              <h2>{err.title}</h2>
+              <p className="webgl-msg">{err.message}</p>
+              <div className="webgl-tips">
+                <h4>Cách khắc phục</h4>
+                <ul>
+                  <li>Bật <b>Tăng tốc phần cứng (Hardware Acceleration)</b> trong cài đặt trình duyệt rồi mở lại trang.</li>
+                  <li>Trên <b>iPad / Safari</b>: cập nhật iPadOS mới nhất, tắt chế độ chặn WebGL và đóng bớt các tab 3D/video đang chạy nền.</li>
+                  <li>Nếu đang dùng trình duyệt cũ hoặc chế độ hạn chế đồ họa, hãy thử mở bằng Safari, Chrome hoặc Edge phiên bản mới.</li>
+                </ul>
+              </div>
+              {err.detail && <p className="webgl-detail small muted">Chi tiết kỹ thuật: {err.detail}</p>}
+              <div className="row gap center webgl-actions">
+                <button className="btn btn-primary" onClick={() => window.location.reload()}>Tải lại trang</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </>
+    );
+  }
   return (
     <>
       <div className="stage" ref={stageRef}><canvas ref={canvasRef} /></div>

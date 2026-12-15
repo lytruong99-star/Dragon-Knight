@@ -15,7 +15,6 @@ Sửa xong mục nào thì xóa mục đó và ghi vào CHANGELOG. Mục có ID 
 - Chưa có LOD, chưa gộp draw call, chưa nén texture KTX2 (T-502).
 
 ## Kỹ thuật
-- **Không có WebGL** (tắt tăng tốc phần cứng, trình duyệt quá cũ): `WebGLRenderer` ném lỗi ở màn hình tiêu đề và chỉ còn màn hình tối, không có thông báo (T-401).
 - Trong khung nhúng (artifact claude.ai), IndexedDB có thể bị chặn. Khi đó tiến trình chỉ giữ trong phiên chơi; người chơi phải dùng Xuất/Dán JSON.
 - `scripts/import-assets.mjs` cần các gói nguồn đặt ở `VENDOR_ROOT`; các gói này không có trong repo. GLB đã tối ưu thì có trong `assets/`.
 - E2E chạy khoảng 25 phút trên SwiftShader, nên chạy nền và không đưa vào CI nhanh.
