@@ -6,7 +6,7 @@ import { Rng } from '../core/rng';
 import { NavGrid } from '../world/nav';
 import { LAYOUTS, type Placement, type ZoneLayout } from '../world/layouts';
 import { Actor } from './actor';
-import { FollowCamera } from './camera';
+import { CameraOccluder, FollowCamera } from './camera';
 import { campfire, FxManager, shockRing, lightPillar } from './fx';
 import { Terrain, waterMesh } from './ground';
 import { createHeroActor, createNpcActor, createSpeciesActor, HERO_HEIGHT, updateActorFx, type HeroLook } from './hero-model';
@@ -43,11 +43,13 @@ export interface MonsterGroupState {
 type Interactable = { kind: 'npc' | 'gate' | 'boss' | 'monster' | 'arena'; id: string; obj: THREE.Object3D; radius: number; height: number };
 
 const tmpV = new THREE.Vector3();
+const OCCLUDE_ASSET_RE = /^(bld_|wall_|tree_|trees_|fence_|prop_banner|prop_tent|prop_flag)/;
 
 export class WorldView implements View {
   readonly scene = new THREE.Scene();
   readonly camera = new THREE.PerspectiveCamera(50, 1, 0.3, 700);
   readonly cam: FollowCamera;
+  readonly occluder: CameraOccluder;
   readonly overlay: Overlay;
   readonly fx: FxManager;
   sky!: SkyAndLight;
@@ -87,6 +89,7 @@ export class WorldView implements View {
     this.layout = LAYOUTS[zone.id];
     if (!this.layout) throw new Error(`Chưa có bố cục cho khu vực ${zone.id}`);
     this.cam = new FollowCamera(this.camera, canvas);
+    this.occluder = new CameraOccluder(this.scene);
     this.cam.onTap = (ndc, ev) => this.handleTap(ndc, ev);
     this.overlay = new Overlay(host);
     this.fx = new FxManager(this.scene);
@@ -121,13 +124,18 @@ export class WorldView implements View {
     let i = 0;
     await Promise.all([...byAsset].map(async ([asset, list]) => {
       const specs: InstanceSpec[] = list.map((p) => ({ pos: [p.pos[0], (p.y ?? 0) + this.terrain.heightAt(p.pos[0], p.pos[1]), p.pos[1]], rotY: p.rot ?? 0, scale: p.scale }));
-      if (list.length >= 3) this.scene.add(await instanced(asset, specs));
-      else for (const s of specs) {
+      const canOcclude = OCCLUDE_ASSET_RE.test(asset);
+      if (list.length >= 3) {
+        const grp = await instanced(asset, specs);
+        this.scene.add(grp);
+        if (canOcclude) this.occluder.addInstancedGroup(grp);
+      } else for (const s of specs) {
         const o = await instantiateStatic(asset, s.scale);
         o.position.set(...s.pos);
         o.rotation.y += s.rotY;
         o.traverse((c) => { if ((c as THREE.Mesh).isMesh) { c.castShadow = true; c.receiveShadow = true; } });
         this.scene.add(o);
+        if (canOcclude) this.occluder.addStatic(o);
       }
       for (const p of list) this.collide(p.pos, p.collide, p.rot ?? 0);
       prog(0.1 + (++i / byAsset.size) * 0.35, 'Công trình');
@@ -169,6 +177,7 @@ export class WorldView implements View {
       if (o) {
         o.position.set(s.pos[0], y, s.pos[1]);
         this.scene.add(o);
+        if (s.kind === 'lamp' || s.kind === 'portal') this.occluder.addStatic(o);
         if (o.userData.update || o.children.some((c) => c.userData.update)) this.animated.push(o);
       }
       if (s.collide) this.nav.circle(s.pos[0], s.pos[1], s.collide);
@@ -249,7 +258,11 @@ export class WorldView implements View {
         if (s.collide && inside) this.nav.circle(x, z, s.collide);
         n++;
       }
-      for (const [asset, list] of per) this.scene.add(await instanced(asset, list));
+      for (const [asset, list] of per) {
+        const grp = await instanced(asset, list);
+        this.scene.add(grp);
+        if (OCCLUDE_ASSET_RE.test(asset)) this.occluder.addInstancedGroup(grp);
+      }
     }
   }
 
@@ -706,6 +719,7 @@ export class WorldView implements View {
 
     this.cam.target.set(p.x, p.y, p.z);
     this.cam.update(dt);
+    this.occluder.update(this.camera, p, dt);
     this.sky.update(dt);
     this.sky.follow(p);
     const night = this.sky.isNight() ? 1 : 0;
@@ -812,6 +826,7 @@ export class WorldView implements View {
 
   dispose() {
     this.disposers.forEach((d) => d());
+    this.occluder.dispose();
     this.cam.dispose();
     this.overlay.dispose();
     this.fx.clear();

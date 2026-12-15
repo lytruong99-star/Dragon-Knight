@@ -11,7 +11,6 @@ Sửa xong mục nào thì xóa mục đó và ghi vào CHANGELOG. Mục có ID 
 - Nhân vật nữ của Chiến Sĩ, Pháp Sư và Mục Sư dùng chung model nam (T-301…T-304).
 - 6 loài dùng model tạm tô màu (`placeholderModel: true`): robo_cat, flower_fairy, crystal_golem, desert_spider, mummy_king, medusa (T-309). Hai loài trong số đó đang xuất hiện trong khu chơi được: Mèo Robot (pet ở Thành Gió Bắc) và Hoa Tiên Tử (boss Rừng Hoa Linh, đang mượn model Vua Nấm).
 - 3 thú cưỡi bị đánh dấu "chưa mở bán" vì chưa có model: tiger, snowbear, holy_dragon (T-310).
-- Khi xoay camera trong thành, cột đèn hoặc mái nhà gần camera có thể che nhân vật; chưa có cơ chế làm mờ vật che (T-402).
 - Chưa có LOD, chưa gộp draw call, chưa nén texture KTX2 (T-502).
 
 ## Kỹ thuật
