@@ -35,4 +35,4 @@ Phạm vi file chỉ là dự kiến. Muốn sửa ngoài phạm vi thì ghi th�
 | T-401 | Màn hình báo lỗi khi không có WebGL (thay cho màn hình tối) | Antigravity | — | — | `src/main.tsx`, `src/ui/App.tsx`, `src/rendering/engine.ts` | TODO | |
 | T-402 | Làm mờ vật che giữa camera và nhân vật | Antigravity | — | — | `src/rendering/camera.ts`, `world-view.ts` | TODO | |
 | T-501 | Đo trên iPad Air M3 Safari thật: FPS, bộ nhớ, thời gian tải, cảm ứng, PWA | Chủ dự án hoặc agent có thiết bị | — | — | `CHANGELOG.md`, `docs/KNOWN_ISSUES.md` | TODO | Không công bố số đo khi chưa đo |
-| T-502 | LOD, gộp draw call, nén texture KTX2 | Antigravity | — | — | `src/rendering/`, `scripts/import-assets.mjs` | TODO | |
+| T-502 | LOD, gộp draw call, nén texture KTX2 | Antigravity | Antigravity | `feature/antigravity-t502-ipad-rendering-opt` | `src/rendering/{instancing,sky,fx,hero-model,world-view,battle-view}.ts`, `tests/unit/rendering-opt.test.ts` | DOING | Đợt 1: gộp draw call, LOD khoảng cách, tối ưu GC vòng update, VFX pet theo concept (nén KTX2 cần `toktx`, làm đợt 2) |
