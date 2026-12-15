@@ -21,7 +21,7 @@ Phạm vi file chỉ là dự kiến. Muốn sửa ngoài phạm vi thì ghi th�
 | T-203 | Khu 4 Sa Mạc Vĩnh Hằng (boss Xác Ướp Vương) | Claude + Antigravity | — | — | như T-201 | TODO | Boss đang dùng model tạm |
 | T-204 | Khu 5 Đền Thờ Xà Nữ (boss Medusa) | Claude + Antigravity | — | — | như T-201 | TODO | Boss đang dùng model tạm |
 | T-205 | Khu 6 Long Vực Hắc Ám (boss Bahamut) | Claude + Antigravity | — | — | như T-201 | TODO | Đã có model rồng CC-BY |
-| T-206 | Biểu tượng SVG riêng cho 4 nguyên liệu Rừng Hoa Linh (đang dùng lại gel/fang/horn/feather) | Antigravity | — | — | `src/ui/icons.tsx`, `src/data/items.ts` | TODO | |
+| T-206 | Biểu tượng SVG riêng cho 4 nguyên liệu Rừng Hoa Linh (đang dùng lại gel/fang/horn/feather) | Antigravity | Antigravity | `feature/antigravity-t206-forest-material-icons` | `src/ui/icons.tsx`, `src/data/items.ts`, `tests/data/data.test.ts` | DONE | `2a1cf02`: vẽ 4 icon SVG (`spore_dust`, `bee_stinger`, `thorn_vine`, `fairy_petal`), thêm test phủ toàn bộ `svg:` |
 | T-301 | Model Chiến Sĩ nam và nữ theo concept | Antigravity | — | — | `assets/characters/`, `scripts/asset-sources.mjs`, `src/data/classes.ts` | TODO | Xem ASSET_PIPELINE mục 4–5. Claude đã khảo sát nguồn; cloud không truy cập được nguồn phù hợp |
 | T-302 | Model Pháp Sư nam và nữ theo concept | Antigravity | — | — | như T-301 | TODO | |
 | T-303 | Model Xạ Thủ nam và nữ theo concept | Antigravity | — | — | như T-301 | TODO | |

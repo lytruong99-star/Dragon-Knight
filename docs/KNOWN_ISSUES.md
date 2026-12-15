@@ -30,4 +30,3 @@ Sửa xong mục nào thì xóa mục đó và ghi vào CHANGELOG. Mục có ID 
 ## Thiết kế, cố ý giới hạn
 - Đấu Trường chỉ đấu với AI. Hội chỉ hiện thông báo "cần máy chủ". Không có tính năng online nào (D-008).
 - Khu 3–6 mới có dữ liệu, chưa chơi được (T-202…T-205). Khu 2 Rừng Hoa Linh đã chơi được (T-201).
-- Nguyên liệu mới của Rừng Hoa Linh dùng lại biểu tượng SVG có sẵn (gel, fang, horn, feather), nên có thể trùng hình với nguyên liệu khu 1.
