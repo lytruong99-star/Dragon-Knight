@@ -21,6 +21,9 @@ Agent nào kết thúc phiên thì sửa mục **Phiên gần nhất** và **Vi�
 
 ## Phiên gần nhất
 
+**ChatGPT — T-311 (BLOCKED), trên nhánh `feature/antigravity-t311-hf-asset-factory`.** Đã thêm `scripts/hf_asset_probe.py` (80f6a7d) và [docs/HF_ASSET_FACTORY.md](docs/HF_ASSET_FACTORY.md) (223a978). Chưa chạy script trong workspace, chưa xác thực token, chưa sinh GLB, chưa thay gameplay hoặc asset. Main không đổi. Antigravity thử probe anonymous trước, hoặc dùng HF_TOKEN mới từ secret; tuyệt đối không dùng token đã lộ.
+
+
 **Claude Code: T-001 (DONE) và T-201 (DONE).**
 
 - **T-001**, nhánh `feature/claude-t001-dual-agent-setup`, đã merge vào `main` ở `f44a7b7`:
@@ -38,6 +41,9 @@ Agent nào kết thúc phiên thì sửa mục **Phiên gần nhất** và **Vi�
   - biểu tượng riêng cho nguyên liệu khu 2 (T-206).
 
 ## Việc tiếp theo
+
+**T-311:** Antigravity đọc [HF_ASSET_FACTORY.md](docs/HF_ASSET_FACTORY.md), chạy probe, kiểm tra quota miễn phí và thử T-301 từ concept. Dừng nếu hết quota hoặc mạng chặn. Không merge khi chưa nghiệm thu.
+
 
 1. **Antigravity: T-301…T-308**, model nhân vật, thú cưỡi và pet theo concept, làm theo [docs/ASSET_PIPELINE.md](docs/ASSET_PIPELINE.md) mục 4 và 5.
    - Bắt đầu với T-301 (Chiến Sĩ). Nó kiểm chứng toàn bộ đường ống: model nền có giấy phép → Blender → GLB → `asset-sources.mjs` → `import-assets.mjs` → `classes.ts`.
