@@ -36,3 +36,4 @@ Phạm vi file chỉ là dự kiến. Muốn sửa ngoài phạm vi thì ghi th�
 | T-402 | Làm mờ vật che giữa camera và nhân vật | Antigravity | — | — | `src/rendering/camera.ts`, `world-view.ts` | TODO | |
 | T-501 | Đo trên iPad Air M3 Safari thật: FPS, bộ nhớ, thời gian tải, cảm ứng, PWA | Chủ dự án hoặc agent có thiết bị | — | — | `CHANGELOG.md`, `docs/KNOWN_ISSUES.md` | TODO | Không công bố số đo khi chưa đo |
 | T-502 | LOD, gộp draw call, nén texture KTX2 | Antigravity | — | — | `src/rendering/`, `scripts/import-assets.mjs` | TODO | |
+| T-311 | Kiểm tra kết nối Hugging Face và chuẩn bị tạo GLB từ concept | Antigravity | ChatGPT | `feature/antigravity-t311-hf-asset-factory` | `scripts/hf_asset_probe.py`, `docs/HF_ASSET_FACTORY.md`, HANDOVER | DOING | Không dùng API trả phí hoặc token đã lộ |
