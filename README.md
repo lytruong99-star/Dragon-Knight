@@ -71,7 +71,10 @@ Kết quả đã chạy thật ở phiên bản này nằm trong [CHANGELOG.md](
 
 - [ARCHITECTURE.md](ARCHITECTURE.md): kiến trúc, các lớp, luồng dữ liệu.
 - [GAME_DESIGN.md](GAME_DESIGN.md): thiết kế gameplay và số liệu.
-- [HANDOVER.md](HANDOVER.md): bàn giao cho người hoặc agent tiếp theo (Antigravity, Codex…).
-- [AGENTS.md](AGENTS.md) và [CLAUDE.md](CLAUDE.md): quy tắc cho AI agent.
+- [AGENTS.md](AGENTS.md): quy tắc chung cho mọi agent (Claude Code, Google Antigravity…), quy trình Git và phân công. [CLAUDE.md](CLAUDE.md) và [.agents/rules/](.agents/rules/) trỏ về đây.
+- [HANDOVER.md](HANDOVER.md): trạng thái mới nhất và việc tiếp theo.
+- [docs/AI_TASK_BOARD.md](docs/AI_TASK_BOARD.md): bảng nhiệm vụ chung, có ID, agent, nhánh và trạng thái.
+- [docs/DECISIONS.md](docs/DECISIONS.md), [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md): quyết định kỹ thuật, lỗi và giới hạn đã biết.
+- [docs/ART_DIRECTION.md](docs/ART_DIRECTION.md), [docs/ASSET_PIPELINE.md](docs/ASSET_PIPELINE.md): định hướng đồ họa theo concept (`docs/concept/`), đường ống nhập model.
 - [ROADMAP.md](ROADMAP.md), [CHANGELOG.md](CHANGELOG.md), [CREDITS.md](CREDITS.md).
 - [docs/REFERENCE_RESEARCH.md](docs/REFERENCE_RESEARCH.md): thông tin đã kiểm chứng về Tamer Saga, tách bạch với phần tự thiết kế.
