@@ -1,5 +1,24 @@
 # Changelog
 
+## Chưa phát hành — T-206 & T-401 (Google Antigravity)
+
+- **T-206 — Biểu tượng SVG riêng cho 4 nguyên liệu Rừng Hoa Linh:**
+  - Vẽ 4 biểu tượng vector riêng trong `src/ui/icons.tsx`: `spore_dust` (Bột Bào Tử), `bee_stinger` (Ngòi Ong Phép), `thorn_vine` (Dây Gai Linh), `fairy_petal` (Cánh Hoa Tiên); cập nhật `src/data/items.ts`.
+  - Thêm kiểm tra tự động trong `tests/data/data.test.ts` đảm bảo mọi `icon: "svg:..."` của vật phẩm đều được định nghĩa. Ảnh giao diện Túi đồ: `screenshots/33-forest-material-icons.png`.
+- **T-401 — Màn hình báo lỗi khi không có WebGL & xử lý mất ngữ cảnh:**
+  - Thêm `detectWebGL()`, `WebGLUnavailableError` và callback `onContextLost`/`onContextRestored` trong `src/rendering/engine.ts` (không tạo thêm ngữ cảnh WebGL phụ trên Safari).
+  - Hiển thị màn hình báo lỗi tiếng Việt có hướng dẫn khắc phục (tăng tốc phần cứng, Safari iPad, tải lại trang) trong `src/ui/App.tsx`, `src/game/session.ts`, `src/main.tsx`, `src/dev/harness.ts`.
+  - Hỗ trợ biến môi trường `CHROME_EXECUTABLE` trong `playwright.config.ts`.
+  - Thêm `tests/unit/webgl.test.ts` (5 test) và `tests/e2e/webgl-fallback.spec.ts` (ảnh `screenshots/30-webgl-fallback.png`).
+- **Đang chờ duyệt trên nhánh riêng (chưa merge `main` theo quy tắc duyệt đồ họa trong AGENTS.md):**
+  - **T-402** (`feature/antigravity-t402-camera-occlusion`): `CameraOccluder` làm mờ mượt công trình/đèn/cây chắn giữa camera và nhân vật (hỗ trợ cả mesh tĩnh lẫn từng bản sao riêng lẻ của `InstancedMesh`), ảnh `screenshots/31-camera-occlusion-city.png`.
+  - **T-502 đợt 1** (`feature/antigravity-t502-ipad-rendering-opt`): gộp draw call (`placements` + `scatter` + hồ sen + 16 cột đèn + 8 cột đấu trường), tắt đổ bóng núi/đồi đường chân trời, LOD actor 3 bậc theo mức đồ họa, loại bỏ cấp phát mỗi khung hình trong `SkyAndLight.apply()` và `WorldView.update()`, tỷ lệ hạt VFX theo mức đồ họa, thêm VFX Cáo Lửa & Mèo Robot theo concept (`screenshots/32-pet-vfx-farm.png`).
+
+Kiểm thử đã chạy trên `main`:
+- `npm run typecheck` sạch; `npm test` 47/47 qua; `npm run assets:validate` 0 lỗi; `npm run build` thành công.
+- `npx playwright test tests/e2e/webgl-fallback.spec.ts` 1/1 qua (5,2 giây, Chromium + SwiftShader — không phải Safari/iPad).
+- Chụp nghiệm thu `screenshots/30-webgl-fallback.png` và `screenshots/33-forest-material-icons.png` (đều đã nén PNG bảng màu theo D-013), 0 lỗi trang.
+
 ## Chưa phát hành — T-201: khu 2 Rừng Hoa Linh chơi được
 
 - **Khu Rừng Hoa Linh (Lv 16–25)** mở cho người chơi: `implemented: true`, vào khi đạt cấp 16 sau Q7 như trước.
