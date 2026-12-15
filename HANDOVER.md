@@ -43,7 +43,7 @@ Trong game:
    - Kiểm tra mở khóa âm thanh và PWA.
    - Ghi kết quả vào CHANGELOG.
 2. **Phase 2:** làm cảnh Rừng Hoa Linh và nhóm quái; tìm model CC0/CC-BY cho Hoa Tiên Tử và Độc Giác Thú. Hiện chưa có model kỳ lân.
-3. **Model nữ** cho Chiến Sĩ, Pháp Sư, Mục Sư; hiện đang dùng chung model nam (`src/data/classes.ts → models`).
+3. **Nâng cấp 3D 4 nghề (cả nam và nữ), 2 thú cưỡi, 2 pet theo concept chính thức.** Hiện chưa có model nền hợp lệ đạt chất lượng; nhân vật nữ vẫn dùng chung model nam (`src/data/classes.ts → models`). Đọc [docs/ASSET_OVERHAUL_3D.md](docs/ASSET_OVERHAUL_3D.md) để biết các nguồn đã kiểm tra, các hướng mở khóa và hợp đồng tích hợp.
 4. **Điều kiện Long Ấn khi triệu hồi** loài mạnh (giống game gốc, xem `docs/REFERENCE_RESEARCH.md` A4).
 5. **Tối ưu:** texture KTX2, gộp mesh tĩnh ở khu đông, LOD.
 
