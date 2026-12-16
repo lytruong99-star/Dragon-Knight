@@ -312,4 +312,94 @@ export const FOREST_LAYOUT: ZoneLayout = {
   keepClear: [[0, 70, 12], [10, 53, 7], [-26, 30, 12], [28, 12, 12], [-28, -22, 11], [24, -34, 10], [-6, -6, 9], [0, -62, 16], [42, 30, 13], [-44, 52, 10], [0, 4, 6], [40, 13, 5]],
 };
 
-export const LAYOUTS: Record<string, ZoneLayout> = { thanh_gio_bac: CITY_LAYOUT, binh_nguyen_orc: PLAINS_LAYOUT, rung_hoa_linh: FOREST_LAYOUT };
+// ============================================================ Thung Lũng Thánh Quang (COMBAT)
+// Nam (z dương) là lối vào; Hồ Gương phía tây, mỏ pha lê phía đông, phế tích đền cổ phía tây bắc,
+// Đền Thánh Quang và vòng đá của Độc Giác Thú ở cuối thung lũng (z âm). Núi bao quanh tạo hình thung lũng.
+// Chưa có model pha lê CC0/CC-BY: mỏ pha lê tạm dùng cụm đá (xem docs/ASSET_PIPELINE.md).
+const temple: Placement[] = [];
+for (const [x, z] of ring(14, 14, 0, -62, 0)) {
+  if (z > -54 && Math.abs(x) < 7) continue; // lối vào phía nam
+  temple.push({ asset: 'fence_stone', pos: [x, z], rot: Math.atan2(x, z + 62) + Math.PI / 2, scale: 6, collide: 1.2 });
+}
+
+export const VALLEY_LAYOUT: ZoneLayout = {
+  walkRadius: 86,
+  terrain: {
+    size: 260, base: 'grass', playRadius: 88, hillHeight: 40, seed: 47,
+    paint: [
+      { kind: 'dirt', path: [[0, 86], [0, 62], [2, 46], [-4, 28], [2, 10], [0, -12], [0, -30]], width: 5 },
+      { kind: 'cobble', path: [[0, -30], [0, -52]], width: 4 },
+      { kind: 'dirt', path: [[2, 46], [-12, 42], [-20, 40]], width: 4 },
+      { kind: 'dirt', path: [[-4, 28], [-12, 14], [-18, 6]], width: 4 },
+      { kind: 'dirt', path: [[2, 10], [18, 6], [34, 4]], width: 4 },
+      { kind: 'stone', path: [[34, 4], [32, -8], [30, -20]], width: 4 },
+      { kind: 'dirt', path: [[0, -16], [-12, -28], [-24, -38]], width: 3 },
+      { kind: 'dirt', circle: [0, 68, 7] },
+      { kind: 'dirt', circle: [8, 50, 6] },
+      { kind: 'dirt', circle: [-20, 40, 7] },
+      { kind: 'dirt', circle: [-18, 6, 6] },
+      { kind: 'dirt', circle: [36, 6, 7] },
+      { kind: 'stone', circle: [30, -20, 11] },
+      { kind: 'stone', circle: [44, -30, 8] },
+      { kind: 'stone', circle: [-24, -38, 8] },
+      { kind: 'stone', circle: [0, -62, 11] },
+      { kind: 'cobble', circle: [0, -82, 9] },
+    ],
+  },
+  placements: [
+    // Lối vào: trại của Thánh Kỵ Sĩ Seraphine
+    { asset: 'prop_tent', pos: [15, 56], rot: -0.6, scale: 6, collide: 1.8 },
+    { asset: 'prop_weaponrack', pos: [16, 49], rot: -1.2, scale: 6, collide: 0.8 },
+    { asset: 'prop_crate', pos: [12, 46], scale: 5, collide: 0.6 },
+    { asset: 'prop_banner_blue', pos: [-5, 56], scale: 1.4, collide: 0.6 },
+    { asset: 'prop_flag_blue', pos: [-6, 62], scale: 9 },
+    // Trại khai thác của thợ mỏ Hagen và mỏ pha lê phía đông
+    { asset: 'prop_tent', pos: [42, 9], rot: -1.8, scale: 6, collide: 1.8 },
+    { asset: 'prop_wheelbarrow', pos: [31, 9], rot: 0.5, scale: 5, collide: 0.7 },
+    { asset: 'prop_crate', pos: [41, 0], scale: 5, collide: 0.6 },
+    { asset: 'prop_crate_open', pos: [42.5, -1.5], scale: 5, collide: 0.6 },
+    { asset: 'prop_lumber', pos: [45, 3], rot: 1.1, scale: 5 },
+    { asset: 'bld_scaffold', pos: [48, -14], rot: -1.2, scale: 5, collide: [8, 8] },
+    { asset: 'prop_torch', pos: [27, -9], scale: 5 },
+    { asset: 'prop_torch', pos: [37, -9], scale: 5 },
+    // Phế tích đền cổ phía tây bắc
+    { asset: 'bld_ruin', pos: [-38, -42], rot: 0.6, scale: 6, collide: [8, 7] },
+    { asset: 'bld_ruin', pos: [-14, -50], rot: -0.5, scale: 5, collide: [7, 6] },
+    { asset: 'prop_stone', pos: [-31, -28], scale: 5, collide: 0.8 },
+    { asset: 'prop_stone', pos: [-15, -32], scale: 4, collide: 0.7 },
+    { asset: 'prop_chest', pos: [-36, -32], rot: 1.1, scale: 0.6, collide: 0.6 },
+    // Đền Thánh Quang và vòng đá của Độc Giác Thú
+    { asset: 'bld_church', pos: [0, -84], scale: 7, collide: [9, 9], label: 'Đền Thánh Quang' },
+    { asset: 'prop_torch', pos: [-4, -50], scale: 5 },
+    { asset: 'prop_torch', pos: [4, -50], scale: 5 },
+    { asset: 'prop_banner_blue', pos: [-9, -74], scale: 1.4, collide: 0.6 },
+    { asset: 'prop_banner_blue', pos: [9, -74], scale: 1.4, collide: 0.6 },
+    { asset: 'prop_chest_gold', pos: [7, -71], rot: -0.4, scale: 0.7, collide: 0.8 },
+    ...temple,
+  ],
+  scatter: [
+    { assets: ['tree_a', 'tree_b'], count: 55, region: { rect: [0, 0, 170, 170] }, scale: [4.5, 6.5], collide: 1, minSpacing: 6 },
+    { assets: ['trees_a_medium', 'trees_b_small'], count: 18, region: { rect: [0, 0, 170, 170] }, scale: [5, 6.5], collide: 2, minSpacing: 8 },
+    { assets: ['rock_a', 'rock_c', 'rock_e'], count: 40, region: { rect: [0, 0, 170, 170] }, scale: [4, 8], collide: 1.1, minSpacing: 4 },
+    { assets: ['rock_a', 'rock_e'], count: 22, region: { circle: [44, -24, 18] }, scale: [5, 9], collide: 1.3, minSpacing: 4.5 },
+    { assets: ['hill_a', 'hills_b_trees'], count: 18, region: { ring: [0, 0, 66, 86] }, scale: [10, 15], minSpacing: 13 },
+    { assets: ['mountain_c', 'mountain_a'], count: 16, region: { ring: [0, 0, 94, 108] }, scale: [11, 16], minSpacing: 15 },
+    { assets: ['mountain_a', 'mountain_c'], count: 20, region: { ring: [0, 0, 108, 128] }, scale: [18, 28], minSpacing: 20 },
+    { assets: ['trees_a_large', 'trees_b_large'], count: 20, region: { ring: [0, 0, 80, 96] }, scale: [6, 8], minSpacing: 9 },
+  ],
+  specials: [
+    { kind: 'portal', pos: [0, 76], id: 'gate_city', color: '#ffd36f' },
+    { kind: 'pond', pos: [-46, 8], size: 14, collide: 13 },
+    { kind: 'pond', pos: [30, 36], size: 8, collide: 7 },
+    { kind: 'campfire', pos: [4, 50], collide: 0.8 },
+    { kind: 'campfire', pos: [33, 12], collide: 0.8 },
+    ...[[-4, -34], [4, -34], [-4, -44], [4, -44]].map((p) => ({ kind: 'lamp' as const, pos: p as [number, number], collide: 0.3 })),
+  ],
+  decor: [
+    { asset: 'amb_eagle', kind: 'bird', id: 'bird1', pos: [0, 10] },
+    { asset: 'amb_eagle', kind: 'bird', id: 'bird2', pos: [-40, -20] },
+  ],
+  keepClear: [[0, 70, 12], [9, 51, 9], [-20, 40, 12], [-18, 6, 10], [30, -20, 13], [36, 4, 10], [-24, -38, 10], [0, -62, 16], [0, -84, 11], [0, -104, 22], [-46, 8, 16], [30, 36, 10], [0, 10, 6], [0, -40, 7]],
+};
+
+export const LAYOUTS: Record<string, ZoneLayout> = { thanh_gio_bac: CITY_LAYOUT, binh_nguyen_orc: PLAINS_LAYOUT, rung_hoa_linh: FOREST_LAYOUT, thung_lung_thanh_quang: VALLEY_LAYOUT };

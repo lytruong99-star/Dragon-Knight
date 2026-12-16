@@ -10,55 +10,41 @@ Agent nào kết thúc phiên thì sửa mục **Phiên gần nhất** và **Vi�
 ## Trạng thái hiện tại
 
 - **Chơi được:**
-  - tạo nhân vật (4 nghề, chọn giới tính) → Thành Gió Bắc (khu an toàn) → Bình Nguyên Orc (khu chiến đấu 1, boss Orc Đại Tướng) → **Rừng Hoa Linh (khu chiến đấu 2, Lv 16–25, boss Hoa Tiên Tử)**;
-  - pet, thú cưỡi, trang bị, nhiệm vụ Q1–Q13, lưu và tải.
-- **Khu chiến đấu 3–6** đã có dữ liệu loài và script boss nhưng chưa có bản đồ (T-202…T-205). Chỉ số loài của các khu này còn lệch thang và phải cân bằng lại (xem KNOWN_ISSUES, D-015).
+  - tạo nhân vật (4 nghề, chọn giới tính) → Thành Gió Bắc (khu an toàn) → Bình Nguyên Orc (khu chiến đấu 1, boss Orc Đại Tướng) → Rừng Hoa Linh (khu 2, Lv 16–25, boss Hoa Tiên Tử) → **Thung Lũng Thánh Quang (khu 3, Lv 26–35, boss Độc Giác Thú)**;
+  - pet, thú cưỡi, trang bị, nhiệm vụ Q1–Q18, lưu và tải.
+- **Khu chiến đấu 4–6** đã có dữ liệu loài và script boss nhưng chưa có bản đồ (T-203…T-205). Chỉ số loài của các khu này còn lệch thang và phải cân bằng lại (xem KNOWN_ISSUES, D-015).
 - **Đồ họa:**
   - nhân vật đang dùng model chibi KayKit CC0 tạm thời; model nữ dùng chung với nam, Mục Sư dùng chung với Pháp Sư;
-  - boss Hoa Tiên Tử mượn model Vua Nấm;
+  - boss Hoa Tiên Tử mượn model Vua Nấm; boss Độc Giác Thú mượn model ngựa chiến tô trắng (không có sừng); Golem Pha Lê mượn model Goleling tô xanh; chưa có prop pha lê;
   - các model theo concept (T-301…T-309) chưa có. Xem [docs/ART_DIRECTION.md](docs/ART_DIRECTION.md) và [docs/ASSET_PIPELINE.md](docs/ASSET_PIPELINE.md).
 - **Chưa kiểm chứng:** Safari và iPad thật, PWA trên iOS, FPS trên thiết bị đích (T-501).
 
 ## Phiên gần nhất
 
-**Google Antigravity: T-206 (DONE), T-401 (DONE), T-402 (REVIEW), T-502 đợt 1 (REVIEW).**
+**Claude Code (2026-12-16): T-202 khu 3 Thung Lũng Thánh Quang.** Chi tiết trong [CHANGELOG.md](CHANGELOG.md).
 
-- **T-206**, nhánh `feature/antigravity-t206-forest-material-icons` (`2a1cf02`), đã merge `--no-ff` vào `main`:
-  - vẽ 4 biểu tượng SVG riêng cho nguyên liệu Rừng Hoa Linh (`spore_dust`, `bee_stinger`, `thorn_vine`, `fairy_petal`) trong `src/ui/icons.tsx` và gắn vào `src/data/items.ts`;
-  - thêm test tự động trong `tests/data/data.test.ts` kiểm tra mọi `svg:` trong dữ liệu vật phẩm đều có định nghĩa tương ứng; ảnh nghiệm thu `screenshots/33-forest-material-icons.png`.
-- **T-401**, nhánh `feature/antigravity-t401-webgl-fallback` (`a46fcb7`), đã merge `--no-ff` vào `main`:
-  - thêm `detectWebGL()`, `WebGLUnavailableError` và callback `onContextLost`/`onContextRestored` trong `src/rendering/engine.ts`;
-  - hiển thị màn hình báo lỗi tiếng Việt có hướng dẫn khắc phục (Safari iPad / tăng tốc phần cứng / nút tải lại) trong `src/ui/App.tsx`, `src/game/session.ts`, `src/main.tsx`, `src/dev/harness.ts`;
-  - thêm `tests/unit/webgl.test.ts` (5 test) và `tests/e2e/webgl-fallback.spec.ts` (qua trong 5,2 giây, ảnh `screenshots/30-webgl-fallback.png`); hỗ trợ `CHROME_EXECUTABLE` trong `playwright.config.ts`.
-- **T-402 (REVIEW — chờ chủ dự án duyệt đồ họa trước khi merge `main`)**, nhánh `feature/antigravity-t402-camera-occlusion` (`977b02a`):
-  - thêm `CameraOccluder` trong `src/rendering/camera.ts` và tích hợp vào `WorldView`: làm mờ mượt nhà cửa, tường, cột đèn, cổng, cây chắn giữa camera và nhân vật (cả mesh tĩnh lẫn từng bản sao riêng lẻ của `InstancedMesh` mà không làm mờ các cây/nhà khác);
-  - loại bỏ cấp phát `Vector3` mỗi khung hình trong `FollowCamera.update()`;
-  - `tests/unit/camera-occlusion.test.ts` (2/2 qua), ảnh chụp trực tiếp trong Thành Gió Bắc: `screenshots/31-camera-occlusion-city.png`.
-- **T-502 đợt 1 (REVIEW — chờ chủ dự án duyệt đồ họa trước khi merge `main`)**, nhánh `feature/antigravity-t502-ipad-rendering-opt` (`9a72de4`):
-  - gộp draw call toàn cảnh (`placements` + `scatter` + hồ sen gộp 1 `InstancedMesh`/asset, gộp 16 cột đèn thành 3 `InstancedMesh` qua `lampPosts()`, gộp 8 cột đấu trường thành 1 `InstancedMesh`, tắt `castShadow` cho núi/đồi đường chân trời và lá sen);
-  - LOD khoảng cách 3 bậc cho NPC/decor/quái theo mức đồ họa, loại bỏ cấp phát mỗi khung hình trong `SkyAndLight.apply()` và `WorldView.update()`, giải phóng geometry/material đạo cụ thủ tục trong `WorldView.dispose()`, tỷ lệ hạt VFX theo mức đồ họa (`setFxQuality`);
-  - thêm VFX theo concept cho Cáo Lửa (lửa đuôi + chóp tai) và Mèo Robot (mắt + lõi năng lượng xanh dương + hạt quay) neo theo `Box3` thật của model (`screenshots/32-pet-vfx-farm.png`);
-  - **Đo trực tiếp trên `/?harness=world` (Chromium + SwiftShader, mức High — KHÔNG công bố làm FPS iPad):**
-    - Thành Gió Bắc: `drawCalls` 205 → 180 (−12,2%), `geometries` 171 → 124 (−27,5%);
-    - Rừng Hoa Linh: `drawCalls` 147 → 111 (−24,5%), `triangles` 327.205 → 290.823 (−11,1%), `geometries` 93 → 82, `textures` 149 → 109 (−26,8%);
-  - `tests/unit/rendering-opt.test.ts` (4/4 qua). Đợt 2 (nén texture KTX2) cần công cụ `toktx` chưa cài trong môi trường này.
-- **Kết quả kiểm thử trên `main`:** `npm run typecheck` sạch; `npm test` 47/47 qua; `npm run assets:validate` 0 lỗi; `npm run build` thành công; `npx playwright test tests/e2e/webgl-fallback.spec.ts` 1/1 qua; ảnh chụp giao diện Túi đồ `screenshots/33-forest-material-icons.png` 0 lỗi trang. (Lưu ý: chạy `forest.spec.ts` trong cùng lệnh bị quá giới hạn 10 phút sau khi đã tới trận boss Hoa Tiên Tử; toàn bộ bộ E2E cũ chưa chạy lại trọn vẹn ở phiên này.)
-- **Chưa làm:**
-  - model 3D nhân vật, thú cưỡi, pet theo concept (T-301…T-310): khảo sát thêm xác nhận gói Quaternius Modular Fantasy miễn phí chỉ có Peasant/Ranger (không có giáp tấm/pháp sư/mục sư và mặt phong cách phương Tây), môi trường VM không có Blender/công cụ dựng model thủ công nên giữ nguyên quy tắc D-009 (không ghép primitive);
-  - đợt 2 của T-502 (nén KTX2).
+- Đầu phiên đã kéo `main` (`114ed25`, gồm T-206 và T-401 của Antigravity). Không sửa file nào trong phạm vi T-402/T-502/T-311 đang chờ duyệt (`camera.ts`, `world-view.ts`, `hero-model.ts`, `fx.ts`, `dev/harness.ts`…).
+- Nhánh `feature/claude-t202-thung-lung-thanh-quang`:
+  - bố cục `VALLEY_LAYOUT`, 4 nhóm quái, boss Độc Giác Thú (model tạm), NPC Seraphine và Hagen, nhiệm vụ Q14–Q18 + phụ + hằng ngày, nhạc `valley`, nền trận `crystal`, VFX `prism`;
+  - cân bằng lại loài khu 3 theo D-015, thêm loài U Linh Hồ Gương (`mon_ghost` CC0);
+  - vũ khí cấp 4, Bộ Thánh Quang, 4 nguyên liệu mới;
+  - test tích hợp chơi nối tiếp từ khu 2 cho 4 nghề; E2E `valley.spec.ts`.
+- **Kiểm thử:** typecheck sạch; `npm test` 52/52; `assets:validate` 0 lỗi; build OK; toàn bộ `npm run e2e` 5/5 qua trong 31,9 phút (boss khu 1, Rừng Hoa Linh, vòng chơi đầy đủ, Thung Lũng Thánh Quang, màn hình không có WebGL). Tất cả trên Chromium + SwiftShader, **không phải Safari/iPad**. Đã merge vào `main`.
 
 ## Việc tiếp theo
 
 1. **Chủ dự án:**
-   - duyệt ảnh chụp nhánh `feature/antigravity-t402-camera-occlusion` (`screenshots/31-camera-occlusion-city.png`) và `feature/antigravity-t502-ipad-rendering-opt` (`screenshots/32-pet-vfx-farm.png`) để merge vào `main` (lưu ý: hai nhánh cùng sửa `src/rendering/world-view.ts`, nên merge T-402 trước rồi rebase/merge T-502 vào `main`);
+   - duyệt ảnh chụp và merge các nhánh đồ họa của Antigravity đang `REVIEW`: `feature/antigravity-t402-camera-occlusion` (`screenshots/31-camera-occlusion-city.png`) và `feature/antigravity-t502-ipad-rendering-opt` (`screenshots/32-pet-vfx-farm.png`). Hai nhánh cùng sửa `src/rendering/world-view.ts`, nên merge T-402 trước rồi rebase/merge T-502;
+   - xem ảnh khu 3 (`screenshots/25`, `27`, `28`, `29`) và quyết định có chấp nhận boss Độc Giác Thú dùng model ngựa tạm trong lúc chờ model kỳ lân không;
    - T-002 (đẩy tag `v0.1.0`) và T-501 (đo trên iPad Air M3 Safari thật);
    - quyết định nguồn model 3D cho T-301…T-310 (nghệ sĩ 3D / Blender + VRoid ngoài môi trường cloud).
 2. **Claude Code:**
-   - **T-101** (thêm `skill1`, `skill2`, `ultimate`, `mountedRun` vào `AnimRole`), **T-103** (`RiderSocket` cho thú cưỡi), hoặc **T-203 / T-205** (khu 4 Sa Mạc Vĩnh Hằng / khu 6 Long Vực Hắc Ám, cân bằng lại chỉ số loài theo D-015 trước);
-   - tránh sửa `src/rendering/camera.ts` và phần `load()`/`update()` của `src/rendering/world-view.ts` trong khi T-402 và T-502 đang chờ duyệt `REVIEW`.
+   - **T-203** (khu 4 Sa Mạc Vĩnh Hằng) theo đúng mẫu T-201/T-202: cân bằng lại loài theo D-015 trước, chơi nối tiếp bằng `playthrough.ts` (thêm `playValley` từ test khu 3);
+   - hoặc T-101 / T-103 / T-104 khi T-402, T-502 đã merge (để tránh sửa chồng `world-view.ts`, `hero-model.ts`).
 3. **Antigravity (phiên sau):**
-   - sau khi T-402 & T-502 được duyệt, hợp nhất sạch vào `main` và chạy trọn bộ `npm run e2e`;
-   - tiếp tục T-301…T-310 khi có môi trường/nguồn model 3D đạt chuẩn concept, và T-502 đợt 2 (KTX2) khi có `toktx`.
+   - T-207: biểu tượng SVG riêng cho 4 nguyên liệu khu 3 (mẫu T-206);
+   - sau khi T-402 và T-502 được duyệt, hợp nhất sạch vào `main` và chạy trọn bộ `npm run e2e` (nay gồm cả `valley.spec.ts`);
+   - T-309 (kỳ lân, golem pha lê, prop pha lê…) và T-301…T-310 khi có nguồn model đạt chuẩn; T-502 đợt 2 (KTX2) khi có `toktx`.
 
 ## Bắt đầu nhanh
 

@@ -1,5 +1,39 @@
 # Changelog
 
+## Chưa phát hành — T-202: khu 3 Thung Lũng Thánh Quang chơi được (Claude)
+
+- **Khu Thung Lũng Thánh Quang (Lv 26–35)** mở cho người chơi: `implemented: true`, vào khi đạt cấp 26 sau khi hoàn thành Q13.
+  - **Bản đồ:** `VALLEY_LAYOUT` trong `src/world/layouts.ts`, dựng hoàn toàn từ asset CC0 đã có (không thêm model mới):
+    - trại Thánh Kỵ Sĩ ở lối vào, Hồ Gương phía tây, ao nhỏ phía đông;
+    - trại thợ mỏ và mỏ pha lê phía đông (giàn khai thác, đuốc, cụm đá thay cho pha lê vì chưa có model pha lê);
+    - phế tích đền cổ phía tây bắc;
+    - đường lát đá có cột đèn dẫn tới vòng đá của boss và Đền Thánh Quang (dùng `bld_church`);
+    - hai vòng núi bao quanh, có chừa khoảng trống sau đền để đền không bị núi che.
+  - **Quái:** 4 nhóm từ 3 loài: Tinh Linh Ánh Sáng, U Linh Hồ Gương (loài mới, model `mon_ghost` CC0 chưa từng dùng), Golem Pha Lê, và nhóm hỗn hợp ở phế tích.
+  - **Boss Độc Giác Thú cấp 35** kèm Golem Pha Lê và Tinh Linh Ánh Sáng, chỉ khiêu chiến được sau khi nhận Q18:
+    - kỹ năng riêng: Sừng Thánh, Xung Phong Thánh Quang (hàng ngang, 25% choáng), Hào Quang Thanh Tẩy (hồi máu và giải hiệu ứng cả phe), tuyệt kỹ Phán Quyết Lăng Kính (toàn đội, 30% câm lặng, VFX mới `prism`);
+    - kịch bản boss: gọi 2 Tinh Linh Ánh Sáng ở 70% HP; thanh tẩy, lá chắn và cuồng nộ ở 35% HP;
+    - **vẫn dùng model tạm:** ngựa chiến CC0 tô trắng, không có sừng (`placeholderModel: true`, T-309).
+  - **NPC:** Seraphine (Thánh Kỵ Sĩ) và Hagen (Thợ Mỏ Pha Lê).
+  - **Âm thanh:** nhạc nền thủ tục mới `valley` (điệu Mixolydian, nhịp chậm, không trống).
+  - **Cảnh trận:** nền `crystal` ít cây, nhiều đá và núi gần.
+- **Cân bằng lại các loài khu 3 theo D-015.** Dữ liệu cũ có HP gốc 1.300–2.200 (không có boss). Nay HP gốc 175–330, boss 1.500, tăng theo cấp; có bảng rơi đồ và nguyên liệu triệu hồi riêng. Golem Pha Lê dựng lá chắn cho cả phe, U Linh có tiếng than giảm công toàn đội, Tinh Linh có chớp sáng gây câm lặng.
+- **Nhiệm vụ:**
+  - chính Q14 Ánh Sáng Phương Bắc (cấp 26) → Q15 Thung Lũng Thánh Quang → Q16 U Linh Hồ Gương (vũ khí cấp 4) → Q17 Mỏ Pha Lê Thất Thủ (giáp, cấp 31) → Q18 Độc Giác Thú (mở Long Ấn Quang, danh hiệu "Người Thanh Tẩy Thánh Quang");
+  - phụ "Pha Lê Cho Thợ Mỏ", hằng ngày "Tuần Tra Thung Lũng";
+  - lời thoại cuối Q13 không còn nói khu 3 "chưa mở".
+- **Vật phẩm:** vũ khí cấp 4 cho 4 nghề, Bộ Thánh Quang (4 món, cấp 26), 4 nguyên liệu mới. Nguyên liệu đang dùng lại biểu tượng chung (T-207 cho Antigravity).
+- **Test:**
+  - `tests/integration/playthrough.ts` có thêm `playForest`, `grindUntilReady`, `capturePet` để khu sau chơi nối tiếp khu trước;
+  - `tests/integration/thung-lung-thanh-quang.test.ts` (mới): kiểm dữ liệu và bố cục, rồi chơi Q14 → Q18 bằng logic thật cho 4 nghề;
+  - `tests/e2e/valley.spec.ts` (mới): chơi qua UI thật từ bản lưu `tests/e2e/fixtures/pre-unicorn.json` do test tích hợp sinh ra (`WRITE_E2E_FIXTURE=pre-unicorn`, D-016); ảnh `screenshots/25`, `27`, `28`, `29`.
+- **Kết quả cân bằng trong test tích hợp** (đội hình `autoArrange`, chưa nâng kỹ năng — không phải dữ liệu người chơi thật):
+  - cả 4 nghề vào thung lũng ở cấp 26, khoảng 32 trận trong thung lũng, không thua trận quái thường nào;
+  - ở cấp 27, cả 4 nghề không thắng được boss (Chiến Sĩ, Pháp Sư, Xạ Thủ thua; Mục Sư hòa vì hết 30 hiệp);
+  - ở cấp 31, cả 4 nghề thắng boss ngay lần đầu.
+
+Kiểm thử đã chạy: `npm run typecheck` sạch; `npm test` 52/52; `npm run assets:validate` 0 lỗi (113 tài nguyên); `npm run build` thành công; `npm run e2e` 5/5 qua trong 31,9 phút (boss khu 1 6,5 phút, Rừng Hoa Linh 6,1 phút, vòng chơi đầy đủ 12,2 phút, Thung Lũng Thánh Quang 7,0 phút, không có WebGL). Chromium + SwiftShader — **chưa kiểm chứng trên Safari iPad thật**. Ảnh khu 1–2 không đổi nên không chụp lại vào repo.
+
 ## Chưa phát hành — T-206 & T-401 (Google Antigravity)
 
 - **T-206 — Biểu tượng SVG riêng cho 4 nguyên liệu Rừng Hoa Linh:**

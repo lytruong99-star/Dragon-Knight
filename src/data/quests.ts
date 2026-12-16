@@ -164,7 +164,72 @@ export const QUESTS: QuestDef[] = [
     dialog: {
       start: ['Hoa Tiên Tử ngự ở khoảng rừng thiêng phía bắc, sau vòng đá cổ.', 'Nàng hồi phục rất nhanh. Hãy dồn sát thương, và mang theo người giải được hiệu ứng trói chân.'],
       progress: 'Đi theo con đường đất về phía bắc tới vòng đá cổ.',
-      complete: ['Ma lực đã tan... Hoa Tiên Tử đã nhớ lại mình là ai.', 'Long Ấn Phong thức tỉnh trong ngươi. Gió của khu rừng sẽ theo ngươi ra trận.', 'Con đường tới Thung Lũng Thánh Quang vẫn chưa mở trong phiên bản này.'],
+      complete: ['Ma lực đã tan... Hoa Tiên Tử đã nhớ lại mình là ai.', 'Long Ấn Phong thức tỉnh trong ngươi. Gió của khu rừng sẽ theo ngươi ra trận.', 'Ánh sáng của Thung Lũng Thánh Quang cũng đang lụi tàn. Khi đủ mạnh, hãy quay lại tìm ta.'],
+    },
+  }),
+  // ======================= Nhiệm vụ chính — Thung Lũng Thánh Quang (khu 3) =======================
+  q({
+    id: 'q_main_14', name: 'Ánh Sáng Phương Bắc', type: 'main', giver: 'npc_druid', turnIn: 'npc_gatekeeper', prereq: ['q_main_13'], levelReq: 22,
+    desc: 'Elowen cảm thấy ánh sáng của Thung Lũng Thánh Quang đang tắt dần. Dọn sạch Cây Gai Ăn Thịt còn lại trong rừng để rèn luyện, đạt cấp 26 rồi gặp Người Giữ Cổng Sylas.',
+    objectives: [{ type: 'kill', target: 'man_eater', count: 8, label: 'Đánh bại Cây Gai Ăn Thịt' }, { type: 'level', count: 26, label: 'Đạt cấp 26' }],
+    rewards: { exp: 3000, gold: 1200, items: [{ itemId: 'con_exp_book', qty: 3 }, { itemId: 'mat_enhance_stone', qty: 4 }] },
+    dialog: {
+      start: ['Hoa Tiên Tử kể rằng Độc Giác Thú — thần thú canh giữ thung lũng phía bắc — cũng đã bị bóng tối chạm vào.', 'Thung lũng nguy hiểm hơn khu rừng này nhiều. Hãy rèn luyện thêm, rồi nhờ Sylas mở cổng.'],
+      progress: 'Cây Gai Ăn Thịt mọc lại ở phế tích phía tây nam và khoảng rừng phía đông bắc.',
+      complete: ['Elowen đã báo cho ta. Cổng tới Thung Lũng Thánh Quang đã sẵn sàng.', 'Thánh Kỵ Sĩ Seraphine đang giữ trại ở lối vào thung lũng. Đi đi, hiệp sĩ.'],
+    },
+  }),
+  q({
+    id: 'q_main_15', name: 'Thung Lũng Thánh Quang', type: 'main', giver: 'npc_gatekeeper', turnIn: 'npc_paladin', prereq: ['q_main_14'], levelReq: 26,
+    desc: 'Dịch chuyển tới Thung Lũng Thánh Quang, đánh bại Tinh Linh Ánh Sáng bị rối loạn quanh đồng cỏ lối vào rồi tìm Thánh Kỵ Sĩ Seraphine.',
+    objectives: [
+      { type: 'enterZone', target: 'thung_lung_thanh_quang', count: 1, label: 'Dịch chuyển tới Thung Lũng Thánh Quang' },
+      { type: 'kill', target: 'light_sprite', count: 5, label: 'Đánh bại Tinh Linh Ánh Sáng' },
+    ],
+    rewards: { exp: 3600, gold: 1300, items: [{ itemId: 'eq_helm_4', qty: 1 }] },
+    dialog: {
+      start: ['Thung lũng nằm giữa những ngọn núi tuyết. Tinh linh ở đó từng hiền lành, giờ chúng tấn công cả người qua đường.', 'Chớp sáng của chúng làm câm lặng cả một hàng — đừng xếp hết người dùng phép vào một hàng.'],
+      progress: 'Tinh Linh Ánh Sáng bay quanh đồng cỏ phía tây lối vào.',
+      complete: ['Ngươi là hiệp sĩ mà Elowen nhắc tới? Ta là Seraphine, Thánh Kỵ Sĩ cuối cùng của thung lũng.', 'Chiếc mũ này được ban phúc trong Đền Thánh Quang. Nó sẽ giữ cho đầu óc ngươi tỉnh táo.'],
+    },
+  }),
+  q({
+    id: 'q_main_16', name: 'U Linh Hồ Gương', type: 'main', giver: 'npc_paladin', turnIn: 'npc_paladin', prereq: ['q_main_15'], levelReq: 26,
+    desc: 'U Linh trỗi dậy từ Hồ Gương phía tây, nguyền rủa bất kỳ ai tới gần. Đánh bại chúng và mang Tinh Chất U Linh về cho Seraphine.',
+    objectives: [
+      { type: 'kill', target: 'lake_wraith', count: 6, label: 'Đánh bại U Linh Hồ Gương' },
+      { type: 'collect', target: 'mat_wraith_essence', count: 3, label: 'Thu thập Tinh Chất U Linh' },
+    ],
+    rewards: { exp: 4800, gold: 1600, items: [{ itemId: 'eq_weapon_{class}_4', qty: 1 }, { itemId: 'eq_boots_4', qty: 1 }] },
+    dialog: {
+      start: ['Lời nguyền của U Linh làm vết thương không lành. Tiếng than của chúng làm cả đội yếu đi.', 'Hãy kết liễu chúng thật nhanh, trước khi lời nguyền kịp ngấm.'],
+      progress: 'Hồ Gương nằm ở phía tây thung lũng.',
+      complete: ['Tinh chất này sẽ được thanh tẩy trong đền. Đổi lại, hãy nhận vũ khí được rèn từ ánh sáng thung lũng.'],
+    },
+  }),
+  q({
+    id: 'q_main_17', name: 'Mỏ Pha Lê Thất Thủ', type: 'main', giver: 'npc_paladin', turnIn: 'npc_miner', prereq: ['q_main_16'], levelReq: 28,
+    desc: 'Golem Pha Lê đã chiếm mỏ phía đông. Đánh bại chúng, đạt cấp 31 rồi gặp thợ mỏ Hagen ở trại khai thác.',
+    objectives: [
+      { type: 'kill', target: 'crystal_golem', count: 6, label: 'Đánh bại Golem Pha Lê' },
+      { type: 'level', count: 31, label: 'Đạt cấp 31' },
+    ],
+    rewards: { exp: 6400, gold: 2200, items: [{ itemId: 'eq_armor_4', qty: 1 }, { itemId: 'eq_legs_4', qty: 1 }, { itemId: 'mat_enchant_scroll', qty: 3 }] },
+    dialog: {
+      start: ['Golem rất bền và dựng khiên pha lê che cả đội. Hãy hạ kẻ dựng khiên trước, hoặc dùng đòn đánh nhiều mục tiêu.', 'Hagen vẫn cố thủ ở trại khai thác. Anh ấy sẽ cần giúp đỡ.'],
+      progress: 'Mỏ pha lê nằm ở phía đông thung lũng.',
+      complete: ['Ngươi đánh tan được lũ Golem? Ta là Hagen, thợ mỏ già của thung lũng này.', 'Bộ giáp này ta đẽo từ pha lê thánh. Mặc vào đi — ngươi sẽ cần nó khi đối mặt Độc Giác Thú.'],
+    },
+  }),
+  q({
+    id: 'q_main_18', name: 'Độc Giác Thú', type: 'main', giver: 'npc_miner', turnIn: 'npc_paladin', prereq: ['q_main_17'], levelReq: 31,
+    desc: 'Thanh tẩy Độc Giác Thú trước Đền Thánh Quang phía bắc. Thần thú húc phá hàng ngang, hồi phục cả phe và làm câm lặng toàn đội.',
+    objectives: [{ type: 'defeatBoss', target: 'unicorn', count: 1, label: 'Đánh bại Độc Giác Thú' }],
+    rewards: { exp: 9000, gold: 4000, items: [{ itemId: 'mat_dragon_essence', qty: 6 }, { itemId: 'gem_ruby', qty: 1 }], unlocks: ['emblem_light'], title: 'Người Thanh Tẩy Thánh Quang' },
+    dialog: {
+      start: ['Độc Giác Thú đứng canh trước Đền Thánh Quang, sau vòng đá cổ ở cuối thung lũng.', 'Nó tự hồi phục và giải mọi hiệu ứng ngươi gây ra. Dồn sát thương thật nhanh, và chuẩn bị chống câm lặng.'],
+      progress: 'Đi theo con đường lát đá về phía bắc tới Đền Thánh Quang.',
+      complete: ['Ánh sáng đã trở lại... Độc Giác Thú cúi đầu trước ngươi.', 'Long Ấn Quang thức tỉnh. Nó sẽ định kỳ thanh tẩy hiệu ứng bất lợi cho cả đội.', 'Con đường tới Sa Mạc Vĩnh Hằng vẫn chưa mở trong phiên bản này.'],
     },
   }),
   // ======================= Nhiệm vụ phụ =======================
@@ -210,6 +275,13 @@ export const QUESTS: QuestDef[] = [
     rewards: { exp: 700, gold: 300, items: [{ itemId: 'con_pet_meat', qty: 4 }, { itemId: 'gem_emerald', qty: 1 }] },
     dialog: { start: ['Bào tử của Nấm Tinh vừa là chất độc, vừa là thuốc giải.', 'Mang cho ta 6 phần, ta sẽ đền đáp.'], progress: 'Nấm Tinh mọc ở phía tây, gần lối vào rừng.', complete: ['Đủ rồi! Thuốc này sẽ cứu được nhiều tinh linh.'] },
   }),
+  q({
+    id: 'q_side_crystal', name: 'Pha Lê Cho Thợ Mỏ', type: 'side', giver: 'npc_miner', turnIn: 'npc_miner', levelReq: 28, prereq: ['q_main_17'],
+    desc: 'Hagen cần Mảnh Pha Lê Thánh để sửa lại đèn mỏ.',
+    objectives: [{ type: 'collect', target: 'mat_crystal_shard', count: 6, label: 'Mang 6 Mảnh Pha Lê Thánh' }],
+    rewards: { exp: 1600, gold: 700, items: [{ itemId: 'mat_enhance_stone', qty: 4 }, { itemId: 'gem_sapphire', qty: 1 }] },
+    dialog: { start: ['Mỏ tối om từ khi Golem phát điên. Mang cho ta 6 mảnh pha lê, ta sẽ thắp lại đèn.'], progress: 'Golem Pha Lê ở mỏ phía đông rơi ra mảnh pha lê.', complete: ['Sáng rồi! Mỏ của ta sống lại rồi. Cầm lấy, ngươi xứng đáng.'] },
+  }),
   // ======================= Nhiệm vụ ngày =======================
   q({
     id: 'q_daily_hunt', name: 'Săn Quái Hằng Ngày', type: 'daily', giver: 'npc_scout', turnIn: 'npc_scout', levelReq: 3,
@@ -224,5 +296,12 @@ export const QUESTS: QuestDef[] = [
     objectives: [{ type: 'kill', target: '*', count: 10, label: 'Tiêu diệt quái vật ở Rừng Hoa Linh', zone: 'rung_hoa_linh' }],
     rewards: { exp: 900, gold: 420, items: [{ itemId: 'con_pet_meat', qty: 2 }, { itemId: 'mat_enhance_stone', qty: 2 }] },
     dialog: { start: ['Tinh linh bị tha hóa mọc lại mỗi ngày. Giúp ta giữ an toàn cho khu rừng.'], progress: 'Đánh bất kỳ nhóm quái nào trong rừng.', complete: ['Khu rừng yên bình thêm một ngày. Cảm ơn ngươi!'] },
+  }),
+  q({
+    id: 'q_daily_valley', name: 'Tuần Tra Thung Lũng', type: 'daily', giver: 'npc_paladin', turnIn: 'npc_paladin', levelReq: 28, prereq: ['q_main_16'],
+    desc: 'Tiêu diệt 10 quái vật bất kỳ ở Thung Lũng Thánh Quang. Làm mới mỗi ngày.',
+    objectives: [{ type: 'kill', target: '*', count: 10, label: 'Tiêu diệt quái vật ở Thung Lũng Thánh Quang', zone: 'thung_lung_thanh_quang' }],
+    rewards: { exp: 1800, gold: 700, items: [{ itemId: 'con_pet_meat', qty: 2 }, { itemId: 'mat_enhance_stone', qty: 3 }] },
+    dialog: { start: ['Bóng tối vẫn sinh ra quái vật mỗi ngày. Giúp ta giữ thung lũng sáng thêm một ngày.'], progress: 'Đánh bất kỳ nhóm quái nào trong thung lũng.', complete: ['Thung lũng bình yên thêm một ngày. Cảm ơn ngươi!'] },
   }),
 ];
