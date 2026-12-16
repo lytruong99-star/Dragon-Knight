@@ -37,6 +37,13 @@ export const BOSS_SCRIPTS: Record<string, BossScript> = {
       { hpPct: 40, text: 'Hoa Tiên Tử nở rộ, thanh tẩy bản thân', cleanse: true, shieldPct: 15 },
     ],
   },
+  unicorn: {
+    id: 'unicorn',
+    phases: [
+      { hpPct: 70, text: 'Độc Giác Thú gọi Tinh Linh Ánh Sáng!', summon: { species: 'light_sprite', count: 2, levelOffset: -3 } },
+      { hpPct: 35, text: 'Sừng Độc Giác Thú bừng sáng — thanh tẩy và cuồng nộ!', cleanse: true, shieldPct: 15, enrage: { atkPct: 20, spdPct: 10 } },
+    ],
+  },
   mummy_king: {
     id: 'mummy_king',
     phases: [

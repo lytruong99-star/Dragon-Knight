@@ -4,7 +4,7 @@
  * SFX: tổng hợp từ nhiễu/sóng cơ bản.
  * iOS Safari yêu cầu AudioContext được mở trong một thao tác người dùng → gọi unlock() ở pointerdown đầu tiên.
  */
-export type MusicTheme = 'title' | 'city' | 'plains' | 'forest' | 'battle' | 'boss' | 'victory' | 'none';
+export type MusicTheme = 'title' | 'city' | 'plains' | 'forest' | 'valley' | 'battle' | 'boss' | 'victory' | 'none';
 
 type Theme = { bpm: number; root: number; scale: number[]; chords: number[][]; pad: number; pluck: number; bass: number; drums: 0 | 1 | 2; pluckPattern: number[] };
 
@@ -17,6 +17,7 @@ const THEMES: Record<Exclude<MusicTheme, 'none'>, Theme> = {
   city: { bpm: 92, root: 55, scale: MAJOR, chords: [[0, 2, 4], [3, 5, 0], [4, 6, 1], [0, 2, 4], [5, 0, 2], [3, 5, 0], [1, 3, 5], [4, 6, 1]], pad: 0.32, pluck: 0.42, bass: 0.3, drums: 0, pluckPattern: [0, 4, 2, 4, 7, 4, 2, 4] },
   plains: { bpm: 104, root: 52, scale: DORIAN, chords: [[0, 2, 4], [6, 1, 3], [5, 0, 2], [6, 1, 3]], pad: 0.3, pluck: 0.4, bass: 0.35, drums: 1, pluckPattern: [0, 2, 4, 2, 5, 4, 2, 1] },
   forest: { bpm: 84, root: 57, scale: [0, 2, 4, 6, 7, 9, 11], chords: [[0, 2, 4], [1, 3, 5], [5, 0, 2], [4, 6, 1]], pad: 0.42, pluck: 0.36, bass: 0.22, drums: 0, pluckPattern: [0, 4, 7, 4, 9, 7, 4, 2] },
+  valley: { bpm: 76, root: 59, scale: [0, 2, 4, 5, 7, 9, 10], chords: [[0, 2, 4], [6, 1, 3], [3, 5, 0], [4, 6, 1]], pad: 0.46, pluck: 0.3, bass: 0.2, drums: 0, pluckPattern: [0, 4, 2, 7, 4, 9, 7, 4] },
   battle: { bpm: 138, root: 50, scale: MINOR, chords: [[0, 2, 4], [5, 0, 2], [6, 1, 3], [4, 6, 1]], pad: 0.22, pluck: 0.36, bass: 0.45, drums: 2, pluckPattern: [0, 0, 4, 0, 7, 0, 4, 2] },
   boss: { bpm: 150, root: 45, scale: [0, 1, 3, 5, 7, 8, 10], chords: [[0, 2, 4], [1, 3, 5], [5, 0, 2], [4, 6, 1]], pad: 0.3, pluck: 0.36, bass: 0.55, drums: 2, pluckPattern: [0, 1, 0, 4, 0, 1, 7, 4] },
   victory: { bpm: 120, root: 60, scale: MAJOR, chords: [[0, 2, 4], [3, 5, 0], [4, 6, 1], [0, 2, 4]], pad: 0.35, pluck: 0.45, bass: 0.3, drums: 1, pluckPattern: [0, 2, 4, 7, 4, 7, 9, 7] },

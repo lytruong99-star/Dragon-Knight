@@ -1,6 +1,6 @@
 /**
  * E2E khu 2 Rừng Hoa Linh qua giao diện thật, từ bản lưu nhập bằng JSON (tests/e2e/fixtures/pre-fairy.json).
- * Bản lưu được sinh bằng chính kịch bản logic tests/integration/rung-hoa-linh.test.ts (WRITE_E2E_FIXTURE=1),
+ * Bản lưu được sinh bằng chính kịch bản logic tests/integration/rung-hoa-linh.test.ts (WRITE_E2E_FIXTURE=pre-fairy),
  * không chỉnh tay chỉ số: chiến binh cấp 21 đã chơi Q1→Q12 và đang nhận Q13 "Hoa Tiên Tử Tha Hóa".
  * Kiểm: cảnh rừng tải được không lỗi, NPC của khu, tự tìm đường tới boss, thắng boss.
  * Chromium + SwiftShader, KHÔNG phải Safari iPad.

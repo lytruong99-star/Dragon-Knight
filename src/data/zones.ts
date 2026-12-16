@@ -28,7 +28,17 @@ export const ZONES: ZoneInput[] = [
     ],
     boss: { species: 'flower_fairy', level: 25, pos: [0, -62], escorts: ['man_eater', 'arcane_bee'], requiresQuest: 'q_main_13', cooldownSec: 60 },
   },
-  { id: 'thung_lung_thanh_quang', name: 'Thung Lũng Thánh Quang', type: 'COMBAT', levelRange: [26, 35], desc: 'Núi non, hồ nước, pha lê và đền thờ ánh sáng. (Phase 3)', music: 'valley', spawn: [0, 60], unlock: { level: 26 }, implemented: false, bgColor: '#e8f4ff', battleGround: 'crystal' },
+  {
+    id: 'thung_lung_thanh_quang', name: 'Thung Lũng Thánh Quang', type: 'COMBAT', levelRange: [26, 35], desc: 'Thung lũng giữa núi tuyết với Hồ Gương, mỏ pha lê và phế tích đền cổ. Độc Giác Thú canh giữ Đền Thánh Quang ở cuối thung lũng.',
+    music: 'valley', spawn: [0, 62], unlock: { level: 26, quest: 'q_main_13' }, implemented: true, bgColor: '#e8f4ff', battleGround: 'crystal',
+    encounters: [
+      { id: 'enc_sprite', species: 'light_sprite', companions: [], level: [26, 28], groupSize: [2, 3], center: [-20, 40], radius: 14, count: 5, respawnSec: 25 },
+      { id: 'enc_wraith', species: 'lake_wraith', companions: ['light_sprite'], level: [27, 30], groupSize: [2, 3], center: [-18, 6], radius: 10, count: 4, respawnSec: 25 },
+      { id: 'enc_golem', species: 'crystal_golem', companions: ['lake_wraith'], level: [29, 32], groupSize: [2, 3], center: [30, -20], radius: 13, count: 4, respawnSec: 30 },
+      { id: 'enc_temple', species: 'crystal_golem', companions: ['light_sprite', 'lake_wraith'], level: [32, 34], groupSize: [3, 4], center: [-24, -38], radius: 11, count: 3, respawnSec: 35 },
+    ],
+    boss: { species: 'unicorn', level: 35, pos: [0, -62], escorts: ['crystal_golem', 'light_sprite'], requiresQuest: 'q_main_18', cooldownSec: 60 },
+  },
   { id: 'sa_mac_vinh_hang', name: 'Sa Mạc Vĩnh Hằng', type: 'COMBAT', levelRange: [36, 45], desc: 'Sa mạc, kim tự tháp và lăng mộ cổ. (Phase 3)', music: 'desert', spawn: [0, 60], unlock: { level: 36 }, implemented: false, bgColor: '#ffe2a8', battleGround: 'sand', boss: { species: 'mummy_king', level: 45, pos: [0, -60], escorts: [], cooldownSec: 60 } },
   { id: 'den_tho_xa_nu', name: 'Đền Thờ Xà Nữ', type: 'COMBAT', levelRange: [46, 55], desc: 'Đền cổ, đầm lầy, tượng hóa đá và phế tích. (Phase 3)', music: 'temple', spawn: [0, 60], unlock: { level: 46 }, implemented: false, bgColor: '#b9d6c2', battleGround: 'swamp', boss: { species: 'medusa', level: 55, pos: [0, -60], escorts: [], cooldownSec: 60 } },
   { id: 'long_vuc_hac_am', name: 'Long Vực Hắc Ám', type: 'COMBAT', levelRange: [56, 60], desc: 'Núi lửa, đảo bay, dung nham và lâu đài hắc long. (Phase 3)', music: 'volcano', spawn: [0, 60], unlock: { level: 56 }, implemented: false, bgColor: '#5a2a2a', battleGround: 'lava', boss: { species: 'bahamut', level: 60, pos: [0, -60], escorts: [], cooldownSec: 300 } },

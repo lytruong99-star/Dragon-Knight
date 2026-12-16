@@ -17,7 +17,7 @@ const KAYKIT = { idle: 'Idle', walk: 'Walking_A', attack: '1H_Melee_Attack_Chop'
 /** Chiều cao hiển thị (m). Anh hùng cao ~1.9 m (tỉ lệ chibi). */
 const HEIGHT: Record<string, number> = {
   slime_moss: 1.0, wolf_wild: 1.15, goblin_tribal: 1.35, orc_warrior: 1.95, orc_warlord: 3.0, fire_fox: 1.05, snow_yeti: 2.0, robo_cat: 1.05,
-  shroom_sprite: 1.2, arcane_bee: 1.3, man_eater: 1.8, flower_fairy: 3.0, light_sprite: 1.4, crystal_golem: 2.2, tomb_guard: 2.1, desert_spider: 1.3,
+  shroom_sprite: 1.2, arcane_bee: 1.3, man_eater: 1.8, flower_fairy: 3.0, light_sprite: 1.4, lake_wraith: 1.5, crystal_golem: 2.2, unicorn: 3.4, tomb_guard: 2.1, desert_spider: 1.3,
   mummy_king: 3.2, venom_snake: 1.4, medusa: 3.2, fire_imp: 1.9, dragon_whelp: 1.6, ice_dragon: 1.8, fire_dragon: 1.8, bahamut: 5.5,
 };
 
@@ -143,9 +143,53 @@ export const SPECIES: SpeciesDef[] = [
     anims: HUMANOID, scale: 0.9, placeholderModel: true, expBase: 900, goldBase: 520,
     drops: [{ itemId: 'mat_fairy_petal', chance: 100, qty: 1 }, { itemId: 'eq_weapon_war_3', chance: 25, qty: 1 }, { itemId: 'eq_weapon_mage_3', chance: 25, qty: 1 }, { itemId: 'eq_weapon_rng_3', chance: 25, qty: 1 }, { itemId: 'eq_weapon_pri_3', chance: 25, qty: 1 }, { itemId: 'mat_enhance_stone', chance: 100, qty: 4 }, { itemId: 'gem_emerald', chance: 50, qty: 1 }],
   }),
-  // ======================= Thung Lũng Thánh Quang (Map 3) =======================
-  sp({ id: 'light_sprite', name: 'Tinh Linh Ánh Sáng', race: 'sprite', quality: 'blue', modelId: 'mon_hywirl', role: 'Sát thương phép', baseStats: { hp: 1300, patk: 60, matk: 170, pdef: 70, mdef: 110, spd: 70 }, growth: { hp: 40, patk: 2, matk: 5, pdef: 2.4, mdef: 3.4, spd: 0.8 }, basicSkill: 'sprite_light', summonCost: { gold: 2000, items: [] }, challengeLevel: 28, zone: 'thung_lung_thanh_quang', desc: 'Tinh linh thuần khiết của thung lũng.', anims: FLYER, scale: 0.45 }),
-  sp({ id: 'crystal_golem', name: 'Golem Pha Lê', race: 'sprite', quality: 'purple', modelId: 'mon_goleling', role: 'Chống chịu', baseStats: { hp: 2200, patk: 150, matk: 50, pdef: 160, mdef: 120, spd: 35 }, growth: { hp: 70, patk: 4, matk: 1.4, pdef: 5, mdef: 4, spd: 0.4 }, basicSkill: 'golem_crush', summonCost: { gold: 2400, items: [] }, challengeLevel: 32, zone: 'thung_lung_thanh_quang', desc: 'Golem kết tinh từ pha lê thánh.', anims: FLYER, scale: 0.5, placeholderModel: true }),
+  // ======================= Thung Lũng Thánh Quang (Map 3, Lv 26–35) =======================
+  // Cùng thang chỉ số với khu 1–2 (D-015); cân bằng bằng tests/integration/thung-lung-thanh-quang.test.ts.
+  sp({
+    id: 'light_sprite', name: 'Tinh Linh Ánh Sáng', race: 'sprite', quality: 'blue', modelId: 'mon_hywirl', role: 'Sát thương phép · Câm lặng',
+    baseStats: { hp: 175, patk: 10, matk: 30, pdef: 11, mdef: 16, spd: 52, crit: 7, acc: 97, dodge: 8, block: 0, critDmg: 160 },
+    growth: { hp: 26, patk: 1, matk: 4.3, pdef: 1.5, mdef: 2.3, spd: 0.8 },
+    basicSkill: 'sprite_light', skills: ['sprite_flash'],
+    summonCost: { gold: 1600, items: [{ itemId: 'mat_light_mote', qty: 4 }] }, summonTimeSec: 120, challengeLevel: 28, zone: 'thung_lung_thanh_quang',
+    desc: 'Tinh linh thuần khiết của thung lũng, nay bị bóng tối của Bahamut làm rối loạn. Chớp sáng của nó khiến cả hàng bị câm lặng.',
+    lore: 'Tinh Linh Ánh Sáng sinh ra từ tia nắng đầu tiên chạm vào đỉnh núi tuyết mỗi sáng.',
+    anims: FLYER, scale: 0.45, expBase: 48, goldBase: 19,
+    drops: [{ itemId: 'mat_light_mote', chance: 60, qty: 1 }, { itemId: 'eq_helm_4', chance: 3, qty: 1 }, { itemId: 'gem_topaz', chance: 4, qty: 1 }],
+  }),
+  sp({
+    id: 'lake_wraith', name: 'U Linh Hồ Gương', race: 'demon', quality: 'blue', modelId: 'mon_ghost', role: 'Lời nguyền · Suy yếu',
+    baseStats: { hp: 200, patk: 12, matk: 27, pdef: 12, mdef: 18, spd: 46, crit: 5, acc: 96, dodge: 6, block: 0, critDmg: 150 },
+    growth: { hp: 30, patk: 1.2, matk: 3.9, pdef: 1.6, mdef: 2.6, spd: 0.7 },
+    basicSkill: 'ghost_curse', skills: ['wraith_wail'], passives: [{ type: 'evasive', value: 6, desc: 'Né tránh +6%' }],
+    summonCost: { gold: 1800, items: [{ itemId: 'mat_wraith_essence', qty: 4 }] }, summonTimeSec: 120, challengeLevel: 30, zone: 'thung_lung_thanh_quang',
+    desc: 'Linh hồn lữ khách chết đuối trong Hồ Gương. Lời nguyền của nó làm giảm hồi máu, tiếng than làm suy yếu cả đội.',
+    lore: 'Người ta nói ai soi mặt xuống Hồ Gương vào đêm không trăng sẽ thấy U Linh đứng sau lưng mình.',
+    anims: FLYER, scale: 0.45, expBase: 52, goldBase: 21,
+    drops: [{ itemId: 'mat_wraith_essence', chance: 60, qty: 1 }, { itemId: 'eq_boots_4', chance: 3, qty: 1 }, { itemId: 'gem_sapphire', chance: 4, qty: 1 }],
+  }),
+  sp({
+    id: 'crystal_golem', name: 'Golem Pha Lê', race: 'sprite', quality: 'purple', modelId: 'mon_goleling', role: 'Chống chịu · Lá chắn',
+    baseStats: { hp: 330, patk: 30, matk: 8, pdef: 26, mdef: 20, spd: 24, crit: 4, acc: 95, dodge: 0, block: 12, critDmg: 150 },
+    growth: { hp: 50, patk: 4.2, matk: 0.8, pdef: 3.6, mdef: 2.8, spd: 0.3 },
+    basicSkill: 'golem_crush', skills: ['crystal_guard'],
+    summonCost: { gold: 2400, items: [{ itemId: 'mat_crystal_shard', qty: 5 }] }, summonTimeSec: 150, challengeLevel: 32, zone: 'thung_lung_thanh_quang',
+    desc: 'Golem kết tinh từ pha lê thánh. Rất chậm nhưng cực bền, dựng lá chắn pha lê che cả đội.',
+    lore: 'Thợ mỏ của thung lũng từng dùng Golem Pha Lê để khai thác. Khi bóng tối lan tới, chúng quay sang tấn công chủ.',
+    anims: FLYER, scale: 0.5, tint: '#9fd6ff', placeholderModel: true, expBase: 58, goldBase: 23,
+    drops: [{ itemId: 'mat_crystal_shard', chance: 60, qty: 1 }, { itemId: 'eq_armor_4', chance: 3, qty: 1 }, { itemId: 'eq_legs_4', chance: 3, qty: 1 }, { itemId: 'mat_enhance_stone', chance: 25, qty: 1 }],
+  }),
+  sp({
+    id: 'unicorn', name: 'Độc Giác Thú', race: 'beast', isBoss: true, quality: 'orange', modelId: 'mount_horse', role: 'Boss · Thánh quang · Câm lặng',
+    baseStats: { hp: 1500, patk: 40, matk: 48, pdef: 36, mdef: 44, spd: 52, crit: 10, acc: 98, dodge: 6, block: 0, critDmg: 165 },
+    growth: { hp: 165, patk: 4.4, matk: 5.4, pdef: 4, mdef: 4.6, spd: 0.6 },
+    basicSkill: 'unicorn_horn', skills: ['unicorn_charge', 'unicorn_radiance'], ultimate: 'unicorn_judgement', rageThreshold: 100,
+    passives: [{ type: 'regen', value: 2, desc: 'Hồi 2% HP tối đa mỗi lượt' }],
+    bossAi: 'unicorn', summonCost: { gold: 6000, items: [{ itemId: 'mat_unicorn_horn', qty: 1 }, { itemId: 'mat_light_mote', qty: 10 }] }, summonTimeSec: 300, challengeLevel: 35, zone: 'thung_lung_thanh_quang',
+    desc: 'Thần thú hộ vệ thung lũng, bị ma lực của Bahamut biến ánh sáng thành cơn thịnh nộ. Húc phá hàng ngang, hồi phục cả phe và làm câm lặng toàn đội — nên mang Long Ấn Phong hoặc pet giải hiệu ứng.',
+    lore: 'Sừng của Độc Giác Thú từng là ngọn đèn dẫn đường cho lữ khách vượt núi tuyết. Giờ ánh sáng ấy chói tới mức thiêu đốt.',
+    anims: { idle: 'Idle', walk: 'Walk', attack: 'Jump', cast: 'Jump', death: 'Death', victory: 'Jump' }, scale: 2.6, tint: '#f4f1ff', placeholderModel: true, expBase: 1200, goldBase: 700,
+    drops: [{ itemId: 'mat_unicorn_horn', chance: 100, qty: 1 }, { itemId: 'eq_weapon_war_4', chance: 25, qty: 1 }, { itemId: 'eq_weapon_mage_4', chance: 25, qty: 1 }, { itemId: 'eq_weapon_rng_4', chance: 25, qty: 1 }, { itemId: 'eq_weapon_pri_4', chance: 25, qty: 1 }, { itemId: 'mat_enhance_stone', chance: 100, qty: 5 }, { itemId: 'gem_topaz', chance: 50, qty: 1 }],
+  }),
   // ======================= Sa Mạc Vĩnh Hằng (Map 4) =======================
   sp({ id: 'tomb_guard', name: 'Vệ Binh Lăng Mộ', race: 'demon', quality: 'blue', modelId: 'mon_skeleton_warrior', role: 'Cận chiến', baseStats: { hp: 2600, patk: 210, matk: 60, pdef: 170, mdef: 120, spd: 55 }, growth: { hp: 70, patk: 5, matk: 1.5, pdef: 4, mdef: 3, spd: 0.6 }, basicSkill: 'skel_slash', summonCost: { gold: 3200, items: [] }, challengeLevel: 40, zone: 'sa_mac_vinh_hang', desc: 'Bộ xương canh giữ lăng mộ cổ.', anims: KAYKIT, scale: 0.5 }),
   sp({ id: 'desert_spider', name: 'Bọ Cạp Cát', race: 'beast', quality: 'green', modelId: 'mon_spider', role: 'Gây độc', baseStats: { hp: 2100, patk: 200, matk: 40, pdef: 130, mdef: 100, spd: 70 }, growth: { hp: 60, patk: 5, matk: 1, pdef: 3, mdef: 2.4, spd: 0.8 }, basicSkill: 'snake_bite', summonCost: { gold: 3000, items: [] }, challengeLevel: 38, zone: 'sa_mac_vinh_hang', desc: 'Sinh vật độc của sa mạc.', anims: { idle: 'Spider_Idle', walk: 'Spider_Walk', attack: 'Spider_Attack', death: 'Spider_Death' }, scale: 0.35, placeholderModel: true }),

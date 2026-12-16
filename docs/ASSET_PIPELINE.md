@@ -89,6 +89,12 @@ Phần này lấy từ mã hiện tại. Model mới chỉ cần đáp ứng cá
    - Hiệu ứng: lửa của cáo và lõi năng lượng của mèo robot làm bằng shader hoặc VFX runtime trong `src/rendering/fx.ts`.
 3. **Kết quả cuối:** xuất GLB, thêm vào `asset-sources.mjs` và `import-assets.mjs`, rồi nghiệm thu theo mục 4.
 
+**Model còn thiếu cho khu 3 Thung Lũng Thánh Quang (T-202, 2026-12-16):**
+- **Độc Giác Thú (boss):** chưa có kỳ lân CC0/CC-BY trong các nguồn truy cập được. Tạm dùng `mount_horse` (Quaternius, CC0) tô trắng, `placeholderModel: true`, **không có sừng**. Không ghép sừng bằng khối primitive (D-009). Cần model kỳ lân có rig (Idle/Walk/Run/Attack/Death) hoặc sừng dựng thật gắn vào ngựa trong Blender (T-309).
+- **Golem Pha Lê:** đang mượn `mon_goleling` (sinh vật có cánh) tô xanh. Cần model golem pha lê (T-309).
+- **Pha lê trang trí:** chưa có prop pha lê CC0/CC-BY. Mỏ pha lê và nền trận `crystal` đang dùng cụm `rock_a`/`rock_e`. Khi có prop pha lê, thay trong `VALLEY_LAYOUT` (`src/world/layouts.ts`) và `buildArena()` (`src/rendering/battle-view.ts`).
+- **U Linh Hồ Gương** dùng `mon_ghost` (Quaternius, CC0) đúng chủ đề, không phải model tạm.
+
 ## 6. Đăng bản chơi thử dạng artifact (claude.ai)
 
 Artifact không phục vụ file `.glb` như file thường:

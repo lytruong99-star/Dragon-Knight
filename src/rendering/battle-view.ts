@@ -47,9 +47,9 @@ const COLORS: Record<string, string> = {
   fireball: '#ff7a2f', ember: '#ff9a40', arcaneBolt: '#b07bff', zap: '#ffe94a', holyBolt: '#ffe08a', frost: '#8fe3ff', poisonDart: '#7bd34a',
   arrow: '#fff3c0', bindArrow: '#9aa8ff', multishot: '#fff3c0', pierceArrow: '#ffd24a', breath: '#ff6a2a', inferno: '#ff4a1a', spore: '#a0e06a',
   curse: '#b060ff', thunderstorm: '#bfe3ff', dawn: '#ffe9a0', holyLight: '#fff2b0', quake: '#d9a066', heal: '#7dff8a', holyShield: '#ffe9a0',
-  frostShield: '#8fe3ff', barrier: '#8fd3ff', warcry: '#ff5a3a', roar: '#ff7a3a', pollen: '#ffc6ec',
+  frostShield: '#8fe3ff', barrier: '#8fd3ff', warcry: '#ff5a3a', roar: '#ff7a3a', pollen: '#ffc6ec', prism: '#d8f4ff',
 };
-const SKY_FX = new Set(['thunderstorm', 'dawn', 'holyLight', 'quake', 'pollen']);
+const SKY_FX = new Set(['thunderstorm', 'dawn', 'holyLight', 'quake', 'pollen', 'prism']);
 const PROJ_ORB = new Set(['fireball', 'ember', 'arcaneBolt', 'zap', 'holyBolt', 'frost', 'poisonDart', 'breath', 'inferno', 'spore', 'curse']);
 const PROJ_ARROW = new Set(['arrow', 'bindArrow', 'multishot', 'pierceArrow']);
 
@@ -157,13 +157,20 @@ export class BattleView implements View {
       this.scene.add(await instanced('prop_banner_red', ring(8, 16, 17, [1.2, 1.2], 2)));
       this.scene.add(await instanced('prop_banner_blue', ring(8, 16.5, 17.5, [1.2, 1.2], 9)));
     } else {
-      this.scene.add(await instanced('tree_a', ring(22, 18, 34, [4.5, 6.5], 3)));
-      this.scene.add(await instanced('tree_b', ring(16, 20, 36, [4.5, 6.5], 4)));
+      const crystal = this.ground === 'crystal';
+      this.scene.add(await instanced('tree_a', ring(crystal ? 10 : 22, 18, 34, [4.5, 6.5], 3)));
+      this.scene.add(await instanced('tree_b', ring(crystal ? 8 : 16, 20, 36, [4.5, 6.5], 4)));
       this.scene.add(await instanced('rock_c', ring(10, 15, 22, [5, 8], 5)));
       this.scene.add(await instanced('mountain_a', ring(9, 60, 80, [18, 26], 6)));
       if (this.ground === 'forest') {
         this.scene.add(await instanced('trees_b_large', ring(14, 24, 40, [6.5, 9], 7)));
         this.scene.add(await instanced('trees_a_large', ring(12, 28, 44, [6.5, 9], 8)));
+      }
+      if (crystal) {
+        // Thung Lũng Thánh Quang: nhiều đá, núi gần (chưa có model pha lê — xem ASSET_PIPELINE)
+        this.scene.add(await instanced('rock_e', ring(14, 16, 26, [5, 9], 10)));
+        this.scene.add(await instanced('rock_a', ring(10, 22, 32, [6, 10], 11)));
+        this.scene.add(await instanced('mountain_c', ring(10, 44, 60, [12, 18], 12)));
       }
     }
   }
@@ -376,6 +383,7 @@ export class BattleView implements View {
       case 'thunderstorm': this.fx.add(lightning(p)); this.fx.add(burst(mid, { count: 30, color: '#dff2ff', life: [0.2, 0.5], speed: [2, 6] })); this.cb.onSfx?.('thunder'); break;
       case 'dawn': case 'holyLight': case 'heal': this.fx.add(lightPillar(p, color, 5, 0.9)); this.fx.add(burst(p, { count: 40, color, life: [0.6, 1.2], speed: [0.5, 2], dir: new THREE.Vector3(0, 1, 0), spread: 0.4, radius: 0.6 })); break;
       case 'pollen': this.fx.add(burst(p.clone().setY(p.y + 3.2), { count: 36, color, life: [0.7, 1.3], speed: [0.6, 1.8], dir: new THREE.Vector3(0, -1, 0), spread: 0.9, radius: 1.2 })); this.fx.add(burst(mid, { count: 18, color: '#e6ff9a', life: [0.3, 0.6], speed: [1, 3] })); break;
+      case 'prism': this.fx.add(lightPillar(p, '#fff6c8', 6, 1)); for (const c of ['#ffb3d9', '#b3e6ff', '#d9ffb3']) this.fx.add(burst(mid, { count: 14, color: c, life: [0.4, 0.9], speed: [1.5, 4] })); break;
       case 'quake': this.fx.add(shockRing(p, color, 3, 0.6)); this.fx.add(burst(p, { count: 30, color: '#c9a070', life: [0.4, 0.9], speed: [2, 5], dir: new THREE.Vector3(0, 1, 0), spread: 0.6, gravity: 9 })); break;
       case 'smash': case 'armorBreak': this.fx.add(shockRing(p, color, 2, 0.45)); this.fx.add(burst(mid, { count: 22, color, life: [0.2, 0.5], speed: [3, 7] })); break;
       case 'warcry': case 'roar': this.fx.add(shockRing(p, color, 2.5, 0.7, true)); this.fx.add(burst(mid, { count: 20, color, life: [0.5, 0.9], speed: [1, 2], dir: new THREE.Vector3(0, 1, 0), spread: 0.3 })); break;
