@@ -32,6 +32,8 @@
   - ở cấp 27, cả 4 nghề không thắng được boss (Chiến Sĩ, Pháp Sư, Xạ Thủ thua; Mục Sư hòa vì hết 30 hiệp);
   - ở cấp 31, cả 4 nghề thắng boss ngay lần đầu.
 
+Kiểm thử đã chạy: `npm run typecheck` sạch; `npm test` 52/52; `npm run assets:validate` 0 lỗi (113 tài nguyên); `npm run build` thành công; `npm run e2e` 5/5 qua trong 31,9 phút (boss khu 1 6,5 phút, Rừng Hoa Linh 6,1 phút, vòng chơi đầy đủ 12,2 phút, Thung Lũng Thánh Quang 7,0 phút, không có WebGL). Chromium + SwiftShader — **chưa kiểm chứng trên Safari iPad thật**. Ảnh khu 1–2 không đổi nên không chụp lại vào repo.
+
 ## Chưa phát hành — T-206 & T-401 (Google Antigravity)
 
 - **T-206 — Biểu tượng SVG riêng cho 4 nguyên liệu Rừng Hoa Linh:**

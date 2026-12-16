@@ -29,7 +29,7 @@ Agent nào kết thúc phiên thì sửa mục **Phiên gần nhất** và **Vi�
   - cân bằng lại loài khu 3 theo D-015, thêm loài U Linh Hồ Gương (`mon_ghost` CC0);
   - vũ khí cấp 4, Bộ Thánh Quang, 4 nguyên liệu mới;
   - test tích hợp chơi nối tiếp từ khu 2 cho 4 nghề; E2E `valley.spec.ts`.
-- **Kiểm thử:** typecheck sạch; `npm test` 52/52; `assets:validate` 0 lỗi; build OK; `valley.spec.ts` 1/1 qua (7,3 phút). Kết quả chạy toàn bộ `npm run e2e` ghi trong commit merge và CHANGELOG. Tất cả trên Chromium + SwiftShader, **không phải Safari/iPad**.
+- **Kiểm thử:** typecheck sạch; `npm test` 52/52; `assets:validate` 0 lỗi; build OK; toàn bộ `npm run e2e` 5/5 qua trong 31,9 phút (boss khu 1, Rừng Hoa Linh, vòng chơi đầy đủ, Thung Lũng Thánh Quang, màn hình không có WebGL). Tất cả trên Chromium + SwiftShader, **không phải Safari/iPad**. Đã merge vào `main`.
 
 ## Việc tiếp theo
 
