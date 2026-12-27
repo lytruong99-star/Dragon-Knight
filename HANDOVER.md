@@ -75,7 +75,8 @@ Trong game:
 
 ## GitHub
 
-- **Remote:** `origin` là `https://github.com/lytruong99-star/Dragon-Knight` (repo riêng tư).
+- **Remote:** `origin` là `https://github.com/lytruong99-star/Dragon-Knight` (đã chuyển sang công khai để bật GitHub Pages).
+- **Link chơi trực tiếp (GitHub Pages):** https://lytruong99-star.github.io/Dragon-Knight/ (deploy tự động từ `main` qua `.github/workflows/deploy-pages.yml`).
 - **Nhánh:**
 
   | Nhánh | Trạng thái |
